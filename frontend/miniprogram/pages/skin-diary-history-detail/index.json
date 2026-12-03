@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "focus-chip": "../../components/skin-diary/focus-chip/index",
+    "image-preview": "../../components/skin-diary/image-preview/index",
+    "winding-path": "../../components/skin-diary/winding-path/index"
+  }
+}

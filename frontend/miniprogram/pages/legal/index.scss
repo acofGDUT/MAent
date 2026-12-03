@@ -1,0 +1,86 @@
+@import '../../styles/nav-back.scss';
+
+/* Figma 1171:1237 / 1171:1322 — LegalPage 背景与正文卡片 */
+.legal-page {
+  min-height: 100vh;
+  background: #f7f8fa;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.legal-status-bar {
+  flex-shrink: 0;
+  width: 100%;
+  background: #f7f8fa;
+}
+
+.legal-nav {
+  flex-shrink: 0;
+  width: 100%;
+  background: #f7f8fa;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.legal-nav__back {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+/* Figma: Noto Serif SC Medium 17px #2b2b2b */
+.legal-nav__title {
+  font-size: 17px;
+  font-weight: 500;
+  color: #2b2b2b;
+  max-width: 60%;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legal-scroll {
+  flex: 1;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Figma: 卡片距左右约 20px，顶栏下留白 */
+.legal-card-wrap {
+  padding: 12px 20px 32px;
+  box-sizing: border-box;
+}
+
+/* Figma: bg #fff, rounded 12px, pt ~24 px ~20 */
+.legal-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px 20px 28px;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+/* Figma: Noto Sans SC Regular 14px, line-height 28px, text black */
+.legal-content {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 28px;
+  color: #000000;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}

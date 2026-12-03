@@ -1,0 +1,87 @@
+.task-page {
+  min-height: 100vh;
+  padding-bottom: calc(140rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  color-scheme: light;
+  background: #fffafa;
+  color: #3d3539;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.task-page__header { display: flex; align-items: center; min-height: 104rpx; padding: 8rpx 32rpx 20rpx 20rpx; box-sizing: border-box; }
+.task-page__back { display: flex; align-items: center; justify-content: center; flex: 0 0 60rpx; height: 72rpx; font-size: 52rpx; line-height: 1; color: #65565e; }
+.task-page__header-copy { min-width: 0; padding-left: 8rpx; }
+.task-page__title { display: block; font-size: 34rpx; line-height: 46rpx; font-weight: 700; }
+.task-page__subtitle { display: block; margin-top: 2rpx; font-size: 20rpx; line-height: 30rpx; color: #82727a; }
+.task-page__back:active, .task-page__footer-primary:active, .task-page__footer-agent:active, .task-page__footer-side:active, .task-page__retry:active { opacity: .72; }
+
+.task-page__state { display: flex; align-items: center; flex-direction: column; justify-content: center; min-height: 600rpx; padding: 0 64rpx; text-align: center; }
+.task-page__loading-mark { width: 84rpx; height: 84rpx; margin-bottom: 28rpx; border: 7rpx solid #f4e6eb; border-top-color: #c588a0; border-radius: 50%; box-sizing: border-box; animation: task-page-spin .9s linear infinite; }
+.task-page__state-title { display: block; font-size: 30rpx; line-height: 42rpx; font-weight: 700; }
+.task-page__state-desc { display: block; margin-top: 12rpx; font-size: 24rpx; line-height: 36rpx; color: #82727a; }
+.task-page__retry { margin-top: 30rpx; padding: 22rpx 42rpx; border-radius: 18rpx; background: #c588a0; color: #fff; font-size: 26rpx; font-weight: 700; }
+
+.task-page__content { padding: 12rpx 28rpx 28rpx; }
+.task-page__status-card { padding: 28rpx; border-radius: 30rpx; background: linear-gradient(120deg, #faedf1 0%, #eef4ed 100%); }
+.task-page__status-top { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; }
+.task-page__status-kicker { font-size: 22rpx; line-height: 32rpx; color: #6d776e; }
+.task-page__duration { flex: 0 0 auto; padding: 6rpx 12rpx; border-radius: 999rpx; background: #fff; font-size: 18rpx; line-height: 26rpx; color: #994d68; }
+.task-page__headline { display: block; margin-top: 18rpx; font-size: 38rpx; line-height: 50rpx; font-weight: 700; overflow-wrap: break-word; }
+.task-page__description { display: block; margin-top: 10rpx; font-size: 24rpx; line-height: 36rpx; color: #75686d; }
+.task-page__progress { overflow: hidden; height: 8rpx; margin-top: 24rpx; border-radius: 999rpx; background: #d9e3d9; }
+.task-page__progress-fill { height: 100%; border-radius: inherit; background: #c8879f; transition: width .2s ease; }
+
+.task-page__step-nav { display: flex; align-items: center; gap: 12rpx; margin: 18rpx 0; }
+.task-page__step-nav-button, .task-page__step-nav-current { display: flex; align-items: center; justify-content: center; min-height: 76rpx; border-radius: 18rpx; font-size: 21rpx; line-height: 32rpx; }
+.task-page__step-nav-button { flex: 1; min-width: 0; background: #f9eaf0; color: #994d68; }
+.task-page__step-nav-button--disabled { background: #f2f0ef; color: #aaa3a6; }
+.task-page__step-nav-current { flex: 1; min-width: 0; padding: 10rpx 12rpx; box-sizing: border-box; background: #c588a0; color: #fff; font-weight: 600; text-align: center; }
+.task-page__step-nav-current text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.task-page__execution-card { padding: 28rpx; border: 1rpx solid #d5e2d6; border-radius: 38rpx; background: linear-gradient(155deg, #fff 20%, #fdf5f8 100%); }
+.task-page__action-card { display: flex; align-items: center; gap: 18rpx; padding: 0 0 24rpx; }
+.task-page__action-icon { flex: 0 0 60rpx; height: 84rpx; position: relative; }
+.task-page__bottle-cap { position: absolute; top: 0; left: 0; width: 60rpx; height: 26rpx; border-radius: 12rpx 12rpx 0 0; background: #d5e2d5; }
+.task-page__bottle-body { position: absolute; bottom: 0; left: 0; width: 60rpx; height: 68rpx; border-radius: 12rpx 12rpx 18rpx 18rpx; background: #9eb59e; }
+.task-page__action-copy { flex: 1; min-width: 0; }
+.task-page__action-title { display: block; color: #3d3539; font-size: 26rpx; line-height: 38rpx; font-weight: 600; }
+.task-page__action-kicker { display: block; margin-top: 4rpx; font-size: 20rpx; line-height: 28rpx; color: #82727a; }
+.task-page__action-badge { flex: 0 0 auto; padding: 6rpx 14rpx; background: #faeaf0; color: #b8758d; border-radius: 999rpx; font-size: 18rpx; line-height: 28rpx; }
+.task-page__action-desc { display: block; margin-top: 18rpx; font-size: 22rpx; line-height: 34rpx; color: #796c72; }
+.task-page__guide-card { position: relative; overflow: hidden; border-radius: 34rpx; background: linear-gradient(120deg, #eaf0e7, #f5f0eb 56%, #e9f0e8); padding: 24rpx 12rpx 24rpx; text-align: center; }
+.task-page__face-illustration { position: relative; width: 440rpx; max-width: 100%; height: 440rpx; margin: 0 auto; }
+.task-page__face-illustration image { width: 100%; height: 100%; }
+.task-page__cheek { position: absolute; top: 50.5%; width: 24%; height: 19%; border: 3rpx dashed #d98079; border-radius: 50%; box-sizing: border-box; }
+.task-page__cheek--left { left: 22%; }
+.task-page__cheek--right { right: 22%; }
+.task-page__face-callout { position: absolute; top: 47%; z-index: 1; background: #fff; color: #af7067; padding: 7rpx 12rpx; border-radius: 999rpx; font-size: 17rpx; line-height: 26rpx; }
+.task-page__face-callout--left { left: 16rpx; }
+.task-page__face-callout--right { right: 16rpx; }
+.task-page__guide-caption { display: inline-block; max-width: 90%; padding: 7rpx 16rpx; border-radius: 999rpx; font-size: 20rpx; line-height: 30rpx; color: #fff; background: #c588a0; }
+.task-page__method-grid { display: flex; gap: 12rpx; margin-top: 18rpx; }
+.task-page__method { flex: 1; min-width: 0; padding: 16rpx 10rpx 18rpx; border-radius: 24rpx; background: #fff; text-align: center; }
+.task-page__method-symbol { display: block; color: #c588a0; font-size: 24rpx; line-height: 30rpx; }
+.task-page__method-label { display: block; margin-top: 4rpx; font-size: 21rpx; line-height: 30rpx; font-weight: 600; }
+.task-page__method-value { display: block; margin-top: 4rpx; font-size: 19rpx; line-height: 28rpx; color: #82727a; overflow-wrap: break-word; }
+.task-page__finished-note { display: block; margin: 32rpx 10rpx; font-size: 24rpx; line-height: 36rpx; color: #82727a; text-align: center; }
+
+.task-page__footer { position: fixed; right: 0; bottom: 0; left: 0; z-index: 4; display: flex; align-items: center; gap: 14rpx; padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom)); border-top: 1rpx solid #f0e3e7; background: #fffafa; }
+.task-page__footer-side { display: flex; align-items: center; justify-content: center; height: 88rpx; border: 1rpx solid #e5cdd6; border-radius: 18rpx; box-sizing: border-box; color: #994d68; }
+.task-page__footer-side { flex: 0 0 92rpx; font-size: 32rpx; }
+.task-page__footer-primary { display: flex; align-items: center; justify-content: center; flex: 1; min-width: 0; min-height: 88rpx; padding: 10rpx; box-sizing: border-box; border-radius: 18rpx; background: #c588a0; color: #fff; font-size: 26rpx; line-height: 36rpx; font-weight: 600; text-align: center; }
+@keyframes task-page-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .task-page__loading-mark { animation: none; }
+  .task-page__progress-fill { transition: none; }
+}
+
+.task-page__footer-side--disabled { color: #bfb4b8; border-color: #eee3e7; }
+.task-page__footer-more { font-size: 23rpx; letter-spacing: 3rpx; }
+
+.task-page__linked-product { display:flex; align-items:center; gap:20rpx; padding:24rpx; border-radius:24rpx; background:#f6edf2; margin-bottom:24rpx; color:#ad8398; }
+.task-page__product-image { width:88rpx; height:88rpx; border-radius:16rpx; flex-shrink:0; }
+.task-page__product-copy { flex:1; }
+.task-page__product-name { display:block; color:#63515c; font-size:26rpx; }
+.task-page__product-state { display:block; color:#8b9e93; font-size:22rpx; margin-top:10rpx; }
+.task-page__product-state--warning { color:#b47983; }
+.task-page__linkage-hint { color:#ac919e; font-size:22rpx; padding:18rpx 0; }

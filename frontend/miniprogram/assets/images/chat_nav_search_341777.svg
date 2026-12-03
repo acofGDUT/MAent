@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" fill="none" width="22" height="22">
+  <!-- Figma 341:777: use g transform — WeChat image/svg often ignores transform on path -->
+  <g transform="translate(2.7513 2.7513)">
+    <path
+      stroke="#666666"
+      stroke-width="1.83304"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M8.2487 15.5809C12.2981 15.5809 15.5809 12.2981 15.5809 8.2487C15.5809 4.19925 12.2981 0.916522 8.2487 0.916522C4.19925 0.916522 0.916522 4.19925 0.916522 8.2487C0.916522 12.2981 4.19925 15.5809 8.2487 15.5809Z"
+    />
+  </g>
+  <g transform="translate(15.31 15.31)">
+    <path
+      stroke="#666666"
+      stroke-width="1.83304"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M4.85756 4.85756L0.916522 0.916522"
+    />
+  </g>
+</svg>

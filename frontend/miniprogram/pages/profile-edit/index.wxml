@@ -1,0 +1,86 @@
+<view class="profile-edit-page">
+  <view class="profile-edit-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="profile-edit-nav__inner" style="padding-right: {{navRightPadding}}px;">
+      <view class="profile-edit-nav__back" bindtap="goBack">
+        <view class="nav-back">
+          <image
+            class="nav-back__icon"
+            src="../../assets/icons/nav-back-diag.svg"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <view class="profile-edit-nav__titles">
+        <view class="profile-edit-nav__title-row" bindtap="editNickname">
+          <text class="profile-edit-nav__title">{{displayNickname}}</text>
+          <image class="profile-edit-nav__edit" src="{{editIconSrc}}" mode="aspectFit" />
+        </view>
+        <text class="profile-edit-nav__sub">头像、昵称与生日</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="profile-edit-body">
+    <view class="profile-edit-list">
+      <view class="profile-edit-row" bindtap="onAvatarTap">
+        <text class="profile-edit-row__label">我的头像</text>
+        <view class="profile-edit-avatar">
+          <image wx:if="{{hasAvatar}}" class="profile-edit-avatar-img" src="{{fairyAvatarSrc}}" mode="aspectFill" />
+        </view>
+        <image class="profile-edit-row__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+      <view class="profile-edit-row" bindtap="onUserIdTap">
+        <text class="profile-edit-row__label">我的id</text>
+        <text class="profile-edit-row__value">{{userIdDisplay}}</text>
+        <image class="profile-edit-row__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+      <view class="profile-edit-row" bindtap="openBirthdayPicker">
+        <text class="profile-edit-row__label">我的生日</text>
+        <text class="profile-edit-row__value">{{birthdayDisplay}}</text>
+        <image class="profile-edit-row__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+      <view class="profile-edit-row" bindtap="onAccountTap">
+        <text class="profile-edit-row__label">我的账号</text>
+        <text class="profile-edit-row__value">{{accountDisplay}}</text>
+        <image class="profile-edit-row__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <view class="profile-edit-notice">
+      <text class="profile-edit-notice__title">资料用途</text>
+      <text class="profile-edit-notice__desc">昵称用于称呼，生日仅用于个人服务体验，不对其他用户公开。</text>
+    </view>
+  </view>
+
+  <view
+    wx:if="{{showBirthdayModal}}"
+    class="birthday-mask"
+    bindtap="closeBirthdayModal"
+  >
+    <view class="birthday-sheet" catchtap="noop">
+      <view class="birthday-sheet__header">
+        <text class="birthday-sheet__btn birthday-sheet__btn--cancel" bindtap="closeBirthdayModal">取消</text>
+        <text class="birthday-sheet__title">选择生日</text>
+        <text class="birthday-sheet__btn birthday-sheet__btn--confirm" bindtap="confirmBirthday">确定</text>
+      </view>
+      <view class="birthday-sheet__body">
+        <picker
+          mode="date"
+          value="{{birthdayPickerValue}}"
+          start="1900-01-01"
+          end="{{birthdayPickerEnd}}"
+          bindchange="onBirthdayPickerChange"
+        >
+          <view class="birthday-sheet__field">
+            <text class="birthday-sheet__field-text">{{birthdaySlashDisplay}}</text>
+            <image
+              class="birthday-sheet__field-icon"
+              src="/assets/images/profile_birthday_calendar.svg"
+              mode="aspectFit"
+            />
+          </view>
+        </picker>
+      </view>
+    </view>
+  </view>
+</view>

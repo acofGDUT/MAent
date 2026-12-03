@@ -1,0 +1,137 @@
+<view class="device-detail-page">
+  <view class="device-detail-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="device-detail-nav__inner">
+      <view class="device-detail-nav__back" bindtap="goBack">
+        <view class="nav-back">
+          <image
+            class="nav-back__icon"
+            src="../../assets/icons/nav-back-diag.svg"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <text class="device-detail-nav__title">{{deviceName}}</text>
+    </view>
+  </view>
+
+  <!-- Figma 1613:4270 设备详情加载失败全屏态 -->
+  <view wx:if="{{detailLoadFailed}}" class="device-detail-error" style="height: {{scrollHeightPx}}px;">
+    <view class="device-detail-error__inner">
+      <image class="device-detail-error__genie" src="{{errorGenieSrc}}" mode="aspectFit" />
+      <text class="device-detail-error__title">设备信息加载失败</text>
+      <text class="device-detail-error__sub">网络异常或设备无响应，稍后再试试吧🥺</text>
+      <view class="device-detail-error__btn device-detail-error__btn--primary" bindtap="retryDeviceDetail">
+        <image class="device-detail-error__reload-icon" src="{{reloadIconSrc}}" mode="aspectFit" />
+        <text class="device-detail-error__btn-text">重新加载</text>
+      </view>
+      <view class="device-detail-error__btn device-detail-error__btn--secondary" bindtap="goDeviceList">
+        <text class="device-detail-error__btn-text">返回设备列表</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view wx:else scroll-y class="device-detail-scroll" style="height: {{scrollHeightPx}}px;">
+    <view class="device-detail-stats">
+      <view class="device-detail-stat-card">
+        <view class="device-detail-stat-card__row">
+          <view class="device-detail-stat-card__icon device-detail-stat-card__icon--magic">
+            <image class="device-detail-stat-card__icon-img" src="{{statMagicSrc}}" mode="aspectFit" />
+          </view>
+          <view class="device-detail-stat-card__text">
+            <text class="device-detail-stat-card__label">魔力值</text>
+            <text class="device-detail-stat-card__value">{{magicValueText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="device-detail-stat-card">
+        <view class="device-detail-stat-card__row">
+          <view class="device-detail-stat-card__icon device-detail-stat-card__icon--time">
+            <image class="device-detail-stat-card__icon-img" src="{{statTimeSrc}}" mode="aspectFit" />
+          </view>
+          <view class="device-detail-stat-card__text">
+            <text class="device-detail-stat-card__label">陪伴时光</text>
+            <text class="device-detail-stat-card__value">{{companionValueText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="device-detail-hero">
+      <image class="device-detail-hero__img" src="{{mirrorSrc}}" mode="widthFix" />
+    </view>
+
+    <view class="device-detail-controls">
+      <view
+        wx:if="{{controlStatusText}}"
+        class="device-detail-status-tip device-detail-status-tip--{{controlStatusType}}"
+      >
+        <text class="device-detail-status-tip__text">{{controlStatusText}}</text>
+      </view>
+
+      <view
+        wx:for="{{params}}"
+        wx:key="label"
+        class="device-detail-card device-detail-card--slider"
+      >
+        <view class="device-detail-card__row">
+          <view class="device-detail-card__left">
+            <view class="device-detail-card__icon" style="background: {{item.iconBg}};">
+              <image class="device-detail-card__icon-img" src="{{item.iconSrc}}" mode="aspectFit" />
+            </view>
+            <view class="device-detail-card__titles">
+              <text class="device-detail-card__label">{{item.label}}</text>
+              <text class="device-detail-card__desc">{{item.desc}}</text>
+            </view>
+          </view>
+          <text class="device-detail-card__value">{{item.value}}</text>
+        </view>
+        <slider
+          wx:if="{{item.hasSlider}}"
+          class="device-detail-slider"
+          value="{{item.sliderValue}}"
+          min="{{item.sliderMin}}"
+          max="{{item.sliderMax}}"
+          step="1"
+          activeColor="#f3cfcb"
+          backgroundColor="#f1e6e4"
+          block-size="14"
+          data-idx="{{index}}"
+          bindchange="onSliderChange"
+        />
+      </view>
+
+      <view class="device-detail-card device-detail-card--photo">
+        <view class="device-detail-card__row">
+          <view class="device-detail-card__left">
+            <view class="device-detail-card__icon" style="background: rgba(212, 176, 106, 0.2);">
+              <image class="device-detail-card__icon-img" src="{{photoIconSrc}}" mode="aspectFit" />
+            </view>
+            <view class="device-detail-card__titles">
+              <text class="device-detail-card__label">拍照</text>
+              <text class="device-detail-card__desc">远程唤醒魔镜拍照并上传</text>
+            </view>
+          </view>
+        </view>
+        <view
+          class="device-detail-photo-btn {{photoBusy ? 'device-detail-photo-btn--busy' : ''}}"
+          bindtap="onCapturePhoto"
+        >
+          <text class="device-detail-photo-btn__text">{{photoBusy ? '发送中…' : '拍照上传'}}</text>
+        </view>
+      </view>
+
+      <view class="device-detail-card device-detail-card--wifi" bindtap="goWifi">
+        <view class="device-detail-card__left">
+          <view class="device-detail-card__icon" style="background: rgba(243, 207, 203, 0.2);">
+            <image class="device-detail-card__icon-img" src="{{wifiIconSrc}}" mode="aspectFit" />
+          </view>
+          <view class="device-detail-card__titles">
+            <text class="device-detail-card__label">WiFi 设置</text>
+            <text class="device-detail-card__desc">{{wifiDescText}}</text>
+          </view>
+        </view>
+        <image class="device-detail-wifi-chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+    </view>
+  </scroll-view>
+</view>

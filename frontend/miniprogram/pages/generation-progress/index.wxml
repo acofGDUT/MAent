@@ -1,0 +1,65 @@
+<view class="generation-page generation-page--{{theme}}">
+  <view class="generation-status-bar" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="generation-header">
+    <view class="generation-back" bindtap="goBack">
+      <image
+        class="generation-back__icon"
+        src="../../assets/icons/nav-back-diag.svg"
+        mode="aspectFit"
+      />
+    </view>
+    <text class="generation-header__title">{{title}}</text>
+  </view>
+
+  <view class="generation-content">
+    <block wx:if="{{isDone}}">
+      <view class="generation-done-hero">
+        <image class="generation-done-hero__img" src="{{doneImageSrc}}" mode="aspectFit" />
+      </view>
+      <text class="generation-done-title">{{doneTitle}} 🌸</text>
+    </block>
+
+    <block wx:elif="{{isLoading}}">
+      <view class="generation-loading">
+        <text class="generation-loading__text">加载中</text>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="generation-ring">
+        <view class="generation-ring__orbit"></view>
+        <text class="generation-ring__percent">{{progress}}%</text>
+        <text class="generation-ring__status">{{statusLabel}}</text>
+      </view>
+      <view wx:if="{{kind !== 'deep-report' && currentTitle}}" class="generation-current">
+        <text class="generation-current__title">{{currentTitle}}</text>
+      </view>
+    </block>
+
+    <block wx:if="{{!isLoading}}">
+      <view class="generation-steps">
+        <view
+          wx:for="{{steps}}"
+          wx:key="label"
+          class="generation-step generation-step--{{item.state}}"
+        >
+          <view class="generation-step__mark">
+            <text wx:if="{{item.state === 'done'}}" class="generation-step__check">✓</text>
+            <view wx:else class="generation-step__dot"></view>
+          </view>
+          <text class="generation-step__label">{{item.label}}</text>
+          <text wx:if="{{item.statusText}}" class="generation-step__status">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="generation-tip">
+        <text
+          wx:for="{{tipLines}}"
+          wx:key="*this"
+          class="generation-tip__line"
+        >{{item}}</text>
+      </view>
+    </block>
+  </view>
+</view>

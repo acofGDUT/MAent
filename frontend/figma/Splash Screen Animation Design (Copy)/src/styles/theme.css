@@ -1,0 +1,158 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand Colors */
+  --primary: #F3CFCB; /* Brand Primary */
+  --primary-foreground: #2B2B2B;
+  
+  --secondary: #E8F4F8; /* Light Blue Grey */
+  --secondary-foreground: #333333;
+  
+  --success: #90C4A9; /* Light Green */
+  --warning: #F8D29D; /* Light Yellow */
+  --destructive: #F5A6A6; /* Light Red */
+  --destructive-foreground: #FFFFFF;
+
+  /* Neutral Colors */
+  --background: #FFF6F4; /* Pink mist background */
+  --foreground: #2B2B2B; /* Primary text */
+  
+  --muted: #F1E6E4; /* Dividers/bg */
+  --muted-foreground: #8A8A8A; /* Tertiary text */
+  
+  --card: #FFFFFF;
+  --card-foreground: #2B2B2B;
+  
+  --popover: #FFFFFF;
+  --popover-foreground: #2B2B2B;
+  
+  --border: #F1E6E4;
+  --input: #F1E6E4;
+  --ring: #F3CFCB;
+  
+  /* Chart Colors (Professional/Gentle) */
+  --chart-1: #F2C4B3;
+  --chart-2: #90C4A9;
+  --chart-3: #F8D29D;
+  --chart-4: #E8F4F8;
+  --chart-5: #666666;
+
+  /* Typography */
+  --font-sans: 'Noto Sans SC', 'Inter', 'Roboto', sans-serif;
+  --font-serif: 'Noto Serif SC', serif;
+  --radius: 0.75rem; /* 12px for cards */
+}
+
+/* Dark mode not explicitly requested for Skincare app, but keeping variables just in case */
+.dark {
+  --background: #1a1a1a;
+  --foreground: #ffffff;
+  --primary: #F2C4B3;
+  --primary-foreground: #000000;
+  /* ... keeping simple mapping for now */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--secondary);
+  --color-accent-foreground: var(--secondary-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: 0.5rem; /* 8px */
+  --radius-md: 0.75rem; /* 12px */
+  --radius-lg: 1rem;
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1 { @apply text-[20px] font-semibold text-[#333333]; } /* 20px, 600 weight */
+  h2 { @apply text-[18px] font-medium text-[#333333]; } /* 18px, 500 weight */
+  p { @apply text-[16px] font-normal text-[#333333]; } /* 16px, 400 weight */
+  small { @apply text-[14px] font-normal text-[#666666]; } /* 14px, 400 weight */
+}
+
+/* ── Scrollbar hiding utility ── */
+.no-scrollbar {
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE / Edge */
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;               /* Chrome / Safari / WebKit */
+}
+
+/* Global Scrollbar Hiding */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Range Slider Styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #F3CFCB;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  box-shadow: 0 2px 10px rgba(243,207,203,0.5);
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #F3CFCB;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  box-shadow: 0 2px 10px rgba(243,207,203,0.5);
+  transform: scale(1.1);
+}

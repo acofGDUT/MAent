@@ -1,0 +1,50 @@
+<!-- 关注重点调整块 -->
+<view class="focus-card">
+  <text class="focus-title">随时调整关注重点</text>
+  <text class="focus-subtitle">魔镜已按关注点生成方案，可直接增删标签即时调整</text>
+
+  <view class="focus-tags">
+    <view
+      class="focus-tag focus-tag--active"
+      wx:for="{{viewFocusTags}}"
+      wx:key="label"
+      wx:for-item="tag"
+      bindtap="handleFocusTagRemove"
+      data-tag-index="{{index}}"
+    >
+      <text class="focus-tag-text">{{tag.label}} ×</text>
+    </view>
+    <view
+      class="focus-tag focus-tag--more"
+      wx:for="{{moreFocusTags}}"
+      wx:key="*this"
+      wx:for-item="tag"
+      bindtap="handleMoreTagAdd"
+      data-tag="{{tag}}"
+    >
+      <text class="focus-tag-text">{{tag}}</text>
+    </view>
+  </view>
+
+  <view class="focus-input-row">
+    <view class="focus-input-wrap">
+      <input
+        class="focus-input"
+        placeholder="手写输入你的关注点..."
+        value="{{noteText}}"
+        bindinput="handleNoteInput"
+        bindconfirm="handleConfirmInput"
+        confirm-type="done"
+        placeholder-style="color: #c4b6bc; font-size: 24rpx;"
+      />
+    </view>
+    <view class="focus-confirm-btn" bindtap="handleConfirmInput">
+      <text class="focus-confirm-icon">◎</text>
+    </view>
+  </view>
+
+  <view class="focus-regen-btn" bindtap="handleRegenerate">
+    <text class="focus-regen-icon">↻</text>
+    <text class="focus-regen-text">重新生成深度报告</text>
+  </view>
+</view>

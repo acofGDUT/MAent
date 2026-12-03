@@ -1,0 +1,56 @@
+<view class="viewer-overlay" wx:if="{{visible}}" catchtap="handleClose">
+
+  <!-- 关闭按钮（右上角紫色圆形） -->
+  <view class="viewer-close" catchtap="handleClose">
+    <text class="viewer-close-icon">×</text>
+  </view>
+
+  <!-- 图片卡片（阻止冒泡） -->
+  <view class="viewer-card" catchtap="_stopPropagation">
+    <!-- 图片轮播 -->
+    <swiper
+      class="viewer-swiper"
+      current="{{currentIndex}}"
+      bindchange="handleSwiperChange"
+      circular
+    >
+      <swiper-item wx:for="{{images}}" wx:key="index" wx:for-item="img">
+        <view class="viewer-slide">
+          <image
+            class="viewer-image"
+            src="{{img.url}}"
+            mode="aspectFill"
+          />
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <!-- 分页圆点 -->
+    <view class="viewer-dots">
+      <view
+        class="viewer-dot {{index === currentIndex ? 'viewer-dot--active' : ''}}"
+        wx:for="{{images}}"
+        wx:key="index"
+      />
+    </view>
+  </view>
+
+  <!-- 部位标签 -->
+  <view class="viewer-location-tabs" wx:if="{{locationTabs.length > 0}}">
+    <view
+      class="viewer-location-tab {{index === activeLocation ? 'viewer-location-tab--active' : ''}}"
+      wx:for="{{locationTabs}}"
+      wx:key="index"
+      catchtap="handleLocationTap"
+      data-index="{{index}}"
+    >
+      <text>{{item}}</text>
+    </view>
+  </view>
+
+  <!-- 说明文字（仅第一张图显示） -->
+  <view class="viewer-desc" wx:if="{{description && currentIndex === 0}}">
+    <text class="viewer-desc-text">{{description}}</text>
+  </view>
+
+</view>

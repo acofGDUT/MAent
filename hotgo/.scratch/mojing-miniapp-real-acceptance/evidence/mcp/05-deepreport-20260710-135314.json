@@ -1,0 +1,35 @@
+{
+  "ok": false,
+  "runId": "20260710-135314",
+  "error": "Error: mp_ensureConnection failed: Tool 'mp_ensureConnection' timed out after 60000ms. Consider increasing timeoutMs or optimizing the tool implementation.\n    at call (file:///private/tmp/mojing-deep-report-mcp-acceptance.mjs:46:29)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///private/tmp/mojing-deep-report-mcp-acceptance.mjs:96:19",
+  "cases": [],
+  "calls": [
+    {
+      "name": "mp_ensureConnection",
+      "elapsedMs": 60010,
+      "isError": true,
+      "result": "Tool 'mp_ensureConnection' timed out after 60000ms. Consider increasing timeoutMs or optimizing the tool implementation."
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 15006,
+      "isError": true,
+      "result": "Tool 'mp_currentPage' timed out after 15000ms. Consider increasing timeoutMs or optimizing the tool implementation."
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 6,
+      "isError": false,
+      "result": {
+        "count": 0,
+        "logs": []
+      }
+    }
+  ],
+  "failurePage": null,
+  "failureLogs": {
+    "count": 0,
+    "logs": []
+  },
+  "serverStderr": []
+}

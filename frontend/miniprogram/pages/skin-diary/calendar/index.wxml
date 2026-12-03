@@ -1,0 +1,115 @@
+<view class="calendar-page">
+  <view class="calendar-page__safe-area" style="height: {{statusBarHeight}}px;" />
+
+  <view class="calendar-page__header">
+    <view class="calendar-page__back" bind:tap="onBack" aria-label="返回">
+      <text class="calendar-page__back-text">‹</text>
+    </view>
+    <view class="calendar-page__header-copy">
+      <text class="calendar-page__title">选择日期</text>
+      <text class="calendar-page__subtitle">查看保存过的肌肤记录</text>
+    </view>
+  </view>
+
+  <view wx:if="{{viewState === 'loading'}}" class="calendar-page__state">
+    <view class="calendar-page__skeleton calendar-page__skeleton--calendar" />
+    <view class="calendar-page__skeleton calendar-page__skeleton--summary" />
+    <text class="calendar-page__state-copy">正在整理历史记录</text>
+  </view>
+
+  <view wx:elif="{{viewState === 'error'}}" class="calendar-page__state calendar-page__state--error">
+    <text class="calendar-page__state-title">暂时无法打开日期记录</text>
+    <text class="calendar-page__state-copy">{{errorMessage}}</text>
+    <view class="calendar-page__retry" bind:tap="onRetry"><text>重新加载</text></view>
+  </view>
+
+  <view wx:else class="calendar-page__content">
+    <view class="calendar-page__calendar-card">
+      <view class="calendar-page__month-row">
+        <view
+          class="calendar-page__month-arrow {{canGoPreviousMonth ? '' : 'calendar-page__month-arrow--disabled'}}"
+          bind:tap="onMonthNavigate"
+          data-direction="{{-1}}"
+        ><text>‹</text></view>
+        <view class="calendar-page__month-copy">
+          <text class="calendar-page__month-title">{{calendarMonthLabel}}</text>
+          <text class="calendar-page__month-hint">圆点日期已有肌肤记录</text>
+        </view>
+        <view
+          class="calendar-page__month-arrow {{canGoNextMonth ? '' : 'calendar-page__month-arrow--disabled'}}"
+          bind:tap="onMonthNavigate"
+          data-direction="{{1}}"
+        ><text>›</text></view>
+      </view>
+
+      <view class="calendar-page__today" bind:tap="onTodayTap"><text>回到今天</text></view>
+
+      <view class="calendar-page__weekdays">
+        <text>日</text><text>一</text><text>二</text><text>三</text><text>四</text><text>五</text><text>六</text>
+      </view>
+      <view class="calendar-page__days">
+        <view
+          wx:for="{{calendarDays}}"
+          wx:key="key"
+          class="calendar-page__day {{item.isPlaceholder ? 'calendar-page__day--placeholder' : ''}} {{item.isSelected ? 'calendar-page__day--selected' : ''}} {{item.isToday ? 'calendar-page__day--today' : ''}} {{item.isDisabled ? 'calendar-page__day--disabled' : ''}}"
+          bind:tap="onDayTap"
+          data-date="{{item.date}}"
+          data-disabled="{{item.isDisabled}}"
+        >
+          <text wx:if="{{!item.isPlaceholder}}" class="calendar-page__day-number">{{item.label}}</text>
+          <view wx:if="{{item.hasRecord}}" class="calendar-page__record-dot" />
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasRecord && selectedRecord}}" class="calendar-page__record-panel" bind:tap="onRecordTap">
+      <view class="calendar-page__record-summary">
+        <text class="calendar-page__record-meta">{{recordMeta}}</text>
+        <text class="calendar-page__record-title">{{selectedRecord.stateLabel}}</text>
+        <text class="calendar-page__record-desc">{{selectedRecord.summary}}</text>
+        <view class="calendar-page__record-link"><text>查看当天日记</text><text>›</text></view>
+      </view>
+
+      <view class="calendar-page__plans">
+        <view class="calendar-page__plan">
+          <text class="calendar-page__plan-label">{{morningPlan.label}}</text>
+          <text class="calendar-page__plan-title">{{morningPlan.title}}</text>
+          <text class="calendar-page__plan-meta">{{morningPlan.meta}}</text>
+        </view>
+        <view class="calendar-page__plan">
+          <text class="calendar-page__plan-label">{{eveningPlan.label}}</text>
+          <text class="calendar-page__plan-title">{{eveningPlan.title}}</text>
+          <text class="calendar-page__plan-meta">{{eveningPlan.meta}}</text>
+        </view>
+      </view>
+
+      <view wx:if="{{sourceImageUrl}}" class="calendar-page__image-row">
+        <image class="calendar-page__image" src="{{sourceImageUrl}}" mode="aspectFill" />
+        <view class="calendar-page__image-copy">
+          <text class="calendar-page__image-title">当日影像</text>
+          <text class="calendar-page__image-desc">当天在镜前拍摄的照片</text>
+        </view>
+        <text class="calendar-page__image-count">{{sourceImageCount}}张</text>
+      </view>
+    </view>
+
+    <view wx:else class="calendar-page__empty-panel">
+      <view class="calendar-page__empty-note">
+        <text class="calendar-page__empty-title">{{selectedDateLabel}}没有肌肤检测</text>
+        <text class="calendar-page__empty-desc">{{referenceHint}}</text>
+      </view>
+      <view class="calendar-page__plans">
+        <view class="calendar-page__plan">
+          <text class="calendar-page__plan-label">{{morningPlan.label}}</text>
+          <text class="calendar-page__plan-title">{{morningPlan.title}}</text>
+          <text class="calendar-page__plan-meta">{{morningPlan.meta}}</text>
+        </view>
+        <view class="calendar-page__plan">
+          <text class="calendar-page__plan-label">{{eveningPlan.label}}</text>
+          <text class="calendar-page__plan-title">{{eveningPlan.title}}</text>
+          <text class="calendar-page__plan-meta">{{eveningPlan.meta}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

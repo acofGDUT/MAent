@@ -1,0 +1,59 @@
+<!-- FaceScanPage：360:2267；底栏反转镜头图标 1613:4741；拍摄失败提示 1613:4651 -->
+<!-- 与 pages/scan 一致：camera 为原生组件，上层可点击区域须用 cover-view，否则触摸被 camera 吃掉 -->
+<view class="face-scan">
+  <camera
+    id="faceCamera"
+    class="face-scan__camera"
+    device-position="{{devicePosition}}"
+    flash="{{flash}}"
+  />
+
+  <view class="face-scan__header" style="padding-top: {{headerPaddingTop}}px;">
+    <text class="face-scan__title">请保持正面人脸在识别圈中</text>
+    <text class="face-scan__subtitle">露出全脸，保证光线充足柔和</text>
+  </view>
+
+  <!-- 顶栏与底栏同为 cover-view 条带；关闭按钮与闪光灯同一套：圆形容器 + cover-image + /assets PNG + 内联宽高 -->
+  <cover-view class="face-scan__topbar" style="padding-top: {{statusBarHeight}}px; padding-left: 12px;">
+    <cover-view class="face-scan__close" bindtap="onClose">
+      <cover-image
+        src="/assets/icons/camera-close.png"
+        mode="aspectFit"
+        style="width: 24px; height: 24px;"
+        binderror="onCloseIconError"
+      />
+    </cover-view>
+  </cover-view>
+
+  <cover-view class="face-scan__bottom" style="padding-bottom: {{safeAreaBottom}}px;">
+    <cover-view class="face-scan__flip" bindtap="onFlipCamera">
+      <cover-image
+        class="face-scan__flip-img"
+        src="/assets/icons/camera-flip.png"
+        mode="aspectFit"
+        style="width: 24px; height: 24px;"
+        binderror="onFlipIconError"
+      />
+    </cover-view>
+
+    <cover-view class="face-scan__shutter-wrap" bindtap="onCapture">
+      <cover-image
+        class="face-scan__shutter-img"
+        src="/assets/icons/camera-shutter.png"
+        mode="aspectFit"
+        style="width: 72px; height: 72px;"
+        binderror="onShutterIconError"
+      />
+    </cover-view>
+
+    <cover-view class="face-scan__flash" bindtap="toggleFlash">
+      <cover-image
+        class="face-scan__flash-img"
+        src="/assets/icons/camera-flash-off.png"
+        mode="aspectFit"
+        style="width: 22px; height: 22px;"
+        binderror="onFlashIconError"
+      />
+    </cover-view>
+  </cover-view>
+</view>

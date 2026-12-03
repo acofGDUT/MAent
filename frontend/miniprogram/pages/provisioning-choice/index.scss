@@ -1,0 +1,13 @@
+@import '../../styles/auth-flow.scss';
+page { height: 100%; background: $flow-bg; }
+.provision-page { @include flow-page; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
+.provision-main { display: flex; flex-direction: column; align-items: center; }
+.provision-hero-wrap { width: 750rpx; height: 750rpx; }
+.provision-copy { padding: 42rpx 40rpx; text-align: center; }
+.provision-title { display: block; font-size: 44rpx; font-weight: 700; line-height: 64rpx; }
+.provision-sub { display: block; font-size: 26rpx; line-height: 40rpx; color: $flow-muted; margin-top: 24rpx; }
+.provision-desc { display: block; font-size: 22rpx; line-height: 36rpx; color: #ae9fa7; margin-top: 20rpx; }
+.provision-footer { margin-top: auto; padding: 36rpx 40rpx calc(32rpx + env(safe-area-inset-bottom)); }
+.provision-btn { @include flow-button; }
+.provision-btn--press, .provision-skip--press { opacity: .85; }
+.provision-skip { text-align: center; padding: 36rpx 20rpx; color: $flow-muted; font-size: 24rpx; line-height: 36rpx; }

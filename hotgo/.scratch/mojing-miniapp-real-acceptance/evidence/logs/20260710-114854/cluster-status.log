@@ -1,0 +1,34 @@
+NAME                                 READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS      IMAGES                                                                                                                                                                                                                    SELECTOR
+deployment.apps/centrifuge           1/1     1            1           3d17h   server          agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/centrifuge:centrifuge-v1.0.0                                                                                                                                      app=centrifuge
+deployment.apps/deepresearch         1/1     1            1           6d20h   api             agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/deepresearch:deepresearch-v20260710-full-display-contract-01                                                                                                      app=deepresearch
+deployment.apps/hotgo-api            1/1     1            1           76m     api,redis       agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/hotgo:rtc-https-20260710-1156,agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/redis:7.2-alpine                                                            app=hotgo-api
+deployment.apps/hotgo-mq             0/0     0            0           6d19h   queue           agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/hotgo:deepresearch-v1.0.0                                                                                                                                         app=hotgo-mq
+deployment.apps/mojing-agent         1/1     1            1           17d     mojing-agent    agentv1n8nworkflow-cn-guangzhou.cr.volces.com/workflow/mojing-nb_hao:agent-v3.1.9-hotgo1418-20260707                                                                                                                      app=mojing-agent
+deployment.apps/skindiary            1/1     1            1           7d1h    api,worker      agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skindiary:skindiary-v1.0.1-hotgo15-20260707,agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skindiary:skindiary-v1.0.1-hotgo15-20260707                   app=skindiary
+deployment.apps/skinphotoprocessor   1/1     1            1           5d21h   api             agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skinphotoprocessor:skinphotoprocessor-v1.0.0                                                                                                                      app=skinphotoprocessor
+deployment.apps/skinprocessor        1/1     1            1           10d     api,mq-worker   agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skinprocessor:skinprocessor-v1.0.1-hotgo17-20260707,agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skinprocessor:skinprocessor-v1.0.1-hotgo17-20260707   app=skinprocessor
+deployment.apps/skinvault            1/1     1            1           6d21h   api,worker      agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skinvault:skinvault-v1.0.1-f480677,agentv1n8nworkflow-cn-guangzhou.cr.volces.com/mojing2.0/skinvault:skinvault-v1.0.1-f480677                                     app=skinvault
+
+NAME                                       READY   STATUS                     RESTARTS   AGE     IP              NODE           NOMINATED NODE   READINESS GATES
+pod/centrifuge-cbf8d9c4f-lxnvf             1/1     Running                    0          42h     172.31.36.134   172.31.36.97   <none>           <none>
+pod/deepresearch-66c99f45c9-6l8mf          1/1     Running                    0          60m     172.31.36.137   172.31.36.97   <none>           <none>
+pod/hotgo-api-698d99b74-xc2xv              2/2     Running                    0          9m53s   172.31.36.147   172.31.36.97   <none>           <none>
+pod/mojing-agent-54dc77b87c-dfxgx          1/1     Running                    0          42h     172.31.36.140   172.31.36.97   <none>           <none>
+pod/mojing-agent-d7d8cc865-mq294           0/1     UnexpectedAdmissionError   0          17d     <none>          172.31.36.97   <none>           <none>
+pod/skindiary-c8875b94c-7jm22              2/2     Running                    0          42h     172.31.36.115   172.31.36.97   <none>           <none>
+pod/skinphotoprocessor-694c6f48db-jxdwh    1/1     Running                    0          42h     172.31.36.138   172.31.36.97   <none>           <none>
+pod/skinprocessor-b95947b5d-m96f9          2/2     Running                    0          42h     172.31.36.149   172.31.36.97   <none>           <none>
+pod/skinprocessor-import-knowledge-m7wxv   0/1     Completed                  0          7d1h    172.31.36.116   172.31.36.97   <none>           <none>
+pod/skinprocessor-qdrant-0                 1/1     Running                    0          10d     172.31.36.108   172.31.36.97   <none>           <none>
+pod/skinvault-56cf89b947-5694p             2/2     Running                    0          42h     172.31.36.148   172.31.36.97   <none>           <none>
+
+NAME                             TYPE           CLUSTER-IP       EXTERNAL-IP       PORT(S)             AGE     SELECTOR
+service/centrifuge-api           LoadBalancer   10.108.174.29    118.145.77.202    80:30682/TCP        3d17h   app=centrifuge
+service/deepresearch-api         LoadBalancer   10.108.162.206   101.96.230.219    80:30161/TCP        6d20h   app=deepresearch
+service/hotgo-api                LoadBalancer   10.108.182.75    118.145.191.187   80:30735/TCP        76m     app=hotgo-api
+service/mojing-agent-lb          LoadBalancer   10.108.185.38    118.145.231.184   80:31829/TCP        17d     app=mojing-agent
+service/skindiary-api            LoadBalancer   10.108.169.5     118.145.231.100   80:30961/TCP        7d1h    app=skindiary
+service/skinphotoprocessor-api   LoadBalancer   10.108.169.170   118.145.114.48    80:31540/TCP        5d21h   app=skinphotoprocessor
+service/skinprocessor-api        LoadBalancer   10.108.189.4     118.145.231.23    80:30770/TCP        10d     app=skinprocessor
+service/skinprocessor-qdrant     ClusterIP      10.108.171.141   <none>            6333/TCP,6334/TCP   10d     app=skinprocessor-qdrant
+service/skinvault-api            LoadBalancer   10.108.181.209   118.145.231.25    80:31316/TCP        6d21h   app=skinvault

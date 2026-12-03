@@ -1,0 +1,11 @@
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:50172 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:50180 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:52468 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:64148 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:64160 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:43126 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:33252 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] 2026-07-10 04:08:30.353 | WARNING  | Mojing.runtime.dream_monitor:run:58 - MemoryLedgerDreamMonitor check failed: can't subtract offset-naive and offset-aware datetimes
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:33264 - "GET /health HTTP/1.1" 200 OK
+[pod/mojing-agent-54dc77b87c-dfxgx/mojing-agent] INFO:     172.31.36.97:56984 - "GET /health HTTP/1.1" 200 OK
+error: container "mojing-agent" in pod "mojing-agent-d7d8cc865-mq294" is not available

@@ -1,0 +1,115 @@
+<!-- Outer wrapper creates a 100%×100% square via padding-bottom trick -->
+<view wx:if="{{appearance === 'rose'}}" class="rose-radar">
+  <image class="rose-radar__chart" src="{{roseChartSrc}}" mode="aspectFit" />
+  <text wx:for="{{dimensions}}" wx:key="name" class="rose-radar__label rose-radar__label--{{index}}">{{item.name}}</text>
+</view>
+<view wx:else class="radar-outer">
+  <view class="radar-inner">
+
+    <!-- ─── Pentagon background levels (outer → inner) ─── -->
+    <view
+      wx:for="{{bgLevels}}"
+      wx:key="index"
+      class="radar-fill"
+      style="clip-path: {{item.clipPath}}; -webkit-clip-path: {{item.clipPath}}; background: {{item.bg}}"
+    />
+
+    <!-- ─── Axis lines from center to each outer vertex ─── -->
+    <view
+      wx:for="{{axisLines}}"
+      wx:key="index"
+      class="radar-axis"
+      style="transform: rotate({{item.deg}}deg)"
+    />
+
+    <!-- ─── Decorative concentric circles (above pentagons) ─── -->
+    <view class="radar-circle radar-circle-5" />
+    <view class="radar-circle radar-circle-4" />
+    <view class="radar-circle radar-circle-3" />
+    <view class="radar-circle radar-circle-2" />
+    <view class="radar-circle radar-circle-1" />
+
+    <!-- ─── Outer decorative star ring ─── -->
+    <!-- 4 large ✦ at top / right / bottom / left -->
+    <text class="radar-star radar-star--lg" style="left:50%;top:21%">✦</text>
+    <text class="radar-star radar-star--lg" style="left:79%;top:50%">✦</text>
+    <text class="radar-star radar-star--lg" style="left:50%;top:79%">✦</text>
+    <text class="radar-star radar-star--lg" style="left:21%;top:50%">✦</text>
+    <!-- 12 small ✧ at intermediate angles -->
+    <text class="radar-star radar-star--sm" style="left:61.1%;top:23.2%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:70.5%;top:29.5%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:76.8%;top:38.9%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:76.8%;top:61.1%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:70.5%;top:70.5%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:61.1%;top:76.8%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:38.9%;top:76.8%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:29.5%;top:70.5%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:23.2%;top:61.1%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:23.2%;top:38.9%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:29.5%;top:29.5%">✧</text>
+    <text class="radar-star radar-star--sm" style="left:38.9%;top:23.2%">✧</text>
+
+    <!-- ─── Data polygon ─── -->
+    <view
+      class="radar-data-fill"
+      style="clip-path: {{dataPolygon}}; -webkit-clip-path: {{dataPolygon}}"
+    />
+
+    <!-- ─── Data dots ─── -->
+    <view
+      wx:for="{{dataDots}}"
+      wx:key="index"
+      class="radar-dot radar-dot--{{item.statusType}}"
+      style="left: {{item.left}}; top: {{item.top}}"
+    />
+
+    <!-- ─── Center dot ─── -->
+    <view class="radar-center" />
+
+    <!-- ═══════════════════════════════════
+         Labels — positions matched 1:1 to Figma
+         Container = 324.75×323.22px in Figma ≈ square
+         ═══════════════════════════════════ -->
+
+    <!-- 匀净度 — top center -->
+    <view class="radar-lbl radar-lbl-0">
+      <text class="radar-lbl-name">{{dimensions[0].name}}</text>
+      <view class="radar-badge radar-badge--{{dimensions[0].statusType}}">
+        <text class="radar-badge-text">{{dimensions[0].status}}</text>
+      </view>
+    </view>
+
+    <!-- 水油平衡 — top right -->
+    <view class="radar-lbl radar-lbl-1">
+      <text class="radar-lbl-name">{{dimensions[1].name}}</text>
+      <view class="radar-badge radar-badge--{{dimensions[1].statusType}}">
+        <text class="radar-badge-text">{{dimensions[1].status}}</text>
+      </view>
+    </view>
+
+    <!-- 纹理细腻 — bottom right -->
+    <view class="radar-lbl radar-lbl-2">
+      <text class="radar-lbl-name">{{dimensions[2].name}}</text>
+      <view class="radar-badge radar-badge--{{dimensions[2].statusType}}">
+        <text class="radar-badge-text">{{dimensions[2].status}}</text>
+      </view>
+    </view>
+
+    <!-- 紧致抗老 — bottom left (right-aligned) -->
+    <view class="radar-lbl radar-lbl-3">
+      <text class="radar-lbl-name">{{dimensions[3].name}}</text>
+      <view class="radar-badge radar-badge--{{dimensions[3].statusType}}">
+        <text class="radar-badge-text">{{dimensions[3].status}}</text>
+      </view>
+    </view>
+
+    <!-- 健康度 — left (right-aligned) -->
+    <view class="radar-lbl radar-lbl-4">
+      <text class="radar-lbl-name">{{dimensions[4].name}}</text>
+      <view class="radar-badge radar-badge--{{dimensions[4].statusType}}">
+        <text class="radar-badge-text">{{dimensions[4].status}}</text>
+      </view>
+    </view>
+
+  </view>
+</view>

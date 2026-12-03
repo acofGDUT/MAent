@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+!hotgo/web/.env
+!hotgo/web/.env.development
+!hotgo/web/.env.production
+kubeconfig.yaml
+*.pem
+credentials.json
+.venv/
+node_modules/
+dist/
+server/logs/
+server/temp/
+__pycache__/
+.DS_Store

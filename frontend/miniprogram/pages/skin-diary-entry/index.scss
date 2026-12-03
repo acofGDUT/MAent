@@ -1,0 +1,28 @@
+.entry-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  background: #fff;
+}
+
+.entry-message {
+  color: #8f8580;
+  font-size: 28rpx;
+}
+
+.retry-button {
+  margin: 0;
+  padding: 0 36rpx;
+  color: #8b5e50;
+  font-size: 28rpx;
+  line-height: 72rpx;
+  border-radius: 36rpx;
+  background: #fff4f1;
+}
+
+.retry-button::after {
+  border: 0;
+}

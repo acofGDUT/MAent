@@ -1,0 +1,10 @@
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:60078 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:33090 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:36784 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:36794 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:59476 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:55972 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:55978 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:63908 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:42704 - "GET /healthz HTTP/1.1" 200 OK
+[pod/skindiary-c8875b94c-7jm22/api] INFO:     172.31.36.97:42714 - "GET /healthz HTTP/1.1" 200 OK

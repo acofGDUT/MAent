@@ -1,0 +1,7 @@
+{
+  "renderer": "webview",
+  "usingComponents": {
+    "login-sheet": "/components/login-sheet/index",
+    "mirror-orb": "/components/mirror-orb/index"
+  }
+}

@@ -1,0 +1,50 @@
+<view class="skin-signal-card">
+  <view class="card-inner">
+    <text class="section-title-text">肌肤小信号</text>
+
+    <view class="signal-face-row">
+      <view class="face-frame">
+        <image
+          class="signal-face-image"
+          src="{{faceImageSrc}}"
+          mode="aspectFit"
+        />
+      </view>
+
+      <view class="face-col">
+        <view
+          wx:for="{{areaLabels}}"
+          wx:key="key"
+          class="face-col-label"
+        >
+          <text class="face-label-area">{{item.display}}</text>
+          <text class="face-label-conditions">{{item.conditions}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="signal-info-card">
+      <view class="signal-info-content">
+        <view class="signal-info-text-wrap" wx:if="{{signalTextTop}}">
+          <text class="signal-info-text">{{signalTextTop}}</text>
+        </view>
+
+        <view class="signal-tags">
+          <view
+            class="signal-tag"
+            wx:for="{{signalTags}}"
+            wx:key="*this"
+          >
+            <text class="signal-tag-text">{{item}}</text>
+          </view>
+        </view>
+
+        <text class="signal-footer-text">{{signalFooter}}</text>
+      </view>
+    </view>
+
+    <view class="signal-view-btn" bindtap="handleViewSignals">
+      <text class="signal-view-btn-text">逐一查看 →</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,183 @@
+/* ===== 页面根容器 ===== */
+.p5-service-page {
+  padding: 0 0 80rpx;
+  box-sizing: border-box;
+}
+
+/* ===== 通用节标题行 ===== */
+.p5-section-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.p5-header-icon-wrap {
+  flex-shrink: 0;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 20rpx;
+  border: 1.5rpx solid rgba(212, 176, 106, 0.15);
+  background: linear-gradient(135deg, #fdf3ec 0%, #fbf0e8 25%, #f9ede5 50%, #f7ebe1 75%, #f5e8de 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.p5-header-icon {
+  width: 26rpx;
+  height: 26rpx;
+}
+
+.p5-header-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.p5-heading {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #2b2b2b;
+  font-family: "Noto Serif SC", serif;
+  line-height: 36rpx;
+}
+
+.p5-subheading {
+  font-size: 18rpx;
+  color: #6aabcc;
+  line-height: 29rpx;
+  font-family: "Noto Sans SC", sans-serif;
+}
+
+/* ===== 肌肤日记卡 ===== */
+.journal-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+  margin-left: 72rpx;
+  margin-bottom: 32rpx;
+}
+
+.journal-bullet {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.bullet-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: #d4b06a;
+  flex-shrink: 0;
+}
+
+.bullet-text {
+  font-size: 20rpx;
+  color: #5a4f48;
+  font-family: "Noto Sans SC", sans-serif;
+  line-height: 30rpx;
+}
+
+/* 唤醒按钮 */
+.journal-cta-btn {
+  width: 100%;
+  height: 84rpx;
+  border-radius: 9999rpx;
+  background: linear-gradient(172deg, #f2c4b3 0%, #e8ad9a 50%, #d4a08a 100%);
+  box-shadow: 0 6rpx 24rpx 0 rgba(100, 140, 220, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.journal-cta-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 2rpx 0 0 rgba(255, 255, 255, 0.2);
+  border-radius: 9999rpx;
+}
+
+.journal-cta-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #fff;
+  font-family: "Noto Sans SC", sans-serif;
+  line-height: 36rpx;
+  margin-right: 8rpx;
+}
+
+.journal-cta-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+/* ===== 评分卡 ===== */
+.rating-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #2b2b2b;
+  font-family: "Noto Serif SC", serif;
+  text-align: center;
+  line-height: 36rpx;
+  margin-bottom: 8rpx;
+}
+
+.rating-subtitle {
+  display: block;
+  font-size: 18rpx;
+  color: #9a8a7a;
+  font-family: "Noto Sans SC", sans-serif;
+  text-align: center;
+  line-height: 27rpx;
+  margin-bottom: 32rpx;
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.star-btn {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.star-icon {
+  width: 40rpx;
+  height: 40rpx;
+}
+
+.rating-feedback {
+  display: block;
+  text-align: center;
+  font-size: 22rpx;
+  color: #90c4a9;
+  font-family: "Noto Sans SC", sans-serif;
+  line-height: 33rpx;
+  margin-bottom: 16rpx;
+}
+
+.rating-dismiss {
+  display: block;
+  text-align: center;
+  font-size: 18rpx;
+  font-weight: 500;
+  color: #bbb;
+  font-family: "Noto Sans SC", sans-serif;
+  line-height: 27rpx;
+}

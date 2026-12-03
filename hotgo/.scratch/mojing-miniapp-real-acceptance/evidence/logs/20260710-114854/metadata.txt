@@ -1,0 +1,7 @@
+run_id=20260710-114854
+collected_at=2026-07-10T12:08:46+08:00
+namespace=test
+since=60m
+local_lines=800
+kubeconfig_path=/Volumes/tiancai/魔镜重构/调研/vke-from-zero-example/kubeconfig.yaml
+failure_count=0

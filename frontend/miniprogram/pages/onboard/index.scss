@@ -1,0 +1,13 @@
+@import '../../styles/auth-flow.scss';
+page { height: 100%; background: $flow-bg; }
+.onboard-page { @include flow-page; min-height: 100vh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; }
+.onboard-hero { width: 750rpx; height: 750rpx; flex-shrink: 0; }
+.onboard-copy { text-align: center; padding: 62rpx 40rpx 48rpx; }
+.onboard-title { display: block; font-size: 50rpx; font-weight: 700; line-height: 66rpx; white-space: pre-line; }
+.onboard-subtitle { display: block; margin-top: 26rpx; color: $flow-muted; font-size: 24rpx; line-height: 38rpx; }
+.onboard-actions { width: 100%; box-sizing: border-box; margin-top: auto; padding: 48rpx 40rpx calc(28rpx + env(safe-area-inset-bottom)); text-align: center; }
+.onboard-btn { @include flow-button; }
+.onboard-btn--press { opacity: .85; }
+.onboard-skip { padding: 36rpx 12rpx; color: $flow-muted; font-size: 24rpx; line-height: 36rpx; }
+.onboard-duration { display: block; font-size: 18rpx; line-height: 28rpx; color: #b9adb3; }
+@media (max-height: 720px) { .onboard-hero { height: 650rpx; overflow: hidden; } .onboard-copy { padding-top: 30rpx; } }

@@ -1,0 +1,205 @@
+<view class="page" style="--accent: {{accentColor}}; --soft: {{softColor}};">
+  <view class="page__safe-area" style="height: {{statusBarHeight}}px;" />
+
+  <view class="page__header">
+    <view>
+      <text class="page__title">我的肌肤</text>
+      <text class="page__subtitle">{{contextHint}}</text>
+    </view>
+    <view class="page__header-mark">
+      <text class="page__header-mark-text">✦</text>
+    </view>
+  </view>
+
+  <view wx:if="{{hasDateSelection}}" class="page__date-wrap">
+    <view
+      class="page__date-arrow {{canGoPrevious ? '' : 'page__date-arrow--disabled'}}"
+      bind:tap="onDateNavigate"
+      data-direction="previous"
+    >
+      <text class="page__date-arrow-text">‹</text>
+    </view>
+    <view class="page__date-current" bind:tap="onDatePickerToggle">
+      <text class="page__date-current-text">{{selectedDisplayDate}}</text>
+      <text class="page__date-action">选择日期</text>
+      <text class="page__date-caret">›</text>
+    </view>
+    <view
+      class="page__date-arrow {{canGoNext ? '' : 'page__date-arrow--disabled'}}"
+      bind:tap="onDateNavigate"
+      data-direction="next"
+    >
+      <text class="page__date-arrow-text">›</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="page__content page__content--loading">
+    <view class="page__skeleton page__skeleton--title" />
+    <view class="page__skeleton page__skeleton--body" />
+    <view class="page__skeleton-grid">
+      <view wx:for="{{skeletonSteps}}" wx:key="*this" class="page__skeleton page__skeleton--step" />
+    </view>
+  </view>
+
+  <view wx:elif="{{error}}" class="page__state page__state--error">
+    <text class="page__state-title">暂时无法加载肌肤日记</text>
+    <text class="page__state-desc">请检查网络后再试一次</text>
+    <view class="page__retry" bind:tap="onRetry"><text class="page__retry-text">重新加载</text></view>
+  </view>
+
+  <view wx:elif="{{selectedMode === 'no_record'}}" class="page__state page__state--no-record">
+    <view class="page__empty-mark"><text class="page__empty-mark-text">肌</text></view>
+    <text class="page__state-title">该日暂无肌肤日记</text>
+    <text class="page__state-desc">你可以查看最近一次检测结果，或在日历中选择其它日期。</text>
+    <view class="page__retry page__retry--latest" bind:tap="onViewLatestRecord">
+      <text class="page__retry-text">查看最近一次检测结果</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{!diary}}" class="page__state">
+    <view class="page__empty-mark"><text class="page__empty-mark-text">肌</text></view>
+    <text class="page__state-title">暂无肌肤日记</text>
+    <text class="page__state-desc">完成一次深度检测后，这里会保存你的检测结果和护理方案。</text>
+  </view>
+
+  <view wx:else class="page__content">
+    <view class="page__plan-card {{recordContext === 'today' ? 'page__plan-card--interactive' : ''}}" style="{{planCardStyle}}" bind:tap="onPlanCardTap">
+      <view class="page__plan-orb page__plan-orb--large" />
+      <view class="page__plan-orb page__plan-orb--small" />
+      <view class="page__plan-heading">
+        <text class="page__section-kicker">{{planSectionTitle}}</text>
+        <text class="page__plan-title">{{diary.stateLabel}}</text>
+        <text class="page__plan-summary">{{diary.summary}}</text>
+      </view>
+
+      <block wx:if="{{showPlanDetails}}">
+        <view class="page__plan-meta">
+          <text class="page__meta-chip">{{activeTabLabel}}</text>
+          <text wx:if="{{detectionTimeLabel}}" class="page__meta-time">{{detectionTimeLabel}}</text>
+        </view>
+
+        <view wx:if="{{hasSteps}}" class="page__steps-grid">
+          <view
+            wx:for="{{visibleSteps}}"
+            wx:key="order"
+            class="page__step"
+            catch:tap="onStepTap"
+          >
+            <view class="page__step-thumb"><text class="page__step-order">{{item.order}}</text></view>
+            <view class="page__step-content">
+              <text class="page__step-title">{{item.title}}</text>
+              <text class="page__step-usage">{{item.usage_summary || item.usage}}</text>
+              <text class="page__step-effect">{{item.effect}}</text>
+            </view>
+          </view>
+        </view>
+
+        <text wx:else class="page__steps-empty">本次检测暂未生成护理步骤</text>
+
+        <view wx:if="{{hasMoreSteps}}" class="page__more-steps" catch:tap="onStepTap">
+          <text class="page__more-steps-text">查看完整方案</text>
+          <text class="page__more-steps-arrow">›</text>
+        </view>
+
+        <view wx:if="{{planSwitchLabel}}" class="page__plan-switch" catch:tap="onPlanSwitch">
+          <text class="page__plan-switch-text">{{planSwitchLabel}}</text>
+        </view>
+      </block>
+    </view>
+
+    <view wx:if="{{recordContext === 'today' && dailyAdviceItems.length}}" class="page__daily-advice">
+      <view class="page__daily-advice-heading">
+        <text class="page__daily-advice-title">今天值得注意</text>
+        <text class="page__daily-advice-count">Agent精选{{dailyAdviceItems.length}}条</text>
+      </view>
+      <view class="page__daily-advice-list">
+        <view wx:for="{{dailyAdviceItems}}" wx:key="type" class="page__daily-advice-row">
+          <view class="page__daily-advice-icon page__daily-advice-icon--{{item.type}}">
+            <text class="page__daily-advice-icon-text">{{item.icon}}</text>
+          </view>
+          <view class="page__daily-advice-content">
+            <text class="page__daily-advice-row-title">{{item.title}}</text>
+            <text class="page__daily-advice-row-desc">{{item.description}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view
+      wx:if="{{sourceImageUrls.length}}"
+      class="page__source-image-card"
+      catch:tap="onImageTap"
+      data-images="{{sourceImageUrls}}"
+      data-index="{{0}}"
+      data-label="当日影像"
+    >
+      <image class="page__source-image-thumb" src="{{sourceImageUrl}}" mode="aspectFill" />
+      <view class="page__source-image-content">
+        <text class="page__source-image-title">当日影像</text>
+        <text class="page__source-image-desc">当日在镜前拍摄的照片</text>
+      </view>
+      <text class="page__source-image-count">{{sourceImageUrls.length}}张</text>
+      <text class="page__source-image-arrow">›</text>
+    </view>
+
+    <block wx:if="{{recordContext !== 'today'}}">
+      <view class="page__issues-heading">
+        <view>
+          <text class="page__issues-title">{{chipsSectionTitle}}</text>
+          <text class="page__issues-desc">完整展示本次问题解析与护理建议</text>
+        </view>
+        <text wx:if="{{displayChips.length}}" class="page__issues-count">{{displayChips.length}} 项</text>
+      </view>
+
+      <view wx:if="{{displayChips.length}}" class="page__issues-list">
+        <view
+          wx:for="{{displayChips}}"
+          wx:for-index="chipIndex"
+          wx:key="label"
+          class="page__issue-card"
+        >
+          <view wx:if="{{item.imageUrl}}" class="page__issue-image-wrap" catch:tap="onImageTap" data-images="{{item.imageUrls}}" data-index="{{0}}" data-label="{{item.label}}">
+            <image
+              class="page__issue-image"
+              src="{{item.imageUrl}}"
+              mode="aspectFill"
+              data-chip-index="{{chipIndex}}"
+              bind:error="onIssueImageError"
+              aria-label="{{item.label}}切片图"
+            />
+          </view>
+          <view wx:else class="page__issue-image-placeholder"><text class="page__issue-image-mark">肌</text></view>
+
+          <view class="page__issue-content">
+            <view class="page__issue-title-row">
+              <text class="page__issue-title">{{item.label}}</text>
+            </view>
+            <view wx:if="{{item.analysis}}" class="page__issue-section">
+              <text class="page__issue-section-title">问题解析</text>
+              <text class="page__issue-section-body">{{item.analysis}}</text>
+            </view>
+            <view wx:if="{{item.careText}}" class="page__issue-section">
+              <text class="page__issue-section-title">护理建议</text>
+              <text class="page__issue-section-body">{{item.careText}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:else class="page__issues-empty">
+        <text class="page__issues-empty-title">本次没有标记具体问题</text>
+        <text class="page__issues-empty-desc">护理方案已根据这次检测结果整理完成。</text>
+      </view>
+    </block>
+  </view>
+
+  <image-preview
+    wx:if="{{showImagePreview}}"
+    images="{{previewImages}}"
+    current="{{previewCurrent}}"
+    captions="{{previewCaptions}}"
+    caption-texts="{{previewCaptionTexts}}"
+    bind:close="onPreviewClose"
+    bind:change="onPreviewChange"
+  />
+</view>

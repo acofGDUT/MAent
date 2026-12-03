@@ -1,0 +1,92 @@
+<view class="p5-service-page">
+
+  <!-- ===== 肌肤日记 ===== -->
+  <view class="report-section">
+    <view class="magic-card">
+      <view class="card-corner card-corner-tl"></view>
+      <view class="card-corner card-corner-tr"></view>
+      <view class="card-corner card-corner-bl"></view>
+      <view class="card-corner card-corner-br"></view>
+      <view class="card-edge card-edge-top">✦</view>
+      <view class="card-edge card-edge-bottom">✦</view>
+      <view class="card-edge card-edge-left">✦</view>
+      <view class="card-edge card-edge-right">✦</view>
+
+      <view class="card-inner">
+        <!-- 标题行 -->
+        <view class="p5-section-header">
+          <view class="p5-header-icon-wrap">
+            <image class="p5-header-icon" src="{{journalSectionIcon}}" mode="aspectFit" />
+          </view>
+          <view class="p5-header-text">
+            <text class="p5-heading">肌肤日记</text>
+            <text class="p5-subheading">你的变美故事才刚刚开始～</text>
+          </view>
+        </view>
+
+        <!-- 功能亮点列表 -->
+        <view class="journal-bullets">
+          <view class="journal-bullet" wx:for="{{journalBullets}}" wx:key="*this">
+            <view class="bullet-dot"></view>
+            <text class="bullet-text">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 唤醒按钮 -->
+        <view class="journal-cta-btn" bindtap="handleJournalCta">
+          <text class="journal-cta-text">唤醒肌肤日记</text>
+          <image class="journal-cta-icon" src="{{journalBtnIcon1}}" mode="aspectFit" />
+          <image class="journal-cta-icon" src="{{journalBtnIcon2}}" mode="aspectFit" />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 评分卡 ===== -->
+  <view class="report-section" wx:if="{{showRatingCard}}">
+    <view class="magic-card">
+      <view class="card-corner card-corner-tl"></view>
+      <view class="card-corner card-corner-tr"></view>
+      <view class="card-corner card-corner-bl"></view>
+      <view class="card-corner card-corner-br"></view>
+      <view class="card-edge card-edge-top">✦</view>
+      <view class="card-edge card-edge-bottom">✦</view>
+      <view class="card-edge card-edge-left">✦</view>
+      <view class="card-edge card-edge-right">✦</view>
+
+      <view class="card-inner">
+        <text class="rating-title">给本次肌肤秘典打个分吧～</text>
+        <text class="rating-subtitle">星星越多，魔镜魔法越强大哦~</text>
+
+        <!-- 5 星 -->
+        <view class="rating-stars">
+          <view
+            class="star-btn"
+            wx:for="{{stars}}"
+            wx:key="*this"
+            bindtap="handleStarTap"
+            data-star="{{item}}"
+          >
+            <image
+              class="star-icon"
+              src="{{starRating >= item ? starIconFilled : starIconEmpty}}"
+              mode="aspectFit"
+            />
+          </view>
+        </view>
+
+        <!-- 评分反馈文字 -->
+        <text class="rating-feedback" wx:if="{{ratingFeedback}}">{{ratingFeedback}}</text>
+
+        <!-- 跳过 -->
+        <text class="rating-dismiss" bindtap="handleDismiss">收起魔法 · 下次再说</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 页脚 -->
+  <view class="report-footer">
+    <text class="report-footer-text">✦ · 魔镜肌肤科技 · ✦</text>
+  </view>
+
+</view>

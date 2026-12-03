@@ -1,0 +1,67 @@
+<!-- Figma 1613:2496 手机号登录全屏页 -->
+<view class="phone-login-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="phone-login-nav">
+    <view class="phone-login-back" bindtap="onBack" hover-class="phone-login-back--hover">
+      <view class="phone-login-back__icon" />
+    </view>
+    <text class="phone-login-nav__title">手机号登录</text>
+    <view class="phone-login-nav__spacer" />
+  </view>
+
+  <scroll-view class="phone-login-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="phone-login-body">
+      <text class="phone-login-h1">验证手机号</text>
+      <text class="phone-login-sub">用于同步设备与肌肤记录</text>
+
+      <text class="phone-login-label">手机号</text>
+      <view class="phone-login-field {{phoneFocused ? 'phone-login-field--focus' : ''}}">
+        <input
+          class="phone-login-input"
+          type="number"
+          maxlength="11"
+          placeholder="请输入手机号"
+          placeholder-class="phone-login-input-ph"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+          bindfocus="onPhoneFocus"
+          bindblur="onPhoneBlur"
+        />
+      </view>
+
+      <text class="phone-login-label phone-login-label--second">验证码</text>
+      <view class="phone-login-code-row">
+        <view class="phone-login-field phone-login-field--grow {{codeFocused ? 'phone-login-field--focus' : ''}}">
+          <input
+            class="phone-login-input"
+            type="number"
+            maxlength="6"
+            placeholder="请输入验证码"
+            placeholder-class="phone-login-input-ph"
+            value="{{code}}"
+            bindinput="onCodeInput"
+            bindfocus="onCodeFocus"
+            bindblur="onCodeBlur"
+          />
+        </view>
+        <view class="phone-login-send" bindtap="onSendCode">
+          <view class="phone-login-send__text {{countdown > 0 ? 'phone-login-send__text--counting' : ''}} {{phone.length >= 11 ? 'phone-login-send__text--active' : ''}}">
+            {{countdown > 0 ? countdown + 's 后重发' : '发送验证码'}}
+          </view>
+        </view>
+      </view>
+
+      <view class="phone-login-submit" hover-class="phone-login-submit--press" bindtap="onActivate">
+        <text class="phone-login-submit__label">登录并继续</text>
+      </view>
+
+      <view class="phone-login-foot">
+        <text class="phone-login-foot__line">
+          <text class="phone-login-foot__plain">登录即表示同意</text>
+          <text class="phone-login-foot__link" catchtap="goAgreement">《用户协议》</text>
+          <text class="phone-login-foot__plain">与</text>
+          <text class="phone-login-foot__link" catchtap="goPrivacy">《隐私政策》</text>
+        </text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

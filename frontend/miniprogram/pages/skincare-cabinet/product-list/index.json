@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "product-card": "/components/skincare-cabinet/product-card/index",
+    "product-detail-modal": "/components/skincare-cabinet/product-detail-modal/index"
+  },
+  "navigationStyle": "custom"
+}

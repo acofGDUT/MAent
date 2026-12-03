@@ -1,0 +1,35 @@
+<!-- Figma: node 1-2912 (晨间) / 1-3555 (晚间) -->
+<view class="step-card">
+  <!-- 标题：晨间/晚间 -->
+  <view class="step-card__header">
+    <text class="step-card__title">{{type === 'morning' ? '晨间护肤 · 详细步骤' : '晚间护肤 · 详细步骤'}}</text>
+  </view>
+
+  <!-- 步骤列表 -->
+  <view class="step-card__steps">
+    <view
+      class="step-card__step"
+      wx:for="{{steps}}"
+      wx:key="order"
+    >
+      <!-- 步骤标题：步骤 N · 名称 -->
+      <view class="step-card__step-title-row">
+        <text class="step-card__step-title">步骤 {{item.order}} · {{item.title}}</text>
+      </view>
+
+      <!-- 左侧竖线 + 用法/功效 -->
+      <view class="step-card__step-body">
+        <!-- 用法 -->
+        <view class="step-card__step-section">
+          <text class="step-card__step-label">用法：</text>
+          <text class="step-card__step-content">{{item.usage}}</text>
+        </view>
+        <!-- 功效 -->
+        <view class="step-card__step-section">
+          <text class="step-card__step-label">功效：</text>
+          <text class="step-card__step-content">{{item.effect}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

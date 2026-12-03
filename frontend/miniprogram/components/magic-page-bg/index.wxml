@@ -1,0 +1,16 @@
+<view class="magic-bg-wrap" style="{{bgStyle ? 'background:' + bgStyle : ''}}">
+  <!-- 装饰星点 - 左列 -->
+  <view wx:if="{{!quiet}}" class="star-col star-col--left">
+    <text class="star star--sm" wx:for="{{leftStars}}" wx:key="index">{{item}}</text>
+  </view>
+
+  <!-- 装饰星点 - 右列 -->
+  <view wx:if="{{!quiet}}" class="star-col star-col--right">
+    <text class="star star--sm" wx:for="{{rightStars}}" wx:key="index">{{item}}</text>
+  </view>
+
+  <!-- 实际内容 -->
+  <view class="magic-bg-content">
+    <slot></slot>
+  </view>
+</view>

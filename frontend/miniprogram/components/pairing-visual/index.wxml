@@ -1,0 +1,8 @@
+<view class="pairing-visual">
+  <view class="pairing-visual__mirror"><mirror-orb size="md" /></view>
+  <view class="pairing-visual__link">
+    <view class="pairing-visual__endpoint"><view class="pairing-visual__phone"><view /></view></view>
+    <view class="pairing-visual__line"><view class="pairing-visual__dot" /></view>
+    <view class="pairing-visual__endpoint"><text class="pairing-visual__sparkle">✦</text></view>
+  </view>
+</view>

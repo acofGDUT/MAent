@@ -1,0 +1,38 @@
+<view wx:if="{{!hidden}}" class="hub-tabs hub-tabs--cover">
+  <view
+    class="hub-tabs__item {{selected === 0 ? 'hub-tabs__item--on' : ''}}"
+    bindtap="switchTab"
+    data-path="/pages/chat-detail/index"
+    data-index="0"
+  >
+    <text class="hub-tabs__glyph">✦</text>
+    <text class="hub-tabs__label">Agent</text>
+  </view>
+  <view
+    class="hub-tabs__item {{selected === 1 ? 'hub-tabs__item--on' : ''}}"
+    bindtap="switchTab"
+    data-path="/pages/skin-diary/index"
+    data-index="1"
+  >
+    <text class="hub-tabs__glyph">◎</text>
+    <text class="hub-tabs__label">肌肤</text>
+  </view>
+  <view
+    class="hub-tabs__item {{selected === 2 ? 'hub-tabs__item--on' : ''}}"
+    bindtap="switchTab"
+    data-path="/pages/skincare-cabinet/index"
+    data-index="2"
+  >
+    <text class="hub-tabs__glyph">▦</text>
+    <text class="hub-tabs__label">护肤</text>
+  </view>
+  <view
+    class="hub-tabs__item {{selected === 3 ? 'hub-tabs__item--on' : ''}}"
+    bindtap="switchTab"
+    data-path="/pages/profile/index"
+    data-index="3"
+  >
+    <text class="hub-tabs__glyph">○</text>
+    <text class="hub-tabs__label">我的</text>
+  </view>
+</view>

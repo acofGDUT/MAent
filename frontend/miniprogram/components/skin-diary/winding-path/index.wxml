@@ -1,0 +1,37 @@
+<!--
+  最佳实践：百分比定位
+  - 容器用 padding-bottom 锁定 SVG 宽高比（392.328/322.401≈121.7%）
+  - 所有 overlay 元素（皇冠、step-node、箭头）均用百分比坐标，随容器等比缩放
+-->
+<view class="winding-path" style="padding-bottom: {{pathPaddingBottom}}%;">
+  <image class="winding-path__bg" src="{{windingPathUrl}}" mode="aspectFit" />
+
+  <!-- 终点皇冠 -->
+  <image wx:if="{{showCrown}}" class="winding-path__crown" src="{{crownUrl}}" mode="aspectFit" style="left: {{crownLeft}}%; top: {{crownTop}}%; z-index: 3;" />
+
+  <!-- 左切换箭头 -->
+  <view class="winding-path__arrow winding-path__arrow--left" bind:tap="onSwitchLeft">
+    <text class="winding-path__arrow-icon">‹</text>
+  </view>
+
+  <!-- 右切换箭头 -->
+  <view class="winding-path__arrow winding-path__arrow--right" bind:tap="onSwitchRight">
+    <text class="winding-path__arrow-icon">›</text>
+  </view>
+
+  <!-- step-node 浮动卡 -->
+  <block wx:for="{{displaySteps}}" wx:key="order">
+    <view
+      class="winding-path__node"
+      style="left: {{item._posLeft}}%; top: {{item._posTop}}%;"
+    >
+      <step-node
+        step="{{item}}"
+        index="{{index}}"
+        active-tab="{{activeTab}}"
+        bind:tap="onStepTap"
+      />
+    </view>
+  </block>
+
+</view>

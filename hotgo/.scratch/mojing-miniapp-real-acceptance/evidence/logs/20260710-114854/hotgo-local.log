@@ -1,0 +1,139 @@
+2026-07-10T11:48:45.035+08:00 [DEBU] SetServerRoot path: resource/public
+2026-07-10T11:48:45.187+08:00 [DEBU] /Volumes/tiancai/魔镜重构/hotgo/server/inte
+rnal/websocket/init.go:29: start websocket..
+2026-07-10T11:48:45.344+08:00 [INFO] {f0531c5c11d1c018fd1a5211b303eaa3} /Volumes
+/tiancai/魔镜重构/hotgo/server/internal/cmd/mojing_device_mqtt.go:26: Mojing dev
+ice MQTT subscriber started: map[string]interface {}{"backend_identity_mode":"st
+atic", "device_key":"xz_***r01", "device_secret":"", "last_error":"", "subscribe
+_topic":"$iot/+/user/+", "subscriber":"connected"}
+2026-07-10T11:48:45.353+08:00 [INFO] /Volumes/tiancai/魔镜重构/hotgo/server/inte
+rnal/cmd/http.go:129: swagger ui is serving at address: http://127.0.0.1:18082/s
+wagger/
+2026-07-10T11:48:45.379+08:00 [INFO] /Volumes/tiancai/魔镜重构/hotgo/server/inte
+rnal/cmd/http.go:129: openapi specification is serving at address: http://127.0.
+0.1:18082/api.json
+2026-07-10T11:48:45.398+08:00 [INFO] pid[64260]: http server started listening o
+n [127.0.0.1:18082]
+2026-07-10T11:48:45.423+08:00 {d00c587811d1c018fe1a52113af64a4e} 200 "GET http 1
+27.0.0.1:18082 /ready HTTP/1.1" 0.024, 127.0.0.1, "", "curl/8.7.1"
+2026-07-10T11:48:54.151+08:00 {d810e78013d1c018ff1a5211b6ed093d} 200 "GET http 1
+27.0.0.1:18082 /ready HTTP/1.1" 0.015, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:54.209+08:00 {c8ce238213d1c018001b52110bc4a56e} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/verification-codes/send HTTP/1.1" 0.053, 127.0.
+0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:54.384+08:00 {287e848513d1c018011b521184962256} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/phone-code-login HTTP/1.1" 0.171, 127.0.0.1, ""
+, "Python-urllib/3.13"
+2026-07-10T11:48:54.557+08:00 {706e199013d1c018021b521103f01d48} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/user/profile HTTP/1.1" 0.166, 127.0.0.1, "", "Python-
+urllib/3.13"
+2026-07-10T11:48:57.163+08:00 {30255a2d14d1c018031b521127192b8b} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skincare-cabinet/products?limit=100 HTTP/1.1" 0.134,
+127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:57.279+08:00 {00d4a03514d1c018041b5211e980f26d} 200 "DELETE htt
+p 127.0.0.1:18082 /api/mojing/skincare-cabinet/products/15 HTTP/1.1" 0.111, 127.
+0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:57.409+08:00 {f8df903c14d1c018051b52119563862f} 200 "DELETE htt
+p 127.0.0.1:18082 /api/mojing/skincare-cabinet/products/14 HTTP/1.1" 0.125, 127.
+0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:57.550+08:00 {b896674414d1c018061b52119f40497d} 200 "DELETE htt
+p 127.0.0.1:18082 /api/mojing/skincare-cabinet/products/13 HTTP/1.1" 0.135, 127.
+0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:57.667+08:00 {18c2bf4c14d1c018071b5211f00292af} 200 "POST http
+127.0.0.1:18082 /api/mojing/skincare-cabinet/products HTTP/1.1" 0.111, 127.0.0.1
+, "", "Python-urllib/3.13"
+2026-07-10T11:48:57.800+08:00 {2850ed5314d1c018081b5211fd68aa3e} 200 "POST http
+127.0.0.1:18082 /api/mojing/skincare-cabinet/products HTTP/1.1" 0.123, 127.0.0.1
+, "", "Python-urllib/3.13"
+2026-07-10T11:48:57.919+08:00 {1820805b14d1c018091b5211747dcaf3} 200 "POST http
+127.0.0.1:18082 /api/mojing/skincare-cabinet/products HTTP/1.1" 0.116, 127.0.0.1
+, "", "Python-urllib/3.13"
+2026-07-10T11:48:58.084+08:00 {7025ad6214d1c0180a1b5211958d97bd} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skin-diaries/latest HTTP/1.1" 0.161, 127.0.0.1, "", "
+Python-urllib/3.13"
+2026-07-10T11:48:58.217+08:00 {40eb7b6c14d1c0180b1b5211f8b42d3d} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skin-diaries/history?pageNo=1&pageSize=5 HTTP/1.1" 0.
+129, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:58.346+08:00 {68717a7414d1c0180c1b521121ee89ff} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skin-diaries/service_content%3Amojing-acceptance-04-0
+6-skindiary-latest%3Askin_diary%3Alatest HTTP/1.1" 0.124, 127.0.0.1, "", "Python
+-urllib/3.13"
+2026-07-10T11:48:58.595+08:00 {b8ff3e7c14d1c0180d1b52117babc328} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/deep-reports?limit=5 HTTP/1.1" 0.242, 127.0.0.1, "",
+"Python-urllib/3.13"
+2026-07-10T11:48:58.767+08:00 {a0fde58a14d1c0180e1b52113ba01fd6} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/deep-reports/mojing-acceptance-04-06-deepreport-task
+HTTP/1.1" 0.168, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:58.933+08:00 {8020299514d1c0180f1b52113202df96} 200 "POST http
+127.0.0.1:18082 /api/mojing/deep-reports/mojing-acceptance-04-06-deepreport-task
+/read HTTP/1.1" 0.163, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:59.112+08:00 {e8b5e2a114d1c018101b521195b7857b} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skincare-cabinet/products?limit=20 HTTP/1.1" 0.127, 1
+27.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:48:59.244+08:00 {e802bba914d1c018111b52113a8065b5} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skincare-cabinet/categories HTTP/1.1" 0.128, 127.0.0.
+1, "", "Python-urllib/3.13"
+2026-07-10T11:48:59.370+08:00 {4010b7b114d1c018121b5211fd8840ba} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skincare-cabinet/today HTTP/1.1" 0.120, 127.0.0.1, ""
+, "Python-urllib/3.13"
+2026-07-10T11:48:59.506+08:00 {68672bb914d1c018131b52110f4e3ebe} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/skincare-cabinet/products/17 HTTP/1.1" 0.132, 127.0.0
+.1, "", "Python-urllib/3.13"
+2026-07-10T11:50:59.912+08:00 {e8559bc330d1c018141b5211da6543dc} 200 "GET http 1
+27.0.0.1:18082 /ready HTTP/1.1" 0.102, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:50:59.957+08:00 {28aa00ca30d1c018151b5211e75a1594} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/verification-codes/send HTTP/1.1" 0.040, 127.0.
+0.1, "", "Python-urllib/3.13"
+2026-07-10T11:51:00.236+08:00 {b00390cc30d1c018161b5211fd3561b2} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/phone-code-login HTTP/1.1" 0.276, 127.0.0.1, ""
+, "Python-urllib/3.13"
+2026-07-10T11:51:00.406+08:00 {586953dd30d1c018171b5211178bd6a9} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/user/profile HTTP/1.1" 0.165, 127.0.0.1, "", "Python-
+urllib/3.13"
+2026-07-10T11:51:00.546+08:00 {f0b990ee30d1c018181b5211c1adb0ae} 200 "GET http 1
+27.0.0.1:18082 /ready HTTP/1.1" 0.016, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:51:00.585+08:00 {c83fd7ef30d1c018191b52113e180a2b} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/verification-codes/send HTTP/1.1" 0.033, 127.0.
+0.1, "", "Python-urllib/3.13"
+2026-07-10T11:51:00.822+08:00 {e85413f230d1c0181a1b52113256d8d8} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/phone-code-login HTTP/1.1" 0.233, 127.0.0.1, ""
+, "Python-urllib/3.13"
+2026-07-10T11:51:01.006+08:00 {a08d730031d1c0181b1b5211b6e587aa} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/user/profile HTTP/1.1" 0.176, 127.0.0.1, "", "Python-
+urllib/3.13"
+2026-07-10T11:51:01.165+08:00 {9088550b31d1c0181c1b5211771d531b} 200 "POST http
+127.0.0.1:18082 /api/mojing/chat/sessions HTTP/1.1" 0.153, 127.0.0.1, "", "Pytho
+n-urllib/3.13"
+2026-07-10T11:51:10.858+08:00 {c842b41431d1c0181d1b5211fd02ae08} 200 "POST http
+127.0.0.1:18082 /api/mojing/chat/sessions/chat_session_e0582062fcd5/send HTTP/1.
+1" 9.688, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:51:11.006+08:00 {e827a75633d1c0181e1b5211a8e12dd9} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/chat/sessions/chat_session_e0582062fcd5/messages HTTP
+/1.1" 0.140, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:54:57.822+08:00 {e8a1622868d1c0181f1b52113c5119bd} 200 "GET http 1
+27.0.0.1:18082 /ready HTTP/1.1" 0.116, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:54:57.874+08:00 {685db62f68d1c018201b5211c0d0cb77} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/verification-codes/send HTTP/1.1" 0.029, 127.0.
+0.1, "", "Python-urllib/3.13"
+2026-07-10T11:54:58.078+08:00 {e87f853168d1c018211b5211c3132b53} 200 "POST http
+127.0.0.1:18082 /api/mojing/auth/phone-code-login HTTP/1.1" 0.201, 127.0.0.1, ""
+, "Python-urllib/3.13"
+2026-07-10T11:54:58.202+08:00 {30ebbb3d68d1c018221b5211b928945a} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/user/profile HTTP/1.1" 0.121, 127.0.0.1, "", "Python-
+urllib/3.13"
+2026-07-10T11:54:58.321+08:00 {1082514568d1c018231b521156be9ca4} 200 "POST http
+127.0.0.1:18082 /api/mojing/chat/sessions HTTP/1.1" 0.113, 127.0.0.1, "", "Pytho
+n-urllib/3.13"
+2026-07-10T11:55:05.766+08:00 {8842584c68d1c018241b52110f204497} 200 "POST http
+127.0.0.1:18082 /api/mojing/chat/sessions/chat_session_13f0a2952655/send HTTP/1.
+1" 7.439, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:55:05.909+08:00 {40f615086ad1c018251b52119cb847db} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/chat/sessions/chat_session_13f0a2952655/messages HTTP
+/1.1" 0.138, 127.0.0.1, "", "Python-urllib/3.13"
+2026-07-10T11:59:32.442+08:00 {a0ad0a04a8d1c018261b521103d67d0d} 200 "GET http 1
+27.0.0.1:18082 /api/mojing/deep-reports?limit=20 HTTP/1.1" 0.486, 127.0.0.1, "ht
+tps://servicewechat.com/wx9ced67130bc502e6/devtools/page-frame.html", "Mozilla/5
+.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like
+Gecko) Version/15.0 Mobile/15E148 Safari/604.1 wechatdevtools/2.01.2510290 Micro
+Messenger/8.0.5 Language/zh_CN webview/ hash/459039864 sid/9nkC8nM6zC token/[REDACTED]
+82410ba41b71174c775c99465dd0"

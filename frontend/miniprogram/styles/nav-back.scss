@@ -1,0 +1,23 @@
+// 与 pages/chat-detail 左上角返回一致（assets/icons/nav-back-diag.svg）
+.nav-back {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+// viewBox 9:16，禁止正方形以免横向拉扁
+.nav-back__icon {
+  width: 11px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
+}
+
+// 深色顶栏（配网 / 绑定）：资源为 #333 描边，反相为浅色
+.nav-back--on-dark .nav-back__icon {
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+}

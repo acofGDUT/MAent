@@ -1,0 +1,90 @@
+<view class="device-manage-page">
+  <view class="device-manage-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="device-manage-nav__inner" style="padding-right: {{navRightPadding}}px;">
+      <view class="device-manage-nav__back" bindtap="goBack">
+        <view class="nav-back">
+          <image
+            class="nav-back__icon"
+            src="../../assets/icons/nav-back-diag.svg"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <view class="device-manage-nav__titles">
+        <text class="device-manage-nav__title">设备管理</text>
+        <text class="device-manage-nav__sub">{{deviceStatusSummary}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="device-manage-body">
+    <view wx:if="{{devices.length === 0}}" class="device-manage-empty">
+      <mirror-orb size="lg" />
+      <text class="device-manage-empty__title">还没有绑定魔镜</text>
+      <text class="device-manage-empty__text">绑定后可以使用镜前检测和语音护理。</text>
+    </view>
+
+    <view
+      wx:for="{{devices}}"
+      wx:key="id"
+      class="device-manage-card {{item.connected ? 'device-manage-card--online' : 'device-manage-card--offline'}} {{item.compact ? 'device-manage-card--compact' : ''}}"
+      bindtap="goDetail"
+      data-name="{{item.name}}"
+      data-device-id="{{item.deviceId}}"
+    >
+      <view class="device-manage-card__actions">
+        <view
+          class="device-manage-card__action {{item.actionBusy ? 'device-manage-card__action--busy' : ''}}"
+          catchtap="onReconfigure"
+          data-device-id="{{item.deviceId}}"
+        >
+          <image class="device-manage-card__action-icon" src="{{reconfigureIconSrc}}" mode="aspectFit" />
+          <text class="device-manage-card__action-text">重新配网</text>
+        </view>
+        <view
+          class="device-manage-card__action {{item.actionBusy ? 'device-manage-card__action--busy' : ''}}"
+          catchtap="onUnbind"
+          data-device-id="{{item.deviceId}}"
+        >
+          <image class="device-manage-card__action-icon" src="{{unbindIconSrc}}" mode="aspectFit" />
+          <text class="device-manage-card__action-text">{{item.actionBusy ? '请稍候…' : '解绑设备'}}</text>
+        </view>
+      </view>
+
+      <view class="device-manage-card__hero">
+        <mirror-orb size="md" />
+      </view>
+
+      <view class="device-manage-card__title-row" catchtap="onEditName" data-device-id="{{item.deviceId}}">
+        <text class="device-manage-card__name">{{item.name}}</text>
+        <image class="device-manage-card__name-edit" src="{{editIconSmSrc}}" mode="aspectFit" />
+      </view>
+      <text class="device-manage-card__status-text">{{item.statusText}}</text>
+
+      <view wx:if="{{!item.compact}}" class="device-manage-card__stats">
+        <view class="device-manage-card__stat">
+          <view class="device-manage-card__stat-icon device-manage-card__stat-icon--magic">
+            <image class="device-manage-card__stat-icon-img" src="{{magicIconSrc}}" mode="aspectFit" />
+          </view>
+          <view class="device-manage-card__stat-copy">
+            <text class="device-manage-card__stat-label">魔力值</text>
+            <text class="device-manage-card__stat-value">{{item.batteryText}}</text>
+          </view>
+        </view>
+        <view class="device-manage-card__stat">
+          <view class="device-manage-card__stat-icon device-manage-card__stat-icon--time">
+            <image class="device-manage-card__stat-icon-img" src="{{timeIconSrc}}" mode="aspectFit" />
+          </view>
+          <view class="device-manage-card__stat-copy">
+            <text class="device-manage-card__stat-label">陪伴时光</text>
+            <text class="device-manage-card__stat-value">{{item.companionText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="device-manage-add {{addBusy ? 'device-manage-add--busy' : ''}}" bindtap="addDevice">
+      <text class="device-manage-add__text">{{addBusy ? '请稍候…' : (devices.length === 0 ? '绑定设备' : '添加设备')}}</text>
+    </view>
+  </view>
+</view>

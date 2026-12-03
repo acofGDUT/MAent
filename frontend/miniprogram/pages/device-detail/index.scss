@@ -1,0 +1,378 @@
+@import '../../styles/nav-back.scss';
+
+// Figma 381:6950 DeviceDetailPage / 381:7042 控制区
+.device-detail-page {
+  min-height: 100vh;
+  background: #fff6f4;
+  box-sizing: border-box;
+}
+
+.device-detail-nav {
+  background: #fff6f4;
+  border-bottom: 1rpx solid #f1e6e4;
+  box-sizing: border-box;
+}
+
+.device-detail-nav__inner {
+  height: 54px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.device-detail-nav__back {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.device-detail-nav__title {
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 17px;
+  font-weight: bold;
+  color: #2b2b2b;
+  line-height: 25.5px;
+}
+
+.device-detail-scroll {
+  box-sizing: border-box;
+  padding: 24px 16px 32px;
+}
+
+.device-detail-stats {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.device-detail-stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.device-detail-stat-card__row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.device-detail-stat-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.device-detail-stat-card__icon--magic {
+  background: rgba(212, 176, 106, 0.1);
+}
+
+.device-detail-stat-card__icon--time {
+  background: rgba(243, 207, 203, 0.2);
+}
+
+.device-detail-stat-card__icon-img {
+  width: 24px;
+  height: 24px;
+}
+
+.device-detail-stat-card__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.device-detail-stat-card__label {
+  font-size: 14px;
+  color: #999;
+  line-height: 21px;
+}
+
+.device-detail-stat-card__value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2b2b2b;
+  line-height: 36px;
+}
+
+.device-detail-hero {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.device-detail-hero__img {
+  display: block;
+  width: 100%;
+  vertical-align: top;
+}
+
+.device-detail-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.device-detail-status-tip {
+  border-radius: 10px;
+  padding: 10px 12px;
+  box-sizing: border-box;
+}
+
+.device-detail-status-tip__text {
+  font-size: 13px;
+  line-height: 18px;
+  color: #2b2b2b;
+}
+
+.device-detail-status-tip--working {
+  background: #fff4d9;
+  border: 1px solid #f0ddab;
+}
+
+.device-detail-status-tip--success {
+  background: #ecf7ef;
+  border: 1px solid #c8e6d1;
+}
+
+.device-detail-status-tip--error {
+  background: #fdeeee;
+  border: 1px solid #f4c7c7;
+}
+
+.device-detail-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.device-detail-card--slider {
+  padding-bottom: 16px;
+}
+
+.device-detail-card__row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.device-detail-card__left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.device-detail-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.device-detail-card__icon-img {
+  width: 20px;
+  height: 20px;
+}
+
+.device-detail-card__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.device-detail-card__label {
+  font-size: 16px;
+  font-weight: 500;
+  color: #2b2b2b;
+  line-height: 24px;
+}
+
+.device-detail-card__desc {
+  font-size: 14px;
+  color: #999;
+  line-height: 21px;
+}
+
+.device-detail-card__value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #6b4f3f;
+  line-height: 27px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.device-detail-slider {
+  margin: 0;
+  padding: 0;
+}
+
+.device-detail-card--wifi {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.device-detail-card--wifi .device-detail-card__left {
+  flex: 1;
+  min-width: 0;
+}
+
+.device-detail-wifi-chev {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.5;
+}
+
+.device-detail-card--photo {
+  padding-bottom: 12px;
+}
+
+.device-detail-photo-btn {
+  margin-top: 12px;
+  height: 44px;
+  border-radius: 22px;
+  background: #f3cfcb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.device-detail-photo-btn--busy {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.device-detail-photo-btn__text {
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b2b2b;
+}
+
+// ── Figma 1613:4270 设备详情加载失败全屏态 ─────────────────────────────
+.device-detail-error {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fff6f4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 32px 40px;
+}
+
+.device-detail-error__inner {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.device-detail-error__genie {
+  width: 148px;
+  height: 148px;
+  border-radius: 74px;
+  border: 1rpx solid rgba(212, 176, 106, 0.2);
+  box-shadow: 0 4px 32px rgba(100, 140, 220, 0.25);
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
+
+.device-detail-error__title {
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2b2b2b;
+  line-height: 27px;
+  text-align: center;
+  margin-top: 16px;
+}
+
+.device-detail-error__sub {
+  font-size: 13px;
+  color: #8a8a8a;
+  line-height: 20px;
+  text-align: center;
+  margin-top: 8px;
+  padding: 0 8px;
+}
+
+.device-detail-error__btn {
+  width: 100%;
+  height: 52px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.device-detail-error__btn--primary {
+  margin-top: 28px;
+  background: #f3cfcb;
+  border: 1rpx solid rgba(212, 176, 106, 0.45);
+  box-shadow: 0 0 12px rgba(212, 176, 106, 0.2);
+}
+
+.device-detail-error__btn--secondary {
+  background: #fff;
+  border: 1rpx solid #f3cfcb;
+}
+
+.device-detail-error__reload-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.device-detail-error__btn-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b2b2b;
+  line-height: 22.5px;
+}

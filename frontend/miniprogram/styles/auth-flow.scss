@@ -1,0 +1,59 @@
+// Figma「魔镜登录与配网流程｜二维自然视觉」共享视觉参数。
+$flow-bg: #fffafb;
+$flow-ink: #302a2d;
+$flow-muted: #968b90;
+$flow-rose: #a46079;
+$flow-soft: #f9e9f0;
+$flow-border: #eee2e8;
+$flow-font: 'PingFang SC', 'Helvetica Neue', sans-serif;
+
+@mixin flow-page {
+  background: $flow-bg;
+  color: $flow-ink;
+  font-family: $flow-font;
+  box-sizing: border-box;
+}
+@mixin flow-button {
+  width: 100%;
+  min-height: 104rpx;
+  padding: 24rpx;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 32rpx;
+  background: $flow-rose;
+  color: #fff;
+  box-shadow: 0 12rpx 28rpx rgba(132, 76, 99, .16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 36rpx;
+}
+@mixin flow-back {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 30rpx;
+  background: $flow-soft;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+@mixin flow-chevron {
+  width: 12rpx;
+  height: 12rpx;
+  border-left: 3rpx solid $flow-rose;
+  border-bottom: 3rpx solid $flow-rose;
+  transform: rotate(45deg);
+}
+@mixin flow-field {
+  height: 104rpx;
+  box-sizing: border-box;
+  padding: 0 30rpx;
+  border: 2rpx solid $flow-border;
+  border-radius: 32rpx;
+  background: rgba(255, 255, 255, .85);
+  display: flex;
+  align-items: center;
+}

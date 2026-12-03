@@ -1,0 +1,231 @@
+{
+  "ok": false,
+  "runId": "20260710-135227",
+  "error": "Error: element_input failed: Element not found for selector \".phone-login-input[index=0]\".\n    at call (file:///private/tmp/mojing-deep-report-mcp-acceptance.mjs:46:29)\n    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)\n    at async file:///private/tmp/mojing-deep-report-mcp-acceptance.mjs:104:3",
+  "cases": [],
+  "calls": [
+    {
+      "name": "mp_ensureConnection",
+      "elapsedMs": 16379,
+      "isError": false,
+      "result": {
+        "mode": "launch",
+        "projectPath": "/Volumes/tiancai/魔镜重构/mojing_frontend_v1",
+        "wsEndpoint": "ws://localhost:9420",
+        "autoClose": false,
+        "currentPage": {
+          "path": "pages/splash/index",
+          "query": {}
+        },
+        "systemInfo": {
+          "batteryLevel": 100,
+          "benchmarkLevel": -1,
+          "brand": "devtools",
+          "memorySize": 2048,
+          "model": "iPhone 12/13 (Pro)",
+          "system": "iOS 10.0.1",
+          "platform": "devtools",
+          "pixelRatio": 3,
+          "safeArea": {
+            "top": 47,
+            "left": 0,
+            "right": 390,
+            "bottom": 810,
+            "width": 390,
+            "height": 763
+          },
+          "screenWidth": 390,
+          "screenHeight": 844,
+          "screenTop": 0,
+          "windowWidth": 390,
+          "windowHeight": 844,
+          "statusBarHeight": 47,
+          "version": "8.0.5",
+          "language": "zh_CN",
+          "SDKVersion": "2.32.3",
+          "enableDebug": false,
+          "fontSizeScaleFactor": 0.75,
+          "fontSizeSetting": 16,
+          "mode": "default",
+          "host": {
+            "env": "WeChat"
+          },
+          "bluetoothEnabled": true,
+          "locationEnabled": true,
+          "wifiEnabled": true,
+          "locationReducedAccuracy": true,
+          "albumAuthorized": true,
+          "bluetoothAuthorized": true,
+          "cameraAuthorized": true,
+          "locationAuthorized": true,
+          "microphoneAuthorized": true,
+          "notificationAuthorized": true,
+          "notificationAlertAuthorized": true,
+          "notificationBadgeAuthorized": true,
+          "notificationSoundAuthorized": true,
+          "phoneCalendarAuthorized": true,
+          "deviceOrientation": "portrait",
+          "devicePixelRatio": 3
+        }
+      }
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 72,
+      "isError": false,
+      "result": {
+        "path": "pages/splash/index",
+        "query": {},
+        "size": {
+          "width": 390,
+          "height": 844
+        },
+        "scrollTop": 0,
+        "renderer": "webview",
+        "skylineInfo": {
+          "isSupported": false,
+          "reason": "a-b test not enabled",
+          "version": "1.4.7"
+        }
+      }
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 2,
+      "isError": false,
+      "result": {
+        "count": 0,
+        "logs": []
+      }
+    },
+    {
+      "name": "mp_navigate",
+      "elapsedMs": 3697,
+      "isError": false,
+      "result": {
+        "transition": "reLaunch",
+        "url": "/pages/phone-login/index?from=profile",
+        "activePage": {
+          "path": "pages/phone-login/index",
+          "query": {
+            "from": "profile"
+          }
+        }
+      }
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 36,
+      "isError": false,
+      "result": {
+        "path": "pages/phone-login/index",
+        "query": {
+          "from": "profile"
+        },
+        "size": {
+          "width": 390,
+          "height": 877
+        },
+        "scrollTop": 0,
+        "renderer": "webview",
+        "skylineInfo": {
+          "isSupported": false,
+          "reason": "a-b test not enabled",
+          "version": "1.4.7"
+        }
+      }
+    },
+    {
+      "name": "page_waitElement",
+      "elapsedMs": 8,
+      "isError": false,
+      "result": {
+        "selector": ".phone-login-input[index=0]",
+        "index": 0,
+        "found": true,
+        "waitTime": 3
+      }
+    },
+    {
+      "name": "element_input",
+      "elapsedMs": 7,
+      "isError": true,
+      "result": "Element not found for selector \".phone-login-input[index=0]\"."
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 12,
+      "isError": false,
+      "result": {
+        "path": "pages/phone-login/index",
+        "query": {
+          "from": "profile"
+        },
+        "size": {
+          "width": 390,
+          "height": 877
+        },
+        "scrollTop": 0,
+        "renderer": "webview",
+        "skylineInfo": {
+          "isSupported": false,
+          "reason": "a-b test not enabled",
+          "version": "1.4.7"
+        },
+        "data": {
+          "statusBarHeight": 47,
+          "phone": "",
+          "code": "",
+          "countdown": 0,
+          "phoneFocused": false,
+          "codeFocused": false,
+          "entryFromProfile": true,
+          "entryFromChat": false,
+          "entryFromOnboard": false
+        }
+      }
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 2,
+      "isError": false,
+      "result": {
+        "count": 0,
+        "logs": []
+      }
+    }
+  ],
+  "failurePage": {
+    "path": "pages/phone-login/index",
+    "query": {
+      "from": "profile"
+    },
+    "size": {
+      "width": 390,
+      "height": 877
+    },
+    "scrollTop": 0,
+    "renderer": "webview",
+    "skylineInfo": {
+      "isSupported": false,
+      "reason": "a-b test not enabled",
+      "version": "1.4.7"
+    },
+    "data": {
+      "statusBarHeight": 47,
+      "phone": "",
+      "code": "",
+      "countdown": 0,
+      "phoneFocused": false,
+      "codeFocused": false,
+      "entryFromProfile": true,
+      "entryFromChat": false,
+      "entryFromOnboard": false
+    }
+  },
+  "failureLogs": {
+    "count": 0,
+    "logs": []
+  },
+  "serverStderr": []
+}

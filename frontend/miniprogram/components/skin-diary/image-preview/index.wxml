@@ -1,0 +1,60 @@
+<view class="preview-mask" bind:tap="onMaskTap">
+  <view class="preview-close" catch:tap="onClose">
+    <text class="preview-close__icon">✕</text>
+  </view>
+
+  <view class="preview-card" catchtap="stopPropagation">
+    <swiper
+      class="preview-swiper"
+      current="{{current}}"
+      circular
+      bind:change="onSwiperChange"
+    >
+      <swiper-item wx:for="{{images}}" wx:key="index">
+        <view class="preview-img-wrap">
+          <image
+            class="preview-img"
+            src="{{item}}"
+            mode="aspectFill"
+          />
+        </view>
+      </swiper-item>
+    </swiper>
+
+    <view
+      wx:if="{{images.length > 1 && current > 0}}"
+      class="preview-arrow preview-arrow--left"
+      catch:tap="onPrev"
+    >
+      <text class="preview-arrow__icon">‹</text>
+    </view>
+
+    <view
+      wx:if="{{images.length > 1 && current < images.length - 1}}"
+      class="preview-arrow preview-arrow--right"
+      catch:tap="onNext"
+    >
+      <text class="preview-arrow__icon">›</text>
+    </view>
+  </view>
+
+  <view class="preview-info">
+    <view wx:if="{{captions[current] || captionTexts[current]}}" class="preview-info__row">
+      <view wx:if="{{captions[current]}}" class="preview-info__zone">
+        <text class="preview-info__zone-text">{{captions[current]}}</text>
+      </view>
+      <text wx:if="{{captionTexts[current]}}" class="preview-info__desc-text">{{captionTexts[current]}}</text>
+    </view>
+    <view wx:if="{{images.length > 1}}" class="preview-info__hint">
+      <text class="preview-info__hint-text">左右滑动查看各部位问题</text>
+    </view>
+  </view>
+
+  <view class="preview-dots" wx:if="{{images.length > 1}}">
+    <view
+      wx:for="{{images}}"
+      wx:key="index"
+      class="preview-dot {{index === current ? 'preview-dot--active' : ''}}"
+    />
+  </view>
+</view>

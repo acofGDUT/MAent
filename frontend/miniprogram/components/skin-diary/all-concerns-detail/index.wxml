@@ -1,0 +1,79 @@
+<view class="acd">
+  <view class="acd__container">
+    <!-- 关闭按钮 -->
+    <view class="acd__close" bind:tap="onClose">✕</view>
+
+    <!-- 标题 -->
+    <view class="acd__header">
+      <text class="acd__title">今日检测 · 当前关注</text>
+    </view>
+
+    <!-- 副标题 -->
+    <view class="acd__subtitle">
+      <text class="acd__subtitle-text">根据你今天的检测结果，我注意到以下关注点：</text>
+    </view>
+
+    <!-- 关注条目列表 -->
+    <scroll-view class="acd__list" scroll-y>
+      <view
+        class="acd__item"
+        wx:for="{{chips}}"
+        wx:key="index"
+      >
+        <!-- 条目头部：序号 + emoji + 名称 + badge -->
+        <view class="acd__item-header">
+          <text class="acd__item-index">{{index + 1}}.</text>
+          <text class="acd__item-emoji">{{item.severity === 'high' ? '🔴' : '🟠'}}</text>
+          <view wx:if="{{item.isNew}}" class="acd__item-badge">
+            <text class="acd__item-badge-text">本次新检测到</text>
+          </view>
+          <text class="acd__item-name">{{item.label}}</text>
+        </view>
+
+        <!-- 皮肤照片 -->
+        <view
+          wx:if="{{item.imageUrl}}"
+          class="acd__item-img-wrap"
+          bind:tap="onImageTap"
+          data-images="{{[item.imageUrl]}}"
+          data-index="{{0}}"
+        >
+          <image
+            class="acd__item-img"
+            src="{{item.imageUrl}}"
+            mode="aspectFill"
+          />
+        </view>
+
+        <!-- 问题解析 -->
+        <view wx:if="{{item.analysis}}" class="acd__item-section">
+          <text class="acd__item-section-title">📋 问题解析</text>
+          <text class="acd__item-section-body">{{item.analysis}}</text>
+        </view>
+
+        <!-- 护理建议 -->
+        <view wx:if="{{item.suggestion}}" class="acd__item-section">
+          <text class="acd__item-section-title">💡 护理建议</text>
+          <text class="acd__item-section-body">{{item.suggestion}}</text>
+        </view>
+
+        <!-- 分割线 -->
+        <view wx:if="{{index < chips.length - 1}}" class="acd__divider" />
+      </view>
+
+      <!-- 底部免责说明 -->
+      <view class="acd__disclaimer">
+        <text class="acd__disclaimer-text">以上判断基于你今天的检测图像生成，如果你觉得某项不准确，告诉我是哪一条，我可以帮你重新分析。</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 图片预览 overlay -->
+  <image-preview
+    wx:if="{{showImagePreview}}"
+    images="{{previewImages}}"
+    current="{{previewCurrent}}"
+    bind:close="onPreviewClose"
+    bind:change="onPreviewChange"
+  />
+</view>

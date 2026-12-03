@@ -1,0 +1,68 @@
+<!--
+  护肤柜 · 拍照识别 — 顶栏 7:2226；快门与 pages/camera 一致（camera-shutter.png + cover-view）
+  camera 为原生组件，顶/底可操作区须用 cover-view。
+-->
+<view class="recognize-page">
+  <camera
+    id="recognizeCamera"
+    class="recognize-page__camera"
+    device-position="back"
+    flash="{{cameraFlash}}"
+    binderror="onCameraError"
+  />
+
+  <cover-view class="recognize-page__header" style="padding-top: {{statusBarHeight}}px;">
+    <cover-view class="recognize-page__header-inner">
+      <cover-view class="recognize-page__close-wrap" bindtap="onClose">
+        <cover-image
+          class="recognize-page__close-img"
+          src="/assets/icons/camera-close.png"
+          mode="aspectFit"
+        />
+      </cover-view>
+      <cover-view class="recognize-page__title-block">
+        <cover-view class="recognize-page__title">拍照识别</cover-view>
+      </cover-view>
+      <cover-view class="recognize-page__header-placeholder" />
+    </cover-view>
+  </cover-view>
+
+  <cover-view class="recognize-page__footer" style="padding-bottom: {{safeAreaBottom}}px;">
+    <cover-view class="recognize-page__hints">
+      <cover-view class="recognize-page__hint-primary">对准产品正面或成分表 · 确保光线充足</cover-view>
+      <cover-view class="recognize-page__hint-secondary">识别产品信息后，由你确认录入</cover-view>
+    </cover-view>
+    <cover-view class="recognize-page__toolbar">
+      <cover-view class="recognize-page__tool-side" bindtap="onAlbum">
+        <cover-image
+          class="recognize-page__tool-album-img"
+          src="/assets/icons/camera-album.png"
+          mode="aspectFit"
+        />
+      </cover-view>
+      <cover-view class="recognize-page__shutter-wrap" bindtap="onCapture">
+        <cover-image
+          class="recognize-page__shutter-img"
+          src="/assets/icons/camera-shutter.png"
+          mode="aspectFit"
+          style="width: 72px; height: 72px;"
+          binderror="onShutterIconError"
+        />
+      </cover-view>
+      <cover-view class="recognize-page__tool-side" bindtap="toggleFlash">
+        <cover-image
+          wx:if="{{flashOn}}"
+          class="recognize-page__tool-flash-img"
+          src="/assets/icons/scan-flash-on-figma.png"
+          mode="aspectFit"
+        />
+        <cover-image
+          wx:else
+          class="recognize-page__tool-flash-img"
+          src="/assets/icons/camera-flash-off.png"
+          mode="aspectFit"
+        />
+      </cover-view>
+    </cover-view>
+  </cover-view>
+</view>

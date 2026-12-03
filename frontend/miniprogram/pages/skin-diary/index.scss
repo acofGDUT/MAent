@@ -1,0 +1,791 @@
+$page-bg: #fff9fb;
+$surface: #fffdfd;
+$text: #312b30;
+$muted: #887b83;
+$hairline: #f0dfe7;
+$accent: #944b66;
+$radius-card: 32rpx;
+$radius-control: 999rpx;
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding-bottom: 176rpx;
+  color-scheme: light;
+  background:
+    radial-gradient(circle at 0 3%, rgba(245, 211, 225, 0.68), transparent 33%),
+    linear-gradient(180deg, #fff8fb 0%, $page-bg 100%);
+  color: $text;
+}
+
+.page__safe-area {
+  width: 100%;
+}
+
+.page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22rpx 48rpx 14rpx;
+}
+
+.page__title,
+.page__subtitle,
+.page__section-kicker,
+.page__plan-title,
+.page__plan-summary,
+.page__meta-chip,
+.page__meta-time,
+.page__step-title,
+.page__step-usage,
+.page__step-effect,
+.page__issues-title,
+.page__issues-desc,
+.page__issues-count,
+.page__issue-title,
+.page__issue-section-title,
+.page__issue-section-body,
+.page__state-title,
+.page__state-desc,
+.page__retry-text,
+.page__steps-empty,
+.page__more-steps-text,
+.page__plan-switch-text,
+.page__daily-advice-title,
+.page__daily-advice-count,
+.page__daily-advice-row-title,
+.page__daily-advice-row-desc,
+.page__issues-empty-title,
+.page__issues-empty-desc {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page__title {
+  font-size: 48rpx;
+  line-height: 64rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.page__subtitle {
+  margin-top: 2rpx;
+  max-width: 520rpx;
+  font-size: 22rpx;
+  line-height: 34rpx;
+  color: $muted;
+}
+
+.page__header-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 74rpx;
+  height: 74rpx;
+  border-radius: 24rpx;
+  background: #fce7ef;
+}
+
+.page__header-mark-text {
+  font-size: 34rpx;
+  line-height: 1;
+  color: $accent;
+}
+
+.page__date-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22rpx;
+  padding: 18rpx 48rpx 26rpx;
+}
+
+.page__date-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54rpx;
+  height: 42rpx;
+  border-radius: $radius-control;
+  background: #fbe7ef;
+}
+
+.page__date-arrow:active,
+.page__date-current:active,
+.page__plan-switch:active,
+.page__more-steps:active,
+.page__step:active,
+.page__retry:active {
+  opacity: 0.76;
+}
+
+.page__date-arrow--disabled {
+  opacity: 0.34;
+}
+
+.page__date-arrow-text {
+  font-size: 40rpx;
+  line-height: 36rpx;
+  color: #a45370;
+}
+
+.page__date-current {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 330rpx;
+  height: 52rpx;
+  padding: 0 18rpx 0 24rpx;
+  border: 1rpx solid #f2dfe7;
+  border-radius: $radius-control;
+  box-sizing: border-box;
+  background: rgba(255, 253, 253, 0.88);
+}
+
+.page__date-current-text {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 24rpx;
+  line-height: 1;
+  color: #5d5058;
+}
+
+.page__date-action {
+  display: block;
+  margin-left: auto;
+  font-size: 19rpx;
+  line-height: 28rpx;
+  color: #a77a8b;
+}
+
+.page__date-caret {
+  margin-top: -2rpx;
+  font-size: 28rpx;
+  line-height: 1;
+  color: #a77a8b;
+}
+
+.page__content {
+  padding: 0 28rpx;
+}
+
+.page__plan-card {
+  position: relative;
+  overflow: hidden;
+  padding: 38rpx 34rpx 32rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.9);
+  border-radius: $radius-card;
+  box-shadow: 0 18rpx 50rpx rgba(127, 78, 104, 0.11);
+}
+
+.page__plan-card--interactive:active {
+  opacity: 0.9;
+}
+
+.page__plan-orb {
+  position: absolute;
+  border: 1rpx solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.page__plan-orb--large {
+  top: -166rpx;
+  right: -122rpx;
+  width: 408rpx;
+  height: 408rpx;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.page__plan-orb--small {
+  top: -86rpx;
+  right: -42rpx;
+  width: 238rpx;
+  height: 238rpx;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.page__plan-heading,
+.page__plan-meta,
+.page__steps-grid,
+.page__steps-empty,
+.page__more-steps,
+.page__plan-switch {
+  position: relative;
+  z-index: 1;
+}
+
+.page__section-kicker {
+  font-size: 21rpx;
+  line-height: 30rpx;
+  color: var(--accent);
+}
+
+.page__plan-title {
+  max-width: 480rpx;
+  margin-top: 16rpx;
+  font-size: 45rpx;
+  line-height: 57rpx;
+  font-weight: 700;
+  color: #3c3339;
+}
+
+.page__plan-summary {
+  max-width: 520rpx;
+  margin-top: 15rpx;
+  font-size: 23rpx;
+  line-height: 36rpx;
+  color: #75666f;
+}
+
+.page__plan-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.page__meta-chip {
+  padding: 8rpx 17rpx;
+  border-radius: $radius-control;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 20rpx;
+  line-height: 28rpx;
+  color: #695660;
+}
+
+.page__meta-time {
+  font-size: 20rpx;
+  line-height: 28rpx;
+  color: #907d88;
+}
+
+.page__steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+  width: 100%;
+  margin-top: 24rpx;
+  box-sizing: border-box;
+}
+
+.page__step {
+  display: flex;
+  align-items: stretch;
+  gap: 12rpx;
+  width: 100%;
+  min-width: 0;
+  min-height: 118rpx;
+  padding: 14rpx;
+  box-sizing: border-box;
+  border: 1rpx solid rgba(255, 255, 255, 0.72);
+  border-radius: 24rpx;
+  background: rgba(255, 253, 253, 0.76);
+}
+
+.page__step-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 0 0 58rpx;
+  width: 58rpx;
+  min-height: 58rpx;
+  box-sizing: border-box;
+  border-radius: 18rpx;
+  background: linear-gradient(150deg, #f6e6ee, #e5f1ed);
+}
+
+.page__step-order {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 19rpx;
+  font-weight: 700;
+  color: #9b7785;
+}
+
+.page__step-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.page__step-title {
+  overflow: hidden;
+  font-size: 22rpx;
+  line-height: 30rpx;
+  font-weight: 700;
+  color: #4b3e45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page__step-usage,
+.page__step-effect {
+  overflow: hidden;
+  margin-top: 3rpx;
+  font-size: 18rpx;
+  line-height: 25rpx;
+  color: #877680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page__step-effect {
+  color: #aa8f9a;
+}
+
+.page__steps-empty {
+  margin-top: 28rpx;
+  padding: 26rpx 0;
+  font-size: 23rpx;
+  line-height: 34rpx;
+  text-align: center;
+  color: #887982;
+}
+
+.page__more-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  margin-top: 18rpx;
+}
+
+.page__more-steps-text,
+.page__more-steps-arrow {
+  font-size: 22rpx;
+  line-height: 32rpx;
+  color: var(--accent);
+}
+
+.page__more-steps-arrow {
+  font-size: 30rpx;
+}
+
+.page__plan-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 78rpx;
+  margin-top: 26rpx;
+  border-radius: 24rpx;
+  background: var(--accent);
+  box-shadow: 0 10rpx 22rpx rgba(166, 83, 112, 0.18);
+}
+
+.page__plan-switch-text {
+  font-size: 25rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+  color: #fffdfd;
+}
+
+.page__daily-advice {
+  margin: 38rpx 8rpx 0;
+}
+
+.page__daily-advice-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+
+.page__daily-advice-title {
+  font-size: 28rpx;
+  line-height: 40rpx;
+  font-weight: 700;
+  color: #352c32;
+}
+
+.page__daily-advice-count {
+  flex: 0 0 auto;
+  font-size: 19rpx;
+  line-height: 30rpx;
+  color: var(--accent);
+}
+
+.page__daily-advice-list {
+  margin-top: 14rpx;
+}
+
+.page__daily-advice-row {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  min-height: 110rpx;
+  padding: 14rpx 4rpx;
+  border-bottom: 1rpx solid #efdfe7;
+}
+
+.page__daily-advice-icon {
+  display: flex;
+  flex: 0 0 72rpx;
+  align-items: center;
+  justify-content: center;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 22rpx;
+  background: #fce7ef;
+}
+
+.page__daily-advice-icon-text {
+  font-size: 42rpx;
+  line-height: 1;
+}
+
+.page__daily-advice-icon--sleep .page__daily-advice-icon-text {
+  color: #a75d7b;
+}
+
+.page__daily-advice-icon--sun .page__daily-advice-icon-text {
+  color: #e9a22d;
+}
+
+.page__daily-advice-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3rpx;
+}
+
+.page__daily-advice-row-title {
+  overflow: hidden;
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+  color: #42353c;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page__daily-advice-row-desc {
+  overflow: hidden;
+  font-size: 19rpx;
+  line-height: 30rpx;
+  color: #99858f;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page__source-image-card {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  margin-top: 30rpx;
+  padding: 18rpx 22rpx;
+  border: 1rpx solid rgba(240, 220, 229, 0.96);
+  border-radius: 28rpx;
+  box-sizing: border-box;
+  box-shadow: 0 12rpx 30rpx rgba(127, 78, 104, 0.07);
+  background: rgba(255, 253, 253, 0.94);
+}
+
+.page__source-image-card:active {
+  opacity: 0.78;
+}
+
+.page__source-image-thumb {
+  flex: 0 0 auto;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 22rpx;
+  background: linear-gradient(150deg, #f8e7ee, #e5f1ed);
+}
+
+.page__source-image-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2rpx;
+}
+
+.page__source-image-title,
+.page__source-image-desc,
+.page__source-image-count,
+.page__source-image-arrow {
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.page__source-image-title {
+  font-size: 25rpx;
+  line-height: 36rpx;
+  font-weight: 700;
+  color: #493b43;
+}
+
+.page__source-image-desc {
+  overflow: hidden;
+  font-size: 19rpx;
+  line-height: 30rpx;
+  color: #99858f;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page__source-image-count {
+  flex: 0 0 auto;
+  font-size: 19rpx;
+  line-height: 30rpx;
+  color: #a17386;
+}
+
+.page__source-image-arrow {
+  flex: 0 0 auto;
+  margin-top: -4rpx;
+  font-size: 38rpx;
+  line-height: 38rpx;
+  color: #a17386;
+}
+
+.page__issues-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24rpx;
+  margin: 38rpx 8rpx 20rpx;
+}
+
+.page__issues-title {
+  font-size: 32rpx;
+  line-height: 44rpx;
+  font-weight: 700;
+  color: #42363d;
+}
+
+.page__issues-desc {
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  line-height: 30rpx;
+  color: #998690;
+}
+
+.page__issues-count {
+  padding-bottom: 4rpx;
+  flex: 0 0 auto;
+  font-size: 20rpx;
+  line-height: 30rpx;
+  color: var(--accent);
+}
+
+.page__issues-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.page__issue-card {
+  display: flex;
+  align-items: stretch;
+  gap: 20rpx;
+  width: 100%;
+  padding: 26rpx;
+  box-sizing: border-box;
+  border: 1rpx solid rgba(245, 226, 235, 0.92);
+  border-radius: $radius-card;
+  box-shadow: 0 12rpx 32rpx rgba(127, 78, 104, 0.07);
+  background: $surface;
+}
+
+.page__issue-image-wrap,
+.page__issue-image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  flex: 0 0 140rpx;
+  width: 140rpx;
+  min-height: 140rpx;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 24rpx;
+  background: linear-gradient(150deg, #f8e7ee, #e5f1ed);
+}
+
+.page__issue-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page__issue-image-mark {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 31rpx;
+  font-weight: 700;
+  color: #bc8b9e;
+}
+
+.page__issue-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.page__issue-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
+  min-height: 34rpx;
+}
+
+.page__issue-title {
+  margin-right: 6rpx;
+  font-size: 27rpx;
+  line-height: 36rpx;
+  font-weight: 700;
+  color: #483a41;
+}
+
+.page__issue-section {
+  margin-top: 14rpx;
+}
+
+.page__issue-section-title {
+  font-size: 21rpx;
+  line-height: 30rpx;
+  font-weight: 700;
+  color: #65535d;
+}
+
+.page__issue-section-body {
+  margin-top: 3rpx;
+  font-size: 21rpx;
+  line-height: 32rpx;
+  color: #887780;
+}
+
+.page__issues-empty {
+  padding: 42rpx 30rpx;
+  border-radius: $radius-card;
+  background: rgba(255, 253, 253, 0.78);
+  text-align: center;
+}
+
+.page__issues-empty-title {
+  font-size: 25rpx;
+  line-height: 36rpx;
+  font-weight: 700;
+  color: #594952;
+}
+
+.page__issues-empty-desc {
+  margin-top: 8rpx;
+  font-size: 21rpx;
+  line-height: 32rpx;
+  color: #93828b;
+}
+
+.page__content--loading {
+  padding-top: 12rpx;
+}
+
+.page__skeleton {
+  border-radius: 18rpx;
+  background: linear-gradient(100deg, #f7eaf0 0%, #fff8fa 48%, #f7eaf0 100%);
+}
+
+.page__skeleton--title {
+  width: 212rpx;
+  height: 42rpx;
+  margin: 20rpx 6rpx;
+}
+
+.page__skeleton--body {
+  height: 440rpx;
+  border-radius: $radius-card;
+}
+
+.page__skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14rpx;
+  margin-top: -238rpx;
+  padding: 32rpx;
+  position: relative;
+}
+
+.page__skeleton--step {
+  height: 104rpx;
+  background: rgba(255, 253, 253, 0.68);
+}
+
+.page__state {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 620rpx;
+  padding: 0 80rpx;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.page__state--error {
+  min-height: 580rpx;
+}
+
+.page__empty-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 116rpx;
+  height: 116rpx;
+  margin-bottom: 26rpx;
+  border-radius: 40rpx;
+  background: linear-gradient(150deg, #f7e3ec, #e7f1ed);
+}
+
+.page__empty-mark-text {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: 42rpx;
+  font-weight: 700;
+  color: #ad7288;
+}
+
+.page__state-title {
+  font-size: 31rpx;
+  line-height: 44rpx;
+  font-weight: 700;
+  color: #493b43;
+}
+
+.page__state-desc {
+  margin-top: 12rpx;
+  max-width: 470rpx;
+  font-size: 23rpx;
+  line-height: 36rpx;
+  color: #8e7b85;
+}
+
+.page__retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 188rpx;
+  min-height: 72rpx;
+  margin-top: 30rpx;
+  padding: 0 28rpx;
+  border-radius: $radius-control;
+  background: $accent;
+  box-shadow: 0 10rpx 22rpx rgba(166, 83, 112, 0.16);
+}
+
+.page__retry-text {
+  font-size: 24rpx;
+  line-height: 34rpx;
+  font-weight: 600;
+  color: #fffdfd;
+}
+
+.page__retry--latest {
+  min-width: 360rpx;
+}
+
+.page__retry--latest .page__retry-text {
+  white-space: nowrap;
+}

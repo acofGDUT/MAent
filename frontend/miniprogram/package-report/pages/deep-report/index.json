@@ -1,0 +1,15 @@
+{
+  "usingComponents": {
+    "radar-chart": "/components/radar-chart/index",
+    "skin-signal": "/components/skin-signal/index",
+    "skin-attribute": "/components/skin-attribute/index",
+    "report-explanation": "/components/report-explanation/index",
+    "magic-page-bg": "/components/magic-page-bg/index",
+    "skin-decode": "/components/biz/skin-decode/index",
+    "magic-prescription": "/components/biz/magic-prescription/index",
+    "growth-tracking": "/components/biz/growth-tracking/index",
+    "p5-service": "/components/biz/p5-service/index"
+  },
+  "navigationStyle": "custom",
+  "backgroundColor": "#fcf9fb"
+}

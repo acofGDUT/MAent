@@ -1,0 +1,13 @@
+<view class="onboard-visual">
+  <view class="onboard-visual__wash onboard-visual__wash--rose" />
+  <view class="onboard-visual__wash onboard-visual__wash--blue" />
+  <view class="onboard-visual__shadow" />
+  <image class="onboard-visual__mirror" src="/assets/images/device_detail_mirror_hero.png" mode="aspectFit" />
+  <view class="onboard-visual__glass" />
+  <view class="onboard-visual__icon onboard-visual__icon--1"><image src="/assets/images/device_detail_icon_photo.svg" mode="aspectFit" /></view>
+  <view class="onboard-visual__icon onboard-visual__icon--2"><image src="/assets/images/device_manage_mirror.svg" mode="aspectFit" /></view>
+  <view class="onboard-visual__icon onboard-visual__icon--3"><image src="/assets/icons/report-tab-overview.svg" mode="aspectFit" /></view>
+  <view class="onboard-visual__icon onboard-visual__icon--4"><image src="/assets/icons/report-tab-track.svg" mode="aspectFit" /></view>
+  <view class="onboard-visual__icon onboard-visual__icon--5"><image src="/assets/icons/report-tab-decode.svg" mode="aspectFit" /></view>
+  <view class="onboard-visual__icon onboard-visual__icon--6"><image src="/assets/icons/view-full-report-doc.svg" mode="aspectFit" /></view>
+</view>

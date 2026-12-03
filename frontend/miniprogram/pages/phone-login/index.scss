@@ -1,0 +1,28 @@
+@import '../../styles/auth-flow.scss';
+page { background: $flow-bg; height: 100%; }
+.phone-login-page { @include flow-page; height: 100vh; display: flex; flex-direction: column; }
+.phone-login-nav { height: 112rpx; padding: 0 28rpx; display: flex; align-items: center; flex-shrink: 0; }
+.phone-login-back { @include flow-back; }
+.phone-login-back__icon { @include flow-chevron; }
+.phone-login-nav__title { flex: 1; text-align: center; font-size: 34rpx; font-weight: 600; }
+.phone-login-nav__spacer { width: 84rpx; }
+.phone-login-scroll { flex: 1; height: 0; min-height: 0; }
+.phone-login-body { min-height: 100%; padding: 68rpx 40rpx calc(28rpx + env(safe-area-inset-bottom)); display: flex; flex-direction: column; box-sizing: border-box; }
+.phone-login-h1 { font-size: 48rpx; line-height: 66rpx; font-weight: 700; display: block; }
+.phone-login-sub { margin-top: 14rpx; font-size: 24rpx; color: $flow-muted; line-height: 38rpx; display: block; }
+.phone-login-label { display: block; margin-top: 54rpx; font-size: 22rpx; line-height: 34rpx; color: $flow-muted; }
+.phone-login-label--second { margin-top: 30rpx; }
+.phone-login-field { @include flow-field; margin-top: 14rpx; }
+.phone-login-field--focus { border-color: $flow-rose; }
+.phone-login-field--grow { flex: 1; min-width: 0; margin-top: 0; }
+.phone-login-input { width: 100%; min-width: 0; height: 100%; font-size: 24rpx; color: $flow-ink; }
+.phone-login-input-ph { color: #b5aab0; }
+.phone-login-code-row { display: flex; gap: 20rpx; margin-top: 14rpx; }
+.phone-login-send { width: 222rpx; height: 104rpx; border-radius: 32rpx; background: $flow-soft; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.phone-login-send__text { font-size: 22rpx; color: $flow-rose; }
+.phone-login-send__text--counting { color: #b6a5ad; }
+.phone-login-submit { @include flow-button; margin-top: 34rpx; }
+.phone-login-submit--press, .phone-login-back--hover { opacity: .85; }
+.phone-login-foot { margin-top: auto; padding-top: 64rpx; text-align: center; }
+.phone-login-foot__line { font-size: 18rpx; line-height: 30rpx; color: #b3a6ac; }
+.phone-login-foot__link { color: #96828c; }

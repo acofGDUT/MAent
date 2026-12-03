@@ -1,0 +1,166 @@
+<view class="gt-page">
+
+  <!-- ━━━ Day 0 · 起点记录 ━━━ -->
+  <view class="gt-magic-card gt-day0-card">
+    <view class="gt-day0-inner">
+      <view class="gt-day0-header">
+        <view class="gt-day0-info">
+          <text class="gt-day0-title" wx:if="{{isFirstReport}}">Day 0 · 起点记录</text>
+          <text class="gt-day0-title" wx:else>Day {{dayNumber}} · 成长记录</text>
+          <text class="gt-day0-date">{{reportDate}}</text>
+        </view>
+      </view>
+      <text class="gt-day0-text" wx:if="{{isFirstReport}}">我已经见证过很多张脸的变化啦，每一张脸的故事都不一样，你的故事，今天才刚刚开始哟～</text>
+      <text class="gt-day0-text" wx:else>又见面啦～看着你一步步走过来，皮肤上的细微变化正在悄悄发生，继续加油呀</text>
+    </view>
+  </view>
+
+  <!-- ━━━ 成长轨迹 ━━━ -->
+  <view class="gt-track-card">
+    <view class="gt-track-corner gt-track-corner--tl"></view>
+    <view class="gt-track-corner gt-track-corner--tr"></view>
+    <view class="gt-track-corner gt-track-corner--bl"></view>
+    <view class="gt-track-corner gt-track-corner--br"></view>
+
+    <view class="gt-track-inner">
+      <!-- 标题行 -->
+      <view class="gt-track-title-row">
+        <image class="gt-track-title-icon" src="{{trackingIconUrl}}" mode="aspectFit" />
+        <text class="gt-track-title-text">成长轨迹</text>
+      </view>
+
+      <!-- 图表区域：非首份报告且 ≥2 数据点才显示折线图；首份报告永远显示「锁住」占位 -->
+      <view wx:if="{{!isFirstReport && chartPoints.length >= 2}}">
+        <!-- 维度切换 tabs -->
+        <scroll-view scroll-x class="gt-dim-tabs">
+          <view
+            class="gt-dim-tab {{activeChartDim === item ? 'gt-dim-tab--active' : ''}}"
+            wx:for="{{dimTabs}}"
+            wx:key="*this"
+            bindtap="handleDimSwitch"
+            data-dim="{{item}}"
+          >{{item}}</view>
+        </scroll-view>
+        <!-- Canvas 2D 折线图：image 在底层始终常驻提供视觉连续性；
+             canvas 浮在 image 上、滚动时卸载（避免原生层脱层），停手后重新挂载并重绘 -->
+        <view class="gt-canvas-wrap">
+          <image
+            wx:if="{{chartImageUrl}}"
+            class="gt-canvas-snapshot"
+            src="{{chartImageUrl}}"
+            mode="aspectFit"
+          />
+          <canvas
+            wx:if="{{!isPageScrolling}}"
+            type="2d"
+            id="growth-chart"
+            class="gt-canvas"
+            bindtouchstart="handleCanvasTouch"
+          ></canvas>
+          <view class="gt-chart-tip" wx:if="{{tipVisible}}" style="left: {{tipX}}px; top: {{tipY}}px;">
+            <text class="gt-chart-tip-text">{{tipDate}} · {{tipDim}} · {{tipScore}}分</text>
+          </view>
+        </view>
+      </view>
+      <view class="gt-chart-area" wx:else>
+        <image class="gt-chart-bg" src="{{chartBgUrl}}" mode="scaleToFill" />
+        <view class="gt-chart-mask"></view>
+        <!-- 今日状态提示卡 -->
+        <view class="gt-overlay-card">
+          <image class="gt-overlay-corner-tl" src="{{overlayCornerTlUrl}}" mode="aspectFit" />
+          <image class="gt-overlay-corner-br" src="{{overlayCornerBrUrl}}" mode="aspectFit" />
+          <text class="gt-overlay-title">今日状态已记录 ✨</text>
+          <text class="gt-overlay-sub">下次解锁成长轨迹对比图</text>
+          <text class="gt-overlay-note">魔镜会一直陪你见证变化</text>
+        </view>
+      </view>
+
+    </view>
+  </view>
+
+  <!-- ━━━ 五维基准状态 ━━━ -->
+  <view class="gt-magic-card">
+    <view class="gt-dim-inner">
+      <view class="gt-dim-header">
+        <text class="gt-dim-title">五维基准状态</text>
+        <text class="gt-dim-date">{{reportDateShort}}</text>
+      </view>
+      <view class="gt-dim-bars">
+        <view class="gt-dim-bar-row" wx:for="{{viewDimensions}}" wx:key="name">
+          <text class="gt-dim-name">{{item.name}}</text>
+          <view class="gt-dim-track">
+            <view class="gt-dim-fill" style="width: {{item.score}}%; background: {{item.color}}"></view>
+          </view>
+          <text class="gt-dim-status" style="color: {{item.statusColor}}">{{item.status}}</text>
+        </view>
+      </view>
+      <view class="gt-overview-btn" bindtap="handleGoOverview">
+        <text class="gt-overview-btn-text">查看本次总览 →</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ━━━ 底部双卡片行 ━━━ -->
+  <view class="gt-card-row">
+
+    <view class="gt-magic-card gt-card-half">
+      <view class="gt-talent-inner">
+        <view class="gt-section-hd">
+          <text class="gt-section-title">肌肤天赋</text>
+        </view>
+        <view class="gt-talent-tags">
+          <view class="gt-talent-tag" wx:for="{{viewTalentTags}}" wx:key="label">
+            <text class="gt-talent-tag-text">{{item.label}}</text>
+          </view>
+        </view>
+        <text class="gt-talent-desc">持续记录、守住你的肌肤天赋</text>
+        <view class="gt-action-btn" bindtap="handleGoSecret">
+          <text class="gt-action-btn-text">怎么守住它 →</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="gt-magic-card gt-card-half">
+      <view class="gt-signal-inner">
+        <view class="gt-section-hd">
+          <text class="gt-section-title">小信号清单</text>
+        </view>
+        <view class="gt-signal-list">
+          <view class="gt-signal-item" wx:for="{{viewSignalItems}}" wx:key="label">
+            <text class="gt-signal-name">{{item.label}}</text>
+            <text class="gt-signal-severity" wx:if="{{item.severity}}" style="color: {{item.severityColor}}">{{item.severity}}</text>
+          </view>
+        </view>
+        <text class="gt-signal-footer">下次检测将自动对比改善情况</text>
+      </view>
+    </view>
+
+  </view>
+
+  <!-- ━━━ 给本次肌肤秘典打分 ━━━ -->
+  <view class="gt-magic-card gt-rating-card" wx:if="{{showRatingCard}}">
+    <view class="gt-rating-inner">
+      <text class="gt-rating-title">给本次肌肤秘典打个分吧～</text>
+      <text class="gt-rating-subtitle">星星越多，魔镜魔法越强大哦~</text>
+      <view class="gt-rating-stars">
+        <view
+          class="gt-star-btn"
+          wx:for="{{stars}}"
+          wx:key="*this"
+          bindtap="handleStarTap"
+          data-star="{{item}}"
+        >
+          <image
+            class="gt-star-icon"
+            src="{{starRating >= item ? starIconFilled : starIconEmpty}}"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <text class="gt-rating-feedback" wx:if="{{ratingFeedback}}">{{ratingFeedback}}</text>
+      <text class="gt-rating-dismiss" bindtap="handleDismissRating">收起魔法 · 下次再说</text>
+    </view>
+    <view class="gt-card-inset-shadow"></view>
+  </view>
+
+</view>

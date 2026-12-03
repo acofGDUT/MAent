@@ -1,0 +1,357 @@
+.product-card {
+  position: relative;
+  background: #fff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.04);
+}
+
+.product-card--selectable {
+  overflow: visible;
+}
+
+.product-card--selected {
+  box-shadow: 0 0 0 4rpx #e5ba63, 0 8rpx 22rpx rgba(107, 79, 63, 0.15);
+}
+
+.product-card.product-list.product-card--selected {
+  border-color: #e5ba63;
+}
+
+/* Figma 1:4 SquareProductCard */
+.product-card.cabinet-home {
+  border: 1.498px solid #f1e6e4;
+  box-shadow: 0 4rpx 20rpx 0 rgba(107, 79, 63, 0.08);
+  border-radius: 32rpx;
+}
+
+.product-card.compact {
+  font-size: 22rpx;
+}
+
+.image-wrap {
+  position: relative;
+}
+
+.product-img {
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f5f5f5;
+}
+
+.product-img.compact-img {
+  aspect-ratio: 0.85;
+}
+
+.product-img.cabinet-home-img {
+  aspect-ratio: 1;
+  background: #f3eee8;
+}
+
+.category-tag {
+  position: absolute;
+  top: 10rpx;
+  left: 10rpx;
+  background: rgba(139, 126, 106, 0.85);
+  padding: 4rpx 14rpx;
+  border-radius: 8rpx;
+}
+
+.category-tag--pill {
+  padding: 4rpx 14rpx;
+  border-radius: 40rpx;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.08);
+}
+
+.category-tag--pill.category-tag--cleanse {
+  background: #fefdf7;
+  .category-tag-text {
+    color: #c9a05a;
+  }
+}
+
+.category-tag--pill.category-tag--toner {
+  background: #fafaff;
+  .category-tag-text {
+    color: #a896d8;
+  }
+}
+
+.category-tag--pill.category-tag--eye {
+  background: #f7fefb;
+  .category-tag-text {
+    color: #72bfa0;
+  }
+}
+
+.category-tag--pill.category-tag--serum {
+  background: #f7fbff;
+  .category-tag-text {
+    color: #7aafd4;
+  }
+}
+
+.category-tag--pill.category-tag--cream {
+  background: #fffbfb;
+  .category-tag-text {
+    color: #d68fa0;
+  }
+}
+
+.category-tag--pill.category-tag--sun {
+  background: #fffcfb;
+  .category-tag-text {
+    color: #d0906e;
+  }
+}
+
+.category-tag--pill.category-tag--default {
+  background: rgba(254, 253, 247, 0.95);
+  .category-tag-text {
+    color: #9a7a56;
+  }
+}
+
+.category-tag-text {
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.category-tag--pill .category-tag-text {
+  font-size: 18rpx;
+  font-weight: 700;
+  letter-spacing: 0.734rpx;
+}
+
+.info {
+  padding: 16rpx;
+}
+
+.compact-info {
+  padding: 12rpx 8rpx;
+}
+
+.cabinet-home-info {
+  padding: 12rpx 16rpx 16rpx;
+  background: #fff;
+}
+
+.brand {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.name {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-top: 4rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cabinet-home-info .brand {
+  font-size: 19rpx;
+  font-weight: 600;
+  color: #9b7b6e;
+  line-height: 1.4;
+}
+
+.cabinet-home-info .name {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #6b4f3f;
+  margin-top: 2rpx;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+/* Figma 16:5549 全部产品 ProductCard */
+.product-card.product-list {
+  border: 1.5px solid #f1e6e4;
+  border-radius: 32rpx;
+  box-shadow: 0 2rpx 12rpx 0 rgba(107, 79, 63, 0.07);
+}
+
+.product-card.product-list.product-card--finished {
+  border-color: #dfd8cf;
+  box-shadow: 0 2rpx 10rpx 0 rgba(80, 66, 56, 0.05);
+}
+
+.product-img.product-list-img {
+  aspect-ratio: 1;
+  background: #f5f2f0;
+}
+
+.product-card.product-list.product-card--finished .product-img.product-list-img {
+  filter: grayscale(1);
+  opacity: 0.65;
+}
+
+.select-dot {
+  position: absolute;
+  top: 14rpx;
+  right: 14rpx;
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 999rpx;
+  border: 2rpx solid #efe4d4;
+  background: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 8;
+}
+
+.select-dot--on {
+  border-color: #e5ba63;
+  background: #e5ba63;
+}
+
+.select-dot-check {
+  font-size: 20rpx;
+  line-height: 1;
+  color: #fff;
+  font-weight: 700;
+}
+
+.storage-pill {
+  position: absolute;
+  left: 50%;
+  top: 12rpx;
+  transform: translateX(-50%);
+  max-width: 86%;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.93);
+  box-shadow: 0 2rpx 12rpx 0 rgba(0, 0, 0, 0.14);
+  box-sizing: border-box;
+}
+
+.storage-pill-text {
+  font-size: 17rpx;
+  font-weight: 700;
+  color: #6d28d9;
+  line-height: 1.2;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.finished-badge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6rpx 10rpx;
+  border-radius: 0;
+  background: rgba(107, 79, 63, 0.78);
+  box-shadow: 0 2rpx 8rpx rgba(54, 37, 27, 0.18);
+  box-sizing: border-box;
+  z-index: 7;
+}
+
+.finished-badge-text {
+  display: block;
+  color: #fff7ec;
+  font-size: 17rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.product-list-info {
+  padding: 12rpx 16rpx 16rpx;
+  background: #fff;
+}
+
+.product-list-info .brand {
+  font-size: 19rpx;
+  font-weight: 600;
+  color: #9b7b6e;
+  line-height: 1.4;
+}
+
+.product-list-info .name {
+  font-size: 22rpx;
+  font-weight: 500;
+  color: #6b4f3f;
+  margin-top: 2rpx;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.product-card.product-list.product-card--finished .product-list-info {
+  background: #f7f4f1;
+}
+
+.product-card.product-list.product-card--finished .product-list-info .brand,
+.product-card.product-list.product-card--finished .product-list-info .name {
+  color: #968a80;
+}
+
+.compact-info .brand {
+  font-size: 20rpx;
+}
+
+.compact-info .name {
+  font-size: 22rpx;
+}
+
+.spec {
+  display: block;
+  font-size: 22rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.expiry {
+  display: block;
+  font-size: 22rpx;
+  color: #e8a838;
+  margin-top: 6rpx;
+}
+
+.expiry.urgent {
+  color: #e05c5c;
+  font-weight: 500;
+}
+
+.storage {
+  display: block;
+  font-size: 22rpx;
+  color: #8b7e6a;
+  margin-top: 6rpx;
+  padding: 4rpx 10rpx;
+  background: #f0ede6;
+  border-radius: 6rpx;
+  align-self: flex-start;
+}
+
+/* V4 uses a standalone image tile, without the legacy bordered information card. */
+.vault-card { min-width: 0; }
+.vault-image { position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 24rpx; background: linear-gradient(135deg, #eee5eb, #f4f0f6); }
+.vault-image--cream, .vault-image--eye { background: linear-gradient(135deg, #e4efeb, #f2f5f2); }
+.vault-image--cleanse, .vault-image--serum { background: linear-gradient(135deg, #ede5f0, #f7f3f8); }
+.vault-image--toner { background: linear-gradient(135deg, #e8eff1, #f5f6f7); }
+.vault-product-image { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.vault-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #b0a1ac; font-size: 25rpx; gap: 12rpx; }
+.placeholder-caption { font-size: 18rpx; opacity: .7; }
+.vault-subtitle { display: block; height: 27rpx; margin-top: 11rpx; font-size: 18rpx; line-height: 27rpx; color: #aaa0a7; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.vault-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 22rpx; font-weight: 600; color: #3f373d; line-height: 1.42; margin-top: 3rpx; }
+.vault-badge { position: absolute; bottom: 0; left: 0; right: 0; text-align: center; font-size: 19rpx; padding: 8rpx 4rpx; background: #c8b6c1; color: #fff; }
+.vault-badge--expiry { background: #bc727e; }
+.vault-select { position: absolute; top: 12rpx; right: 12rpx; width: 34rpx; height: 34rpx; border: 2rpx solid #b8cfc7; border-radius: 50%; background: #ffffffde; display: flex; align-items: center; justify-content: center; color: white; font-size: 23rpx; }
+.vault-select--on { background: #85a99c; border-color: #85a99c; }
+.vault-card--selected .vault-image { box-shadow: inset 0 0 0 4rpx #85a99c; }

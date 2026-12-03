@@ -1,0 +1,531 @@
+{
+  "ok": true,
+  "runId": "20260710-135831",
+  "protocol": "MCP stdio",
+  "server": "@yfme/weapp-dev-mcp 0.2.5-codex.2",
+  "projectPath": "/Volumes/tiancai/魔镜重构/mojing_frontend_v1",
+  "cliPath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli",
+  "fixedUserRef": "sha256:b9b56c7d3b41",
+  "reportId": "mojing-acceptance-04-06-deepreport-task",
+  "connection": {
+    "mode": "launch",
+    "projectPath": "/Volumes/tiancai/魔镜重构/mojing_frontend_v1",
+    "wsEndpoint": "ws://localhost:9420"
+  },
+  "cases": [
+    {
+      "caseId": "05-deepreport-history",
+      "route": "pages/deep-report-history/index",
+      "query": {},
+      "readySelector": ".report-card",
+      "data": {
+        "totalCount": 1,
+        "reportId": "mojing-acceptance-04-06-deepreport-task",
+        "overallScore": 80,
+        "signalCount": 2,
+        "hasImage": true
+      },
+      "element": {
+        "selector": ".report-card",
+        "text": "7月8日\n周三\n80 · 良好\n额头干燥\n屏障稳定\n验收深度报告：屏障稳定，额头轻微干燥，建议温和清洁和分区保湿。\n查看完整报告"
+      },
+      "actions": [],
+      "logCount": 0,
+      "errorCount": 0,
+      "screenshot": "/Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-history.png",
+      "screenshotBytes": 133236,
+      "screenshotCall": "截图已保存到 /Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-history.png（161ms）",
+      "result": "passed"
+    },
+    {
+      "caseId": "05-deepreport-overview",
+      "route": "pages/deep-report/index",
+      "query": {
+        "reportId": "mojing-acceptance-04-06-deepreport-task"
+      },
+      "readySelector": ".report-page",
+      "data": {
+        "activeTab": "overview",
+        "radarCount": 5,
+        "signalCount": 2,
+        "locationCount": 2,
+        "hasImage": true,
+        "reportDate": "2026年7月8日"
+      },
+      "element": {
+        "selector": ".magic-card",
+        "text": "✦\n✦\n✦\n✦\n五维魔法星盘\n✦\n✦\n✦\n✦\n✧\n✧\n✧\n✧\n✧\n✧\n✧\n✧\n✧\n✧\n✧\n✧\n匀净度\n超棒\n水油平衡\n稳定\n纹理细腻\n超棒\n紧致抗老\n超棒\n健康度\n超棒\n展开五维解读\n▼"
+      },
+      "actions": [],
+      "logCount": 4,
+      "errorCount": 0,
+      "screenshot": "/Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-overview.png",
+      "screenshotBytes": 524393,
+      "screenshotCall": "截图已保存到 /Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-overview.png（262ms）",
+      "result": "passed"
+    },
+    {
+      "caseId": "05-deepreport-decode",
+      "route": "pages/deep-report/index",
+      "query": {
+        "reportId": "mojing-acceptance-04-06-deepreport-task"
+      },
+      "readySelector": "skin-decode .decode-page",
+      "data": {
+        "activeTab": "decode",
+        "signalCount": 2,
+        "imageCounts": [
+          1,
+          1
+        ],
+        "formulaAndReferencesComplete": true
+      },
+      "element": {
+        "selector": "skin-decode",
+        "text": "✦\n验收报告识别到两个可完整展开的肌肤信号。\n结构与纹理性\n?\n炎症与血管性\n?\n色素性\n?\n其它\n?\n额头轻微干燥\n额头\n✦\n✦\n✦\n✦\n✦\n显像分析\n额头分区图\n⊕\n额头有轻微干燥纹理，当前属于可通过温和保湿改善的范围。\n▾\n展开深层破译\n✦\n魔镜解读\n西医解析\n中医解析\n减少过度清洁并补充保湿剂，有助于降低经皮水分流失。\n▾\n展开深层破译\n✦\n✦\n✦\n✦\n✦\n配方推荐\n西医解析\n中医解析\n✦\n✦\n✦\n1\n✦\n神经酰胺修护\n每日 2 次\n魔法步骤：洁面后薄涂额头\n▾ 展开魔法解读\n∨\n⊕\n魔法依据\n· 循证参考资料\n›\n✦\n✦\n✦\n✦\n✨破译肌肤小信号后，带你看看你的专属魔法秘典吧～\n去看专属魔法秘典 →"
+      },
+      "actions": [
+        "tap .header-tab[index=1]"
+      ],
+      "logCount": 10,
+      "errorCount": 0,
+      "screenshot": "/Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-decode.png",
+      "screenshotBytes": 685721,
+      "screenshotCall": "截图已保存到 /Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-decode.png（310ms）",
+      "result": "passed"
+    },
+    {
+      "caseId": "05-deepreport-secret",
+      "route": "pages/deep-report/index",
+      "query": {
+        "reportId": "mojing-acceptance-04-06-deepreport-task"
+      },
+      "readySelector": "magic-prescription .prescription-page",
+      "data": {
+        "activeTab": "secret",
+        "hasIntro": true,
+        "hasLocation": true,
+        "morningCount": 2,
+        "eveningCount": 2,
+        "internalCount": 1,
+        "focusTagCount": 2
+      },
+      "element": {
+        "selector": "magic-prescription",
+        "text": "✦\n今天的护理目标是稳住屏障、照顾额头干燥。\n☀\n🌿\n广州 · 夏季湿热环境\n☀\n晨间秘典\n☽\n晚间秘典\n✿\n内调配方\n◻\n周护理\n✦\n春日晨间轻护维稳✨ 按步骤做好基础护理，肌肤稳稳迎春日～\n1\n✦\n温和清洁\n晨间\n魔法步骤：清水或低泡洁面 20 秒\n▾ 展开魔法解读\n✦\n2\n✦\n足量防晒\n防护\n魔法步骤：两指长度均匀涂抹\n▾ 展开魔法解读\n✦\n✦\n✦\n✦\n✦\n✦\n随时调整关注重点\n魔镜已按的关注点生成方案，可直接增删标签即时调整\n当前重点：\n修护 ×\n保湿 ×\n更多可选方向：\n+ 痘痘\n+ 敏感\n+ 干燥\n+ 细纹\n+ 泛红\n+ 出油\n+ 黑眼圈\n+ 肤色不均\n+ 闭口\n手写输入你的关注点...\n✎\n确认\n✦\n重新生成深度报告\n✦ 以上内容 AI 辅助生成，仅供参考"
+      },
+      "actions": [
+        "tap .header-tab[index=2]"
+      ],
+      "logCount": 0,
+      "errorCount": 0,
+      "screenshot": "/Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-secret.png",
+      "screenshotBytes": 467314,
+      "screenshotCall": "截图已保存到 /Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-secret.png（118ms）",
+      "result": "passed"
+    },
+    {
+      "caseId": "05-deepreport-track",
+      "route": "pages/deep-report/index",
+      "query": {
+        "reportId": "mojing-acceptance-04-06-deepreport-task"
+      },
+      "readySelector": "growth-tracking .gt-page",
+      "data": {
+        "activeTab": "track",
+        "radarCount": 5,
+        "talentCount": 2,
+        "signalCount": 2,
+        "chartPointCount": 1,
+        "dayNumber": 1,
+        "isFirstReport": true
+      },
+      "element": {
+        "selector": "growth-tracking",
+        "text": "✦\n✦\n✦\n✦\nDay 1 · 起点记录\n2026年7月8日\n我已经见证过很多张脸的变化啦，每一张脸的故事都不一样，你的故事，今天才刚刚开始哟～✨\n成长轨迹\n今日状态已记录 ✨\n下次解锁成长轨迹对比图\n魔镜会一直陪你见证变化\n✦\n✦\n✦\n✦\n五维基准状态\n2026-07-08\n匀净度\n超棒\n水油平衡\n稳定\n纹理细腻\n超棒\n紧致抗老\n超棒\n健康度\n超棒\n查看本次总览 →\n✦\n✦\n✦\n✦\n肌肤天赋\n屏障稳定\n修护响应好\n持续记录、守住你的肌肤天赋\n怎么守住它 →\n✦\n✦\n✦\n✦\n小信号清单\n额头干燥\n轻度\n屏障状态\n稳定\n下次检测将自动对比改善情况"
+      },
+      "actions": [
+        "tap .header-tab[index=3]"
+      ],
+      "logCount": 0,
+      "errorCount": 0,
+      "screenshot": "/Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-track.png",
+      "screenshotBytes": 487075,
+      "screenshotCall": "截图已保存到 /Volumes/tiancai/魔镜重构/hotgo/.scratch/mojing-miniapp-real-acceptance/evidence/screenshots/20260710-135831/05-deepreport-track.png（241ms）",
+      "result": "passed"
+    }
+  ],
+  "calls": [
+    {
+      "name": "mp_ensureConnection",
+      "elapsedMs": 11715,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 67,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "mp_navigate",
+      "elapsedMs": 3660,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 32,
+      "isError": false
+    },
+    {
+      "name": "page_waitElement",
+      "elapsedMs": 14,
+      "isError": false
+    },
+    {
+      "name": "element_input",
+      "elapsedMs": 17,
+      "isError": false
+    },
+    {
+      "name": "element_tap",
+      "elapsedMs": 17,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 7,
+      "isError": false
+    },
+    {
+      "name": "page_waitTimeout",
+      "elapsedMs": 408,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 7,
+      "isError": false
+    },
+    {
+      "name": "element_input",
+      "elapsedMs": 10,
+      "isError": false
+    },
+    {
+      "name": "element_tap",
+      "elapsedMs": 13,
+      "isError": false
+    },
+    {
+      "name": "page_waitTimeout",
+      "elapsedMs": 1005,
+      "isError": false
+    },
+    {
+      "name": "mp_callWx",
+      "elapsedMs": 13,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 3,
+      "isError": false
+    },
+    {
+      "name": "mp_navigate",
+      "elapsedMs": 3659,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 32,
+      "isError": false
+    },
+    {
+      "name": "page_waitElement",
+      "elapsedMs": 9,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 6,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 5,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 5,
+      "isError": false
+    },
+    {
+      "name": "page_getElement",
+      "elapsedMs": 10,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 2,
+      "isError": false
+    },
+    {
+      "name": "mp_screenshot",
+      "elapsedMs": 166,
+      "isError": false
+    },
+    {
+      "name": "mp_navigate",
+      "elapsedMs": 3737,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 29,
+      "isError": false
+    },
+    {
+      "name": "page_waitElement",
+      "elapsedMs": 10,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 5,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 5,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 5,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getElement",
+      "elapsedMs": 8,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 3,
+      "isError": false
+    },
+    {
+      "name": "mp_screenshot",
+      "elapsedMs": 265,
+      "isError": false
+    },
+    {
+      "name": "element_tap",
+      "elapsedMs": 38,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 6,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 7,
+      "isError": false
+    },
+    {
+      "name": "page_getElement",
+      "elapsedMs": 51,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 11,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 1,
+      "isError": false
+    },
+    {
+      "name": "mp_screenshot",
+      "elapsedMs": 313,
+      "isError": false
+    },
+    {
+      "name": "element_tap",
+      "elapsedMs": 11,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 3,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 2,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 3,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 3,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getElement",
+      "elapsedMs": 31,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 10,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 1,
+      "isError": false
+    },
+    {
+      "name": "mp_screenshot",
+      "elapsedMs": 121,
+      "isError": false
+    },
+    {
+      "name": "element_tap",
+      "elapsedMs": 12,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 8,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_waitTimeout",
+      "elapsedMs": 406,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 12,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 9,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 8,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 9,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 6,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 6,
+      "isError": false
+    },
+    {
+      "name": "page_getData",
+      "elapsedMs": 4,
+      "isError": false
+    },
+    {
+      "name": "page_getElement",
+      "elapsedMs": 13,
+      "isError": false
+    },
+    {
+      "name": "mp_currentPage",
+      "elapsedMs": 12,
+      "isError": false
+    },
+    {
+      "name": "mp_getLogs",
+      "elapsedMs": 2,
+      "isError": false
+    },
+    {
+      "name": "mp_screenshot",
+      "elapsedMs": 245,
+      "isError": false
+    }
+  ],
+  "serverStderr": []
+}

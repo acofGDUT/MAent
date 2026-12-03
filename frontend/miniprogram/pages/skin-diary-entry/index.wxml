@@ -1,0 +1,7 @@
+<view class="entry-page">
+  <text wx:if="{{!redirectFailed}}" class="entry-message">正在打开肌肤日记…</text>
+  <block wx:else>
+    <text class="entry-message">肌肤日记暂时无法打开</text>
+    <button class="retry-button" bind:tap="openSkinDiaryTab">重新打开</button>
+  </block>
+</view>

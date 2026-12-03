@@ -1,0 +1,100 @@
+// Figma「我的魔镜」圆形镜面：薄荷/粉/蓝虹彩 + 底部粉柄。
+.mirror-orb {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.mirror-orb__glass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  box-sizing: border-box;
+  z-index: 1;
+  border: 2rpx solid #dfbccb;
+  background:
+    radial-gradient(ellipse at 20% 68%, #f7c5d8 0%, rgba(247, 197, 216, 0) 65%),
+    radial-gradient(ellipse at 82% 26%, #bce9e9 0%, rgba(188, 233, 233, 0) 68%),
+    linear-gradient(135deg, #f5dce7, #c9e8ed);
+  box-shadow:
+    inset 0 0 0 4rpx rgba(255, 255, 255, 0.95);
+}
+
+.mirror-orb__wash {
+  position: absolute;
+  right: -18%;
+  bottom: -28%;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.mirror-orb__shine {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 46%;
+  height: 34%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35), transparent 72%);
+}
+
+.mirror-orb__stem {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10rpx;
+  background: linear-gradient(180deg, #efc4d2 0%, #e3a9bc 100%);
+}
+
+.mirror-orb--sm {
+  width: 112rpx;
+  height: 140rpx;
+}
+
+.mirror-orb--sm .mirror-orb__glass {
+  width: 112rpx;
+  height: 112rpx;
+}
+
+.mirror-orb--sm .mirror-orb__stem {
+  bottom: 0;
+  width: 46rpx;
+  height: 42rpx;
+}
+
+.mirror-orb--md {
+  width: 140rpx;
+  height: 174rpx;
+}
+
+.mirror-orb--md .mirror-orb__glass {
+  width: 140rpx;
+  height: 140rpx;
+}
+
+.mirror-orb--md .mirror-orb__stem {
+  bottom: 0;
+  width: 58rpx;
+  height: 52rpx;
+}
+
+.mirror-orb--lg {
+  width: 112rpx;
+  height: 140rpx;
+}
+
+.mirror-orb--lg .mirror-orb__glass {
+  width: 112rpx;
+  height: 112rpx;
+}
+
+.mirror-orb--lg .mirror-orb__stem {
+  bottom: 0;
+  width: 46rpx;
+  height: 42rpx;
+}

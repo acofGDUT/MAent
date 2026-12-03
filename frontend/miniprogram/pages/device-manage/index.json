@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "mirror-orb": "/components/mirror-orb/index"
+  }
+}

@@ -1,0 +1,7 @@
+<view class="mirror-orb mirror-orb--{{size}}">
+  <view class="mirror-orb__glass">
+    <view class="mirror-orb__wash" />
+    <view class="mirror-orb__shine" />
+  </view>
+  <view class="mirror-orb__stem" />
+</view>

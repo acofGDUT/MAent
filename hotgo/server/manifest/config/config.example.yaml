@@ -1,0 +1,541 @@
+# hotgo系统配置
+system:
+  # 应用名称
+  appName: "hotgo"
+  # debug开关，开启后接口出现错误时会向前端输出堆栈信息，可选：false|true，默认为true
+  debug: true
+  # gf运行模式，可选：not-set|develop|testing|staging|product。product模式下后台【开发工具】菜单自动隐藏
+  mode: "develop"
+  # IP归属地解析方法，可选：cz88|whois，默认为whois
+  ipMethod: "whois"
+  # 是否为演示系统，可选：false|true
+  isDemo: false
+  # 是否为集群部署，可选：false|true 默认为false。开启集群必须配置redis，通过redis发布订阅进行集群之间的数据同步
+  isCluster: false
+  # 全局请求日志
+  log:
+    switch: true                                      # 日志开关，可选：false|true，默认为true
+    queue: true                                       # 是否启用队列，启用时需要配置队列信息，可选：false|true，默认为true
+    module: [ "admin", "api", "default" ]             # 需要记录的模块
+    skipCode: [ ]                                     # 不记录的状态码，如： ["0", "-1"]
+  # 系统日志，用于在后台统计异常日志
+  serveLog:
+    switch: true                                      # 日志开关，可选：false|true，默认为true
+    queue: true                                       # 是否启用队列，启用时需要配置队列信息，可选：false|true，默认为true
+    levelFormat: [ "WARN", "ERRO", "FATA", "PANI" ]   # 需要记录的等级
+  # 国际化
+  i18n:
+    switch: true                                      # 国际化开关，可选：false|true，默认为true
+    defaultLanguage: "zh-CN"                          # 默认使用语言，可选：zh-CN|zh-TW|en，默认为zh-CN
+  # 插件资源目录，用于静态文件和模版文件的路径，默认为resource
+  addonsResourcePath: "resource"
+
+
+# 统一默认日志配置
+defaultLogger: &defaultLogger
+  level: "all"
+  flags: 42
+  file: "{Y-m-d}.log"                     # 日志文件格式。默认为"{Y-m-d}.log"
+  stdoutColorDisabled: false              # 关闭终端的颜色打印。可选：false|true，默认false
+  writerColorEnable: false                # 日志文件是否带上颜色。可选：false|true，默认false，表示不带颜色
+  rotateExpire: "7d"                      # 日志保留天数
+  rotateBackupLimit: 2                    # 最大备份数量
+  rotateBackupCompress: 2                 # 日志文件压缩级别，0-9,9最高
+
+
+# gf配置，配置参考：https://goframe.org/pages/viewpage.action?pageId=44449486
+server:
+  address: ":8000"                            # 本地监听地址。默认":8000"，多个地址以","号分隔。例如："192.168.2.3:8000,10.0.3.10:8001"
+  openapiPath: "/api.json"                    # OpenAPI接口文档地址
+  swaggerPath: "/swagger"                     # 内置SwaggerUI展示地址
+  serverRoot: "resource/public"               # 静态文件服务的目录根路径，配置时自动开启静态文件服务。
+  DumpRouterMap: false                        # 是否在Server启动时打印所有的路由列表。
+  logPath: "logs/server"                      # 服务日志保存路径
+  ErrorStack: true                            # 当Server捕获到异常时是否记录堆栈信息到日志中。默认为true
+  ErrorLogEnabled: true                       # 是否记录异常日志信息到日志中。默认为true
+  errorLogPattern: "error/{Y-m-d}.log"        # 异常错误日志文件格式。默认为"error-{Ymd}.log"
+  accessLogEnabled: true                      # 是否记录访问日志。默认为false
+  accessLogPattern: "access/{Y-m-d}.log"      # 访问日志文件格式。默认为"access-{Ymd}.log"
+  maxHeaderBytes: "100KB"                     # 请求头大小限制，请求头包括客户端提交的Cookie数据，默认设置为100KB
+  clientMaxBodySize: "200MB"                  # 客户端提交的Body大小限制，同时也影响文件上传大小，默认设置为200MB
+  serverAgent: "HG HTTP Server"               # 服务端Agent信息。默认为"HG HTTP Server"
+  # PProf配置
+  pprofEnabled: true                          # 是否开启PProf性能调试特性。默认为false
+  pprofPattern: "/pprof"                      # 开启PProf时有效，表示PProf特性的页面访问路径，对当前Server绑定的所有域名有效。
+  # 服务日志配置
+  logger:
+    path: "logs/server"                       # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    <<: *defaultLogger
+
+
+# tcp服务
+tcp:
+  # 服务器
+  server:
+    address: ":8099"
+  # 客户端
+  client:
+    # 定时任务
+    cron:
+      group: "cron"                                                 # 分组名称
+      name: "cron1"                                                 # 客户端名称
+      address: "127.0.0.1:8099"                                     # 服务器地址
+      appId: "1002"                                                 # 应用名称
+      secretKey: "hotgo"                                            # 密钥
+    # 系统授权
+    auth:
+      group: "auth"                                                 # 分组名称
+      name: "auth1"                                                 # 客户端名称
+      address: "127.0.0.1:8099"                                     # 服务器地址
+      appId: "mengshuai"                                            # 应用名称
+      secretKey: "123456"                                           # 密钥
+
+
+# 日志配置
+logger:
+  # 全局日志：g.Log()
+  path: "logs/logger"                       # 日志文件路径。默认为空，表示关闭，仅输出到终端
+  <<: *defaultLogger
+  # 定时任务：g.Log("cron")
+  cron:
+    path: "logs/cron"                       # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    <<: *defaultLogger
+  # 消息队列：g.Log("cron")
+  queue:
+    path: "logs/queue"                      # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    <<: *defaultLogger
+  # tcp服务器：g.Log("tcpServer")
+  tcpServer:
+    path: "logs/tcpServer"                  # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    <<: *defaultLogger
+  # tcp客户端：g.Log("tcpClient")
+  tcpClient:
+    path: "logs/tcpClient"                  # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    <<: *defaultLogger
+
+
+# Viewer. 配置参考：https://goframe.org/pages/viewpage.action?pageId=1114335
+viewer:
+  paths: "resource/template"
+  defaultFile: "index.html"
+  delimiters: [ "@{", "}" ]
+  homeLayout: "home/index.html"
+
+
+# 内容设置
+setting:
+  title: "HotGo"
+  keywords: "中后台解决方案,gf框架,vue3"
+  description: "hotgo 是一个基于 goframe2，vue3，vite2，TypeScript，uniapp 的中后台解决方案，它可以帮助你快速搭建企业级中后台项目，相信不管是从新技术使用还是其他方面，都能帮助到你，持续更新中。"
+
+
+# 路由配置
+router:
+  # 后台
+  admin:
+    # 前缀
+    prefix: "/admin"
+    # 不需要验证登录的路由地址
+    exceptLogin: [
+      "/sms/send",              # 短信验证码
+      "/wechat/authorizeCall",  # 微信用户授权回调
+    ]
+    # 不需要验证权限的路由地址
+    exceptAuth: [
+      "/member/info",                   # 登录用户信息
+      "/role/dynamic",                  # 获取动态路由
+      "/notice/pullMessages",           # 拉取我的消息
+      "/notice/readAll",                # 设置全部已读公告
+      "/notice/upRead",                 # 已读指定公告
+      "/dictData/option",               # 单个数据字典
+      "/dictData/options",              # 多个数据字典
+      "/provinces/select",              # 动态省市区选项
+      "/provinces/cityLabel",           # 动态解析省市区名称
+      "/member/option",                 # 用户选项
+    ]
+  # 接口
+  api:
+    # 前缀
+    prefix: "/api"
+    # 不需要验证登录的路由地址
+    exceptLogin: [ ]
+  # websocket
+  websocket:
+    # 前缀
+    prefix: "/socket"
+    # 不需要验证登录的路由地址
+    exceptLogin: [ ]
+  # 前台页面
+  home:
+    # 前缀
+    prefix: "/home"
+    # 不需要验证登录的路由地址
+    exceptLogin: [ ]
+
+
+# 缓存驱动
+cache:
+  adapter: "file"                    # 缓存驱动方式，支持：memory|redis|file，不填默认memory
+  fileDir: "./storage/cache"         # 文件缓存路径，adapter=file时必填
+
+
+# 登录令牌
+token:
+  secretKey: "hotgo123"                  # 令牌加密秘钥，考虑安全问题生产环境中请修改默认值
+  expires: 604800                        # 令牌有效期，单位：秒。默认7天
+  autoRefresh: true                      # 是否开启自动刷新过期时间， false|true 默认为true
+  refreshInterval: 86400                 # 刷新间隔，单位：秒。必须小于expires，否则无法触发。默认1天内只允许刷新一次
+  maxRefreshTimes: 30                    # 最大允许刷新次数，-1不限制。默认30次
+  multiLogin: true                       # 是否允许多端登录， false|true 默认为true
+
+
+# 消息队列
+queue:
+  switch: true                                        # 队列开关，可选：true|false，默认为true
+  driver: "disk"                                      # 队列驱动，可选：disk|redis|kafka，默认为disk
+  groupName: "hotgo"                                  # mq群组名称
+  # 磁盘队列
+  disk:
+    path: "./storage/diskqueue"                       # 数据存放路径
+    batchSize: 100                                    # 每100条消息同步一次，batchSize和batchTime满足其一就会同步一次
+    batchTime: 1                                      # 每1秒消息同步一次
+    segmentSize: 10485760                             # 每个topic分片数据文件最大字节，默认10M
+    segmentLimit: 3000                                # 每个topic最大分片数据文件数量，超出部分将会丢弃
+  # redis，默认使用全局redis运行队列
+  redis:
+    timeout: 0                                        # 队列超时时间以秒为单位，0表示永不超时。如果队列在设定的超时时间内没有被消费，则会被销毁
+  kafka:
+    address: "127.0.0.1:9092"                         # kafka地址+端口，支持字符串、逗号分隔字符串或字符串数组
+    version: "2.0.0"                                  # kafka专属配置，默认2.0.0
+    securityProtocol: "PLAINTEXT"                     # 可选：PLAINTEXT、SASL_PLAINTEXT、SSL、SASL_SSL
+    saslMechanism: ""                                 # 可选：PLAIN、SCRAM-SHA-256、SCRAM-SHA-512
+    userName: ""                                      # SASL用户名
+    password: ""                                      # SASL密码
+    sslCaLocation: ""                                 # SSL CA证书路径；为空时使用系统证书
+    sslVerify: true                                   # 是否校验证书；测试环境自签证书可设为false
+    randClient: true                                  # 开启随机生成clientID，可以实现启动多实例同时一起消费相同topic，加速消费能力的特性，默认为true
+    multiConsumer: true                               # 是否支持创建多个消费者
+
+
+# Mojing V0-V2 first-loop skeleton.
+# Keep these values external in each environment; do not commit real secrets.
+mojing:
+  runtime:
+    enabled: true
+    only: true
+    skipGlobalInit: true
+    stableMediaBaseUrl: "http://127.0.0.1:18082/media/assets"
+    version: "mojing-hotgo-native-01-07"
+    instanceId: "local-config"
+    auth:
+      # Shared only by HotGo and Mojing Agent for POST /internal/agent/chat-messages.
+      agentProjectionTokenRef: "env://MOJING_AGENT_PROJECTION_TOKEN"
+      wechatMiniAppId: "mojing-miniapp"
+      # Required for WeChat one-tap phone lookup. Leave empty in git; set per environment.
+      wechatMiniAppSecret: ""
+    postgres:
+      host: "118.145.231.151"
+      port: "5432"
+      user: "gczn2025"
+      password: ""
+      database: "Mojing"
+      sslMode: "disable"
+    redis:
+      enabled: true
+      address: "127.0.0.1:6379"
+      db: "2"
+      password: ""
+      dialTimeoutSeconds: 2
+  agent:
+    # Laptop Agent shares the machine with HotGo http (:8000) → Agent :8001.
+    # Test cluster: https://mojing-agent-test.onrunlab.com
+    baseUrl: "http://127.0.0.1:8001"
+    timeoutSeconds: 600
+  aliyunBailian:
+    enabled: true
+    endpointPath: "/bailian/a2a"
+    apiKey: "local_a2a_test"
+  mq:
+    enabled: false
+    driver: "kafka"
+    dlqTopicPrefix: "deadletter"
+    skinAnalysis:
+      topic: "skin_analysis"
+      eventPrefix: "skin_analysis."
+      events:
+        - "skin_analysis.accepted"
+        - "skin_analysis.progress"
+        - "skin_analysis.completed"
+        - "skin_analysis.failed"
+        - "skin_analysis.cancelled"
+      consumerGroup: "hotgo-consumer-local"
+      retryMaxAttempts: 3
+    skinVault:
+      topic: "skincare_cabinet"
+      eventPrefix: "skincare_cabinet."
+      events:
+        - "skincare_cabinet.accepted"
+        - "skincare_cabinet.progress"
+        - "skincare_cabinet.completed"
+        - "skincare_cabinet.failed"
+        - "skincare_cabinet.cancelled"
+      consumerGroup: "hotgo-skinvault-consumer-local"
+      retryMaxAttempts: 3
+    deepResearch:
+      topic: "deep_research"
+      eventPrefix: "deep_research."
+      events:
+        - "deep_research.accepted"
+        - "deep_research.progress"
+        - "deep_research.completed"
+        - "deep_research.failed"
+        - "deep_research.cancelled"
+      consumerGroup: "hotgo-deepresearch-consumer-local"
+      retryMaxAttempts: 3
+    skinDiary:
+      topic: "skin_diary"
+      eventPrefix: "skin_diary."
+      events:
+        - "skin_diary.accepted"
+        - "skin_diary.progress"
+        - "skin_diary.completed"
+        - "skin_diary.failed"
+        - "skin_diary.cancelled"
+      consumerGroup: "hotgo-skindiary-consumer-local"
+      retryMaxAttempts: 3
+    hardwareDialogue:
+      topic: "hardware_dialogue"
+      eventPrefix: "hardware_dialogue."
+      events:
+        - "hardware_dialogue.changed"
+      consumerGroup: "hotgo-hardware-dialogue-consumer-local"
+      retryMaxAttempts: 3
+  deviceMqtt:
+    enabled: false
+    provider: "baidu-iot"
+    backendIdentityMode: "static" # static | registry
+    iotcoreId: ""
+    region: "gz"
+    broker: ""
+    port: 1884
+    useTls: true
+    deviceKey: ""
+    deviceSecret: ""
+    algorithm: "MD5"
+    subscribeTopicPattern: "$iot/+/user/+"
+    subscribeQos: 1
+    cleanSession: false
+    autoReconnect: true
+    connectTimeoutSeconds: 8
+    publishTimeoutSeconds: 8
+    subscribeTimeoutSeconds: 8
+    keepAliveSeconds: 60
+    readinessConnect: false
+    registryLease:
+      baseUrl: "http://127.0.0.1:18090"
+      instanceId: "local-hotgo"
+      env: "local"
+      zone: ""
+      leaseTtlSeconds: 60
+      heartbeatIntervalSeconds: 20
+      heartbeatFailThreshold: 3
+      acquireRetryMinMs: 1000
+      acquireRetryMaxMs: 10000
+  baiduIotOpenApi:
+    enabled: true
+    endpoint: "https://iot.baidubce.com"
+    accessKeyRef: "secret://baidu-iot/access-key-id"
+    secretKeyRef: "secret://baidu-iot/secret-access-key"
+    iotcoreId: "iotcore-placeholder"
+    region: "gz"
+    deviceTemplateId: "device-template-placeholder"
+    timeoutSeconds: 10
+  qweather:
+    enabled: true
+    apiHost: ""
+    keyId: ""
+    projectId: ""
+    developerId: ""
+    privateKeyRef: "env://QWEATHER_PRIVATE_KEY"
+    timeoutSeconds: 3
+    cacheTtlSeconds: 600
+  deviceRegistration:
+    enabled: true
+    codePrefix: "MJ"
+    codeLength: 8
+    # Historical field name retained for compatibility. It is the backend-only
+    # root key used to derive the AES-256-GCM key and verify legacy HMAC tokens.
+    registrationSigningKeyRef: "secret://mojing/device-registration-signing-key"
+    factoryBatchId: "MJ-20260714-001"
+    factoryManufacturedAt: 1783992600000 # Unix milliseconds
+    # Legacy fallback for already-manufactured devices only.
+    registrationSecretRef: "secret://mojing/device-registration-secret"
+    pairingSessionTtlSeconds: 1800 # production default: 30 minutes; test deployment overrides to 604800 (7 days)
+    autoActivate: false
+  deviceLicense:
+    enabled: true
+    provider: "volc_rtc"
+    providerType: "volc_rtc"
+    licenseType: "release"
+    providerDeviceType: "aigcBasic"
+    credentialStoragePolicy: "media_asset"
+    retryMaxAttempts: 3
+    requireForActivation: true
+  volcTos:
+    enabled: true
+    endpoint: "https://tos-cn-guangzhou.volces.com"
+    publicEndpoint: "https://tos-cn-guangzhou.volces.com"
+    region: "cn-guangzhou"
+    photoBucket: "mojing-device-photo"
+    firmwareBucket: "mojing-firmware"
+    licenseBucket: "mojing-firmware"
+    accessKeyRef: "secret://volc-tos/access-key-id"
+    secretKeyRef: "secret://volc-tos/access-key-secret"
+    presignTtlSeconds: 300
+    maxPhotoSizeMb: 10
+  volcRtc:
+    enabled: true
+    appId: "volc-rtc-app-id-placeholder"
+    appKeyRef: "secret://volc-rtc/app-key"
+    accessKeyRef: "secret://volc-rtc/access-key"
+    secretKeyRef: "secret://volc-rtc/secret-key"
+    apiHost: "rtc.volcengineapi.com"
+    apiVersion: "2024-12-01"
+    useLicense: true
+    asrAppId: "volc-asr-app-id-placeholder"
+    asrCluster: "volcengine_streaming_common"
+    ttsAppId: "volc-tts-app-id-placeholder"
+    llmMode: "custom"
+    # Agent V3 uses /agent/ingress. Pair with mojing.agent.baseUrl (local :8001 or test onrunlab).
+    agentBackendUrl: "http://127.0.0.1:8001/agent/ingress"
+    # Volc CustomLLM calls this public endpoint and requires a trusted HTTPS URL.
+    agentForwardPublicUrl: "https://example.com/api/mojing/agent/forward/v1/chat/completions"
+    callbackBaseUrl: "https://example.com/api/mojing/volc/callback"
+    callbackSignatureRef: "env://VOLC_RTC_CALLBACK_SIGNATURE"
+    # 0 means the room stays active until an explicit leaveRoom command.
+    # Set 600 for an optional absolute 10-minute room duration.
+    maxRoomDurationSeconds: 0
+  firmware:
+    publicServerBaseUrl: "https://example.com/api/mojing"
+    autoOtaOnStatus: false
+    storagePolicy: "volc_tos"
+  public:
+    host: "example.com"
+    baseUrl: "https://example.com/api/mojing"
+    agentForwardPath: "/agent/forward/v1/chat/completions"
+    volcCallbackPath: "/volc/callback"
+    photoUploadPath: "/device/photo/upload"
+  hardwareAdmin:
+    auditRetentionDays: 365
+    requireReason: true
+    commandReplayLimit: 3
+  externalServices:
+    deepResearch:
+      baseUrl: "http://127.0.0.1:2024"
+      timeoutSeconds: 10
+    skinDiary:
+      baseUrl: "http://127.0.0.1:8090"
+      timeoutSeconds: 10
+    skinPhotoProcessor:
+      baseUrl: "http://127.0.0.1:5050"
+      timeoutSeconds: 20
+    skinProcessor:
+      baseUrl: "http://127.0.0.1:8015"
+      timeoutSeconds: 20
+    skinVault:
+      baseUrl: "http://127.0.0.1:3000"
+      timeoutSeconds: 10
+  centrifuge:
+    enabled: false
+    apiUrl: "http://127.0.0.1:8000/api"
+    apiKey: ""
+    tokenHmacSecretKey: ""
+    publishTimeoutSeconds: 3
+    metricsEnabled: true
+
+
+# Redis. 配置参考：https://goframe.org/pages/viewpage.action?pageId=1114217
+redis:
+  default:
+    address: "127.0.0.1:6379"
+    db: "2"
+    pass: ""
+    idleTimeout: "20"
+
+
+# Database. 配置参考：https://goframe.org/pages/viewpage.action?pageId=1114245
+database:
+  logger:
+    path: "logs/database"                       # 日志文件路径。默认为空，表示关闭，仅输出到终端
+    <<: *defaultLogger
+    stdout: true
+  default:
+    link: "mysql:hotgo:hg123456.@tcp(127.0.0.1:3306)/hotgo?loc=Local&parseTime=true&charset=utf8mb4"
+    # Mojing backend vertical slice expects PostgreSQL with schema `backend`, for example:
+    # link: "pgsql:gczn2025:YOUR_PASSWORD@tcp(127.0.0.1:5432)/Mojing"
+    debug: true
+    Prefix: "hg_"
+
+
+# 链路追踪
+jaeger:
+  switch: false                                   # 链路追踪开关，可选：true|false，默认为false
+  endpoint: "127.0.0.1:6831"                      # jaeger-agent上报地址
+
+
+# 生成代码
+hggen:
+  allowedIPs: [ "127.0.0.1", "*" ]                                      # 白名单，*代表所有，只有允许的IP后台才能使用生成代码功能
+  selectDbs: [ "default" ]                                              # 可选生成表的数据库配置名称，支持多库
+  disableTables: [ "hg_sys_gen_codes","hg_admin_role_casbin" ]          # 禁用的表，禁用以后将不会在选择表中看到
+  delimiters: [ "@{", "}" ]                                             # 模板引擎变量分隔符号
+  # 生成应用模型，所有生成模板允许自定义，可以参考default模板进行改造
+  application:
+    # CRUD和关系树列表模板
+    crud:
+      templates:
+        # 默认的主包模板
+        - group: "default"                                              # 分组名称
+          isAddon: false                                                # 是否为插件模板 false｜true
+          masterPackage: "sys"                                          # 主包名称，需和controllerPath、logicPath、inputPath保持关联
+          templatePath: "./resource/generate/default/curd"              # 模板路径
+          apiPath: "./api/admin"                                        # goApi生成路径
+          controllerPath: "./internal/controller/admin/sys"             # 控制器生成路径
+          logicPath: "./internal/logic/sys"                             # 主要业务生成路径
+          inputPath: "./internal/model/input/sysin"                     # 表单过滤器生成路径
+          routerPath: "./internal/router/genrouter"                     # 生成路由表路径
+          sqlPath: "./storage/data/generate"                            # 生成sql语句路径
+          webApiPath: "../web/src/api"                                  # webApi生成路径
+          webViewsPath: "../web/src/views"                              # web页面生成路径
+
+        # 默认的插件包模板，{$name}会自动替换成实际的插件名称
+        - group: "addon"                                                # 分组名称
+          isAddon: true                                                 # 是否为插件模板 false｜true
+          masterPackage: "sys"                                          # 主包名称，需和controllerPath、logicPath、inputPath保持关联
+          templatePath: "./resource/generate/default/curd"              # 模板路径
+          apiPath: "./addons/{$name}/api/admin"                         # goApi生成路径
+          controllerPath: "./addons/{$name}/controller/admin/sys"       # 控制器生成路径
+          logicPath: "./addons/{$name}/logic/sys"                       # 主要业务生成路径
+          inputPath: "./addons/{$name}/model/input/sysin"               # 表单过滤器生成路径
+          routerPath: "./addons/{$name}/router/genrouter"               # 生成路由表路径
+          sqlPath: "./storage/data/generate/addons"                     # 生成sql语句路径
+          webApiPath: "../web/src/api/addons/{$name}"                   # webApi生成路径
+          webViewsPath: "../web/src/views/addons/{$name}"               # web页面生成路径
+
+    # 消息队列模板
+    queue:
+      templates:
+        - group: "default"
+          templatePath: "./resource/generate/default/queue"
+
+    # 定时任务模板
+    cron:
+      templates:
+        - group: "default"
+          templatePath: "./resource/generate/default/cron"
+
+  # 生成插件模块，通过后台创建新插件时使用的模板，允许自定义，可以参考default模板进行改造
+  addon:
+    srcPath: "./resource/generate/default/addon"                    # 生成模板路径
+    webApiPath: "../web/src/api/addons/{$name}"                     # webApi生成路径
+    webViewsPath: "../web/src/views/addons/{$name}"                 # web页面生成路径

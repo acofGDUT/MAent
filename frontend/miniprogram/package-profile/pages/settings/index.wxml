@@ -1,0 +1,56 @@
+<view class="settings-page">
+  <view class="settings-header" style="padding-top: {{statusBarHeight}}px;">
+    <view class="settings-nav">
+      <view bindtap="goBack" class="nav-back">
+        <image
+          class="nav-back__icon"
+          src="../../../assets/icons/nav-back-diag.svg"
+          mode="aspectFit"
+        />
+      </view>
+      <view class="settings-nav__titles">
+        <text class="settings-nav__title">设置</text>
+        <text class="settings-nav__sub">协议、版本与账户</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="settings-body">
+    <text class="settings-section-title">协议与隐私</text>
+    <view class="settings-list">
+      <view class="settings-row settings-row--link" bindtap="goAgreement">
+        <view class="settings-row__icon">
+          <image class="settings-row__icon-img" src="{{agreementSrc}}" mode="aspectFit" />
+        </view>
+        <view class="settings-row__copy">
+          <text class="settings-row__title">用户协议</text>
+          <text class="settings-row__desc">查看服务条款</text>
+        </view>
+        <image class="settings-row__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+      <view class="settings-row settings-row--link" bindtap="goPrivacy">
+        <view class="settings-row__icon">
+          <image class="settings-row__icon-img" src="{{privacySrc}}" mode="aspectFit" />
+        </view>
+        <view class="settings-row__copy">
+          <text class="settings-row__title">隐私政策</text>
+          <text class="settings-row__desc">了解信息使用方式</text>
+        </view>
+        <image class="settings-row__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <text class="settings-section-title settings-section-title--app">应用信息</text>
+    <view class="settings-list">
+      <view class="settings-row settings-row--static">
+        <view class="settings-row__icon">
+          <image class="settings-row__icon-img" src="{{versionSrc}}" mode="aspectFit" />
+        </view>
+        <view class="settings-row__copy">
+          <text class="settings-row__title">当前版本</text>
+          <text class="settings-row__desc">{{versionText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

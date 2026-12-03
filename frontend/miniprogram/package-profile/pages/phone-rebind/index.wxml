@@ -1,0 +1,53 @@
+<view class="phone-rebind-page">
+  <view class="phone-rebind-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="phone-rebind-nav__inner">
+      <view class="phone-rebind-nav__back" bindtap="goBack">
+        <view class="nav-back">
+          <image class="nav-back__icon" src="../../../assets/icons/nav-back-diag.svg" mode="aspectFit" />
+        </view>
+      </view>
+      <text class="phone-rebind-nav__title">手机号换绑</text>
+    </view>
+  </view>
+
+  <view class="phone-rebind-body">
+    <text class="phone-rebind-current">当前手机号：{{currentPhone || '未绑定'}}</text>
+
+    <text class="phone-rebind-section">更换手机号</text>
+    <view class="phone-rebind-field">
+      <input
+        class="phone-rebind-input"
+        type="number"
+        maxlength="11"
+        placeholder="请输入新手机号"
+        placeholder-class="phone-rebind-input-ph"
+        value="{{phone}}"
+        disabled="{{submitting}}"
+        bindinput="onPhoneInput"
+      />
+    </view>
+
+    <text class="phone-rebind-label">验证码</text>
+    <view class="phone-rebind-code-row">
+      <view class="phone-rebind-field phone-rebind-field--grow">
+        <input
+          class="phone-rebind-input"
+          type="number"
+          maxlength="6"
+          placeholder="请输入验证码"
+          placeholder-class="phone-rebind-input-ph"
+          value="{{code}}"
+          disabled="{{submitting}}"
+          bindinput="onCodeInput"
+        />
+      </view>
+      <view class="phone-rebind-send {{countdown > 0 || sending ? 'phone-rebind-send--disabled' : ''}}" bindtap="onSendCode">
+        <text class="phone-rebind-send__text">{{countdown > 0 ? countdown + 's 后重发' : '发送验证码'}}</text>
+      </view>
+    </view>
+
+    <view class="phone-rebind-submit {{submitting ? 'phone-rebind-submit--disabled' : ''}}" bindtap="onSubmit">
+      <text class="phone-rebind-submit__text">确定更换</text>
+    </view>
+  </view>
+</view>

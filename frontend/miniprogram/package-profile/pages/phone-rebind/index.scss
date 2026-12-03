@@ -1,0 +1,155 @@
+@import '../../../styles/nav-back.scss';
+
+.phone-rebind-page {
+  min-height: 100vh;
+  background: #fffafa;
+  box-sizing: border-box;
+}
+
+.phone-rebind-nav {
+  background: #fffafa;
+  box-sizing: border-box;
+}
+
+.phone-rebind-nav__inner {
+  position: relative;
+  height: 112rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.phone-rebind-nav__back {
+  position: absolute;
+  left: 32rpx;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+}
+
+.phone-rebind-nav__back .nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 24rpx;
+  background: #fceef2;
+}
+
+.phone-rebind-nav__back .nav-back__icon {
+  width: 20rpx;
+  height: 34rpx;
+}
+
+.phone-rebind-nav__title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #302a2e;
+  line-height: 48rpx;
+}
+
+.phone-rebind-body {
+  padding: 24rpx 48rpx 80rpx;
+  box-sizing: border-box;
+}
+
+.phone-rebind-current {
+  display: block;
+  color: #302a2e;
+  font-size: 30rpx;
+  line-height: 44rpx;
+}
+
+.phone-rebind-section {
+  display: block;
+  margin-top: 48rpx;
+  color: #302a2e;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 44rpx;
+}
+
+.phone-rebind-label {
+  display: block;
+  margin-top: 32rpx;
+  color: #302a2e;
+  font-size: 28rpx;
+  line-height: 40rpx;
+}
+
+.phone-rebind-field {
+  margin-top: 16rpx;
+  min-height: 96rpx;
+  padding: 0 28rpx;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1rpx solid #f0e1e5;
+  border-radius: 24rpx;
+  box-sizing: border-box;
+}
+
+.phone-rebind-field--grow {
+  flex: 1;
+  margin-top: 0;
+}
+
+.phone-rebind-input {
+  width: 100%;
+  height: 96rpx;
+  font-size: 30rpx;
+  color: #302a2e;
+}
+
+.phone-rebind-input-ph {
+  color: #b7a8ae;
+}
+
+.phone-rebind-code-row {
+  margin-top: 16rpx;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.phone-rebind-send {
+  margin-left: 16rpx;
+  height: 96rpx;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  background: #fceef2;
+  flex-shrink: 0;
+}
+
+.phone-rebind-send--disabled {
+  opacity: 0.55;
+}
+
+.phone-rebind-send__text {
+  color: #b36a7d;
+  font-size: 26rpx;
+  line-height: 36rpx;
+}
+
+.phone-rebind-submit {
+  margin-top: 64rpx;
+  height: 96rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 48rpx;
+  background: #d995ad;
+}
+
+.phone-rebind-submit--disabled {
+  opacity: 0.6;
+}
+
+.phone-rebind-submit__text {
+  color: #fff;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+}

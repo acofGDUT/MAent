@@ -1,0 +1,23 @@
+@import '../../styles/auth-flow.scss';
+page { height: 100%; background: $flow-bg; }
+.bind-result-page { @include flow-page; min-height: 100vh; }
+.bind-result-page__stage { min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; }
+.bind-result-page__stage--loading { justify-content: center; padding: 120rpx 40rpx; }
+.bind-loading__title { font-size: 40rpx; line-height: 58rpx; font-weight: 600; margin-top: 48rpx; text-align: center; }
+.bind-loading__desc { text-align: center; color: $flow-muted; font-size: 24rpx; line-height: 38rpx; margin-top: 16rpx; }
+.bind-loading__dots { display: flex; gap: 14rpx; margin-top: 44rpx; }
+.bind-loading__dots view { width: 12rpx; height: 12rpx; border-radius: 50%; background: #c391a6; animation: connection-dot 1.4s ease-in-out infinite; }
+.bind-loading__dots view:nth-child(2) { animation-delay: .2s; }
+.bind-loading__dots view:nth-child(3) { animation-delay: .4s; }
+@keyframes connection-dot { 0%,100% { opacity: .3; } 50% { opacity: 1; } }
+.bind-result-page__stage--done { justify-content: space-between; padding: calc(240rpx + env(safe-area-inset-top)) 40rpx calc(96rpx + env(safe-area-inset-bottom)); }
+.bind-done__content { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bind-done__success { width: 168rpx; height: 168rpx; border-radius: 54rpx; background: linear-gradient(120deg,#f8e7ee,#f2edf5); display: flex; align-items: center; justify-content: center; margin-bottom: 44rpx; }
+.bind-done__check { width: 28rpx; height: 52rpx; border-right: 5rpx solid $flow-rose; border-bottom: 5rpx solid $flow-rose; transform: translateY(-6rpx) rotate(35deg); }
+.bind-done__title { font-size: 40rpx; line-height: 58rpx; font-weight: 600; }
+.bind-done__desc { white-space: pre-line; margin-top: 18rpx; font-size: 24rpx; line-height: 40rpx; color: $flow-muted; }
+.bind-done__note { margin-top: 30rpx; color: #a9959f; font-size: 20rpx; line-height: 32rpx; }
+.bind-done__cta { @include flow-button; margin-top: 80rpx; }
+.bind-done__cta--pressed { opacity: .85; }
+.bind-result-page__center { min-height: 100vh; padding: calc(192rpx + env(safe-area-inset-top)) 44rpx 80rpx; box-sizing: border-box; display: flex; align-items: flex-start; justify-content: center; background: radial-gradient(ellipse at 100% 0%, #f2e9f7, transparent 45%), radial-gradient(ellipse at 0% 100%, #fcecf2, transparent 40%), #fffafb; }
+.bind-result-page__center > flow-failure-panel { width: 100%; }

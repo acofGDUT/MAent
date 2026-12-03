@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "weapp-tailwindcss": {
+      "source": "sonofmagic/skills",
+      "sourceType": "github",
+      "computedHash": "b9f62ed943a60de8d02e0d067dcb50d46e21512bf3ad127228b404c02352fdbe"
+    }
+  }
+}

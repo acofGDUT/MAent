@@ -1,0 +1,140 @@
+<view class="page" style="background: {{pageBg}}">
+  <view class="page__fixed-header" style="background: {{pageBg}}">
+    <view class="page__status-bar" style="height: {{statusBarHeight}}px" />
+    <view class="page__header">
+      <view class="page__back" bind:tap="goBack">
+        <view class="nav-back">
+          <image
+            class="nav-back__icon"
+            src="../../assets/icons/nav-back-diag.svg"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <text class="page__title">肌肤日记</text>
+    </view>
+  </view>
+
+  <view style="height: {{headerOffset}}px; flex-shrink: 0;" />
+
+  <view wx:if="{{viewState === 'loading'}}" class="page__loading">
+    <text class="page__loading-text">正在整理这条历史日记…</text>
+  </view>
+
+  <view wx:elif="{{viewState !== 'success'}}" class="history-state">
+    <text class="history-state__title">{{stateTitle}}</text>
+    <text wx:if="{{stateDesc}}" class="history-state__desc">{{stateDesc}}</text>
+    <view class="history-state__action" bind:tap="goBack">
+      <text class="history-state__action-text">返回历史记录</text>
+    </view>
+  </view>
+
+  <block wx:elif="{{record}}">
+    <view class="page__gold-line-wrap">
+      <view class="page__gold-line" />
+    </view>
+
+    <view class="page__pill-wrap">
+      <view class="page__pill" style="background: {{pillBg}}">
+        <text class="page__pill-text">{{record.stateLabel}}</text>
+      </view>
+    </view>
+
+    <view class="page__gold-line-wrap">
+      <view class="page__gold-line" />
+    </view>
+
+    <view class="page__card" style="background: {{cardBg}}">
+      <view class="page__inner-card">
+        <view class="page__skin-status-card" style="background: {{innerCardBg}}">
+          <image
+            wx:if="{{characterImageUrl}}"
+            class="page__sprite-elf"
+            src="{{spriteElfUrl}}"
+            mode="aspectFit"
+          />
+
+          <view class="page__summary-row" style="{{characterImageUrl ? 'padding-left: 256rpx;' : ''}}">
+            <view wx:if="{{!characterImageUrl}}" class="page__summary-icon-wrap">
+              <image
+                wx:if="{{stateIconUrl}}"
+                class="page__state-icon"
+                src="{{stateIconUrl}}"
+                mode="aspectFit"
+              />
+              <view wx:else class="page__summary-icon-bg">
+                <image class="page__summary-icon-svg" src="../../assets/icons/concern-icon.svg" mode="aspectFit" />
+              </view>
+            </view>
+
+            <view class="page__summary-body">
+              <text class="page__summary-text">{{record.summary}}</text>
+            </view>
+
+            <view
+              wx:if="{{!characterImageUrl && thumbUrl}}"
+              class="page__thumb-wrap"
+              bind:tap="onImageTap"
+              data-images="{{thumbImages}}"
+              data-index="{{0}}"
+              data-captions="{{thumbZoneLabels}}"
+              data-caption-texts="{{thumbCaptionTexts}}"
+            >
+              <view class="page__thumb-frame">
+                <image class="page__thumb" src="{{thumbUrl}}" mode="aspectFill" />
+              </view>
+              <view wx:if="{{thumbBadgeCount > 0}}" class="page__thumb-badge">
+                <text class="page__thumb-badge-text">+{{thumbBadgeCount}}</text>
+              </view>
+            </view>
+          </view>
+
+          <view class="page__inner-divider" />
+
+          <view wx:if="{{!characterImageUrl && displayChips.length}}" class="page__focus-row">
+            <view class="page__focus-head">
+              <image class="page__focus-icon-svg" src="../../assets/icons/focus-icon.svg" mode="aspectFit" />
+              <text class="page__focus-title">当前关注：</text>
+            </view>
+            <scroll-view class="page__focus-tags-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+              <view class="page__focus-tags">
+                <focus-chip
+                  wx:for="{{displayChips}}"
+                  wx:key="index"
+                  label="{{item.label}}"
+                  is-new="{{item.isNew}}"
+                  severity="{{item.severity}}"
+                />
+              </view>
+            </scroll-view>
+          </view>
+        </view>
+
+        <winding-path
+          wx:if="{{hasSteps}}"
+          steps="{{activeSteps}}"
+          active-tab="{{activeTab}}"
+          bind:tabswitch="onTabSwitch"
+        />
+
+        <view wx:else class="history-detail__steps-empty">
+          <text class="history-detail__steps-empty-text">这条历史日记里暂时没有护理步骤数据</text>
+        </view>
+
+        <view wx:if="{{timestampLabel}}" class="page__timestamp">
+          <text class="page__timestamp-text">📷 {{timestampLabel}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <image-preview
+    wx:if="{{showImagePreview}}"
+    images="{{previewImages}}"
+    current="{{previewCurrent}}"
+    captions="{{previewCaptions}}"
+    caption-texts="{{previewCaptionTexts}}"
+    bind:close="onPreviewClose"
+    bind:change="onPreviewChange"
+  />
+</view>

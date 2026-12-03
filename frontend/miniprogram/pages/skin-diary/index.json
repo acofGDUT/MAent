@@ -1,0 +1,6 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "image-preview": "../../components/skin-diary/image-preview/index"
+  }
+}

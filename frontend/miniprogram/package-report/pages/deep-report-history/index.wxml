@@ -1,0 +1,58 @@
+<view class="report-history-page">
+  <view class="report-history-nav" style="padding-top: {{statusBarHeight}}px;">
+    <view class="report-history-nav__inner" style="padding-right: {{navRightPadding}}px;">
+      <view class="report-history-nav__back" bindtap="goBack">
+        <view class="nav-back">
+          <image
+            class="nav-back__icon"
+            src="../../../assets/icons/nav-back-diag.svg"
+            mode="aspectFit"
+          />
+        </view>
+      </view>
+      <view class="report-history-nav__titles">
+        <text class="report-history-nav__title">深度报告</text>
+        <text class="report-history-nav__sub">{{navSubtitle}}</text>
+      </view>
+      <view class="report-history-nav__sparkle" aria-hidden="true">✦</view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="report-history-state">
+    <text class="report-history-state__title">正在读取深度报告</text>
+    <text class="report-history-state__sub">请稍候</text>
+  </view>
+
+  <view wx:elif="{{showEmpty}}" class="report-history-empty">
+    <view class="report-history-empty__hero">
+      <view class="report-history-empty__icon">
+        <image class="report-history-empty__icon-img" src="{{reportIconSrc}}" mode="aspectFit" />
+      </view>
+      <text class="report-history-empty__title">还没有深度报告</text>
+      <text class="report-history-empty__sub">需要积累一段时间的检测和护肤记录，才能生成完整的深度分析。</text>
+    </view>
+
+    <view class="report-history-notice">
+      <text class="report-history-notice__title">继续正常使用即可</text>
+      <text class="report-history-notice__text">达到出报告条件后，报告会自动生成，不必等待生成进度。</text>
+    </view>
+  </view>
+
+  <view wx:else class="report-history-list">
+    <view
+      wx:for="{{reports}}"
+      wx:key="reportId"
+      class="report-history-card {{item.featured ? 'report-history-card--featured' : ''}}"
+      bindtap="handleCardTap"
+      data-report-id="{{item.reportId}}"
+    >
+      <view class="report-history-card__copy">
+        <text class="report-history-card__title">{{item.monthLabel}}</text>
+      </view>
+      <view wx:if="{{item.featured}}" class="report-history-card__cta">
+        <text class="report-history-card__cta-text">查看完整报告</text>
+      </view>
+      <text wx:else class="report-history-card__link">查看报告</text>
+    </view>
+  </view>
+</view>

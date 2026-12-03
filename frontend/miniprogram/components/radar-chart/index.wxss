@@ -1,0 +1,245 @@
+/* ── Decorative concentric circles ── */
+/* Sizes correspond to pentagon level radii: MAX_R=35% per level, so diameters are 14/28/42/56/70% */
+.radar-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5rpx solid rgba(212, 176, 106, 0.25);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.radar-circle-1 { width: 14%; height: 14%; opacity: 0.9; }
+.radar-circle-2 { width: 28%; height: 28%; opacity: 0.7; }
+.radar-circle-3 { width: 42%; height: 42%; opacity: 0.55; }
+.radar-circle-4 { width: 56%; height: 56%; opacity: 0.38; }
+.radar-circle-5 { width: 70%; height: 70%; opacity: 0.22; }
+
+/* ── Outer star ring ── */
+.radar-star {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: "Inter", "Noto Sans", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  color: rgba(212, 176, 106, 0.68);
+  pointer-events: none;
+  line-height: 1;
+}
+.radar-star--lg { font-size: 19rpx; }
+.radar-star--sm { font-size: 12rpx; }
+
+/* ── Square container using padding-bottom trick ── */
+.radar-outer {
+  width: 100%;
+  height: 0;
+  padding-bottom: 100%;
+  position: relative;
+  border-radius: 14rpx;
+  /* Figma MagicRadarChart warm gradient background */
+  background: linear-gradient(160deg, rgb(255,251,243) 8%, rgb(255,248,236) 50%, rgb(255,244,228) 92%);
+  box-shadow: inset 0 4rpx 16rpx rgba(255,255,255,0.6), inset 0 -4rpx 24rpx rgba(212,176,106,0.08);
+}
+
+/* ── Inner fills the square, overflow:visible lets labels breathe ── */
+.radar-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: visible;
+}
+
+/* ── Pentagon fills (clip-path set inline) ── */
+.radar-fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* ── Axis lines: 35% width, rotate from center ── */
+.radar-axis {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 35%;
+  height: 1.5rpx;
+  background: rgba(212, 176, 106, 0.22);
+  transform-origin: 0 50%;
+}
+
+/* ── Data polygon fill ── */
+.radar-data-fill {
+  position: absolute;
+  inset: 0;
+  background: rgba(200, 160, 112, 0.18);
+}
+
+/* ── Data dots: centered at (left%, top%) ── */
+.radar-dot {
+  position: absolute;
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+}
+
+.radar-dot--excellent {
+  border: 3rpx solid #6abfa4;
+  box-shadow: 0 0 0 6rpx rgba(106,191,164,0.2), 0 0 0 11rpx rgba(106,191,164,0.09);
+}
+.radar-dot--stable {
+  border: 3rpx solid #5ba8c8;
+  box-shadow: 0 0 0 6rpx rgba(91,168,200,0.2), 0 0 0 11rpx rgba(91,168,200,0.09);
+}
+.radar-dot--attention {
+  border: 3rpx solid #c9a03a;
+  box-shadow: 0 0 0 6rpx rgba(201,160,58,0.2), 0 0 0 11rpx rgba(201,160,58,0.09);
+}
+.radar-dot--improve {
+  border: 3rpx solid #e08080;
+  box-shadow: 0 0 0 6rpx rgba(224,128,128,0.2), 0 0 0 11rpx rgba(224,128,128,0.09);
+}
+
+/* ── Center dot ── */
+.radar-center {
+  position: absolute;
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: rgba(200, 160, 112, 0.5);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* ════════════════════════════════════════
+   Labels — positions from Figma inset values
+   Container: 324.75 × 323.22 px (≈ square)
+   ════════════════════════════════════════ */
+
+.radar-lbl {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+/* 匀净度 — centered at top
+   Figma name: inset top=9.19% left=45.33%  badge: top=15.28% left=47.05% */
+.radar-lbl-0 {
+  left: 45.3%;
+  top: 9.2%;
+  align-items: center;
+  transform: translateX(-50%);
+}
+
+/* 水油平衡 — top right
+   Figma: left=83.6% top=36.22% */
+.radar-lbl-1 {
+  left: 83.6%;
+  top: 36.2%;
+  align-items: flex-start;
+  transform: translateY(-50%);
+}
+
+/* 纹理细腻 — bottom right
+   Figma: left=72.23% top=77.93% */
+.radar-lbl-2 {
+  left: 72.2%;
+  top: 77.9%;
+  align-items: flex-start;
+}
+
+/* 紧致抗老 — bottom left, right-aligned
+   Figma: right=72.23% (i.e. left-edge at 15.02%) top=77.93% */
+.radar-lbl-3 {
+  right: 72.2%;
+  top: 77.9%;
+  align-items: flex-end;
+}
+
+/* 健康度 — left, right-aligned
+   Figma: right=83.6% (i.e. left-edge at 6.76%) top=36.22% */
+.radar-lbl-4 {
+  right: 83.6%;
+  top: 36.2%;
+  align-items: flex-end;
+  transform: translateY(-50%);
+}
+
+/* ── Label text ── */
+.radar-lbl-name {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #3a2e50;
+  white-space: nowrap;
+  line-height: 32rpx;
+}
+
+/* ── Status badges ── */
+.radar-badge {
+  border-radius: 9999rpx;
+  padding: 2rpx 12rpx;
+  border-width: 1.5rpx;
+  border-style: solid;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-badge-text {
+  font-size: 18rpx;
+  white-space: nowrap;
+}
+
+.radar-badge--excellent {
+  background: rgba(106, 191, 164, 0.08);
+  border-color: rgba(106, 191, 164, 0.25);
+}
+.radar-badge--excellent .radar-badge-text { color: #6abfa4; }
+
+.radar-badge--stable {
+  background: rgba(91, 168, 200, 0.08);
+  border-color: rgba(91, 168, 200, 0.25);
+}
+.radar-badge--stable .radar-badge-text { color: #5ba8c8; }
+
+.radar-badge--attention {
+  background: rgba(201, 160, 58, 0.08);
+  border-color: rgba(201, 160, 58, 0.25);
+}
+.radar-badge--attention .radar-badge-text { color: #c9a03a; }
+
+.radar-badge--improve {
+  background: rgba(224, 128, 128, 0.08);
+  border-color: rgba(224, 128, 128, 0.25);
+}
+.radar-badge--improve .radar-badge-text { color: #e08080; }
+.rose-radar {
+  position: relative;
+  width: 100%;
+  height: 500rpx;
+  background: #fff;
+}
+.rose-radar__chart {
+  position: absolute;
+  width: 340rpx;
+  height: 340rpx;
+  left: 50%;
+  top: 52rpx;
+  transform: translateX(-50%);
+}
+.rose-radar__label {
+  position: absolute;
+  color: #9a8d94;
+  font-size: 20rpx;
+  line-height: 28rpx;
+  white-space: nowrap;
+}
+.rose-radar__label--0 { top: 8rpx; left: 50%; transform: translateX(-50%); }
+.rose-radar__label--1 { top: 156rpx; left: 76%; }
+.rose-radar__label--2 { bottom: 18rpx; left: 62%; }
+.rose-radar__label--3 { bottom: 18rpx; right: 62%; }
+.rose-radar__label--4 { top: 156rpx; right: 76%; }

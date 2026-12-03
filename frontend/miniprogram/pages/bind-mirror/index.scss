@@ -1,0 +1,43 @@
+@import '../../styles/auth-flow.scss';
+page { height: 100%; background: $flow-bg; }
+.bind-mirror-page { @include flow-page; height: 100vh; display: flex; flex-direction: column; }
+.bind-mirror-nav { display: flex; align-items: center; height: 112rpx; padding: 0 28rpx; flex-shrink: 0; }
+.bind-mirror-back { @include flow-back; }
+.bind-mirror-back__icon { @include flow-chevron; }
+.bind-mirror-nav__title { flex: 1; text-align: center; font-size: 34rpx; font-weight: 600; }
+.bind-mirror-nav__spacer { width: 84rpx; }
+.bind-mirror-scroll { flex: 1; min-height: 0; height: 0; }
+.bind-mirror-body { min-height: 100%; padding: 68rpx 40rpx calc(64rpx + env(safe-area-inset-bottom)); display: flex; flex-direction: column; box-sizing: border-box; }
+.bind-mirror-title { font-size: 48rpx; font-weight: 700; line-height: 66rpx; display: block; }
+.bind-mirror-hint { display: block; font-size: 24rpx; color: $flow-muted; line-height: 38rpx; margin-top: 14rpx; margin-bottom: 60rpx; }
+.bind-mirror-session-card { border-radius: 40rpx; padding: 40rpx 34rpx; background: linear-gradient(120deg,#f9e9f0,#f2edf8); }
+.bind-mirror-session-card__eyebrow { color: $flow-rose; font-size: 20rpx; line-height: 30rpx; display: block; }
+.bind-mirror-session-card__title { display: block; margin-top: 12rpx; font-size: 30rpx; font-weight: 600; line-height: 44rpx; }
+.bind-mirror-session-card__desc { display: block; margin-top: 12rpx; font-size: 22rpx; color: $flow-muted; line-height: 34rpx; }
+.bind-mirror-ready-card { display: flex; align-items: center; gap: 24rpx; padding: 28rpx; border: 2rpx solid $flow-border; background: #fff; border-radius: 36rpx; margin-top: 32rpx; }
+.bind-mirror-ready-icon { width: 88rpx; height: 88rpx; background: $flow-soft; border-radius: 30rpx; color: $flow-rose; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 34rpx; }
+.bind-mirror-ready-copy { flex: 1; min-width: 0; }
+.bind-mirror-ready-title { display: block; font-size: 26rpx; font-weight: 600; line-height: 40rpx; }
+.bind-mirror-ready-desc { display: block; font-size: 22rpx; color: $flow-muted; line-height: 34rpx; }
+.bind-mirror-error { display: block; margin-top: 24rpx; color: #b45c72; font-size: 24rpx; line-height: 38rpx; }
+.bind-mirror-footer { margin-top: auto; padding-top: 56rpx; }
+.bind-mirror-connect-btn, .bind-mirror-cta { @include flow-button; }
+.bind-mirror-connect-btn--loading { opacity: .65; }
+.bind-mirror-connect-btn--press, .bind-mirror-cta--press, .bind-mirror-back--hover { opacity: .85; }
+.bind-mirror-net-card { border: 2rpx solid $flow-border; border-radius: 34rpx; overflow: hidden; background: #fff; }
+.bind-mirror-net-card__head { padding: 26rpx 30rpx; color: $flow-muted; font-size: 22rpx; background: #faf6f8; }
+.bind-mirror-net-row { display: flex; align-items: center; justify-content: space-between; gap: 24rpx; padding: 32rpx 30rpx; border-bottom: 2rpx solid $flow-border; }
+.bind-mirror-net-row__name { font-size: 26rpx; line-height: 40rpx; overflow-wrap: anywhere; flex: 1; min-width: 0; }
+.bind-mirror-net-row__right { display: flex; align-items: center; gap: 20rpx; color: #85a89b; }
+.bind-mirror-net-card__foot { padding: 32rpx 30rpx; color: #b1a7ac; font-size: 24rpx; }
+.bind-mirror-signal { height: 26rpx; display: flex; align-items: flex-end; gap: 6rpx; }
+.bind-mirror-signal view { width: 5rpx; height: 12rpx; border-radius: 2rpx; background: #91a49d; }
+.bind-mirror-signal view:nth-child(2) { height: 20rpx; }
+.bind-mirror-signal view:nth-child(3) { height: 26rpx; }
+.bind-mirror-steps { margin-top: 42rpx; }
+.bind-mirror-step { display: flex; align-items: center; gap: 18rpx; padding: 18rpx 0; border-bottom: 1rpx solid $flow-border; }
+.bind-mirror-step:last-child { border-bottom: 0; }
+.bind-mirror-step__num { width: 48rpx; height: 48rpx; border-radius: 16rpx; background: $flow-soft; color: $flow-rose; text-align: center; line-height: 48rpx; font-size: 20rpx; flex-shrink: 0; }
+.bind-mirror-step__txt { font-size: 22rpx; line-height: 36rpx; color: $flow-muted; }
+.bind-mirror-status { display: flex; gap: 14rpx; align-items: center; justify-content: center; color: #7c9e8f; font-size: 22rpx; line-height: 34rpx; margin-bottom: 24rpx; }
+.bind-mirror-status__dot { width: 12rpx; height: 12rpx; border-radius: 50%; background: #91b9a6; }

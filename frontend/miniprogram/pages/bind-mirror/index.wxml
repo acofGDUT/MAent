@@ -1,0 +1,58 @@
+<view class="bind-mirror-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="bind-mirror-nav">
+    <view class="bind-mirror-back" catchtap="onBack" hover-class="bind-mirror-back--hover"><view class="bind-mirror-back__icon" /></view>
+    <text class="bind-mirror-nav__title">连接魔镜</text>
+    <view class="bind-mirror-nav__spacer" />
+  </view>
+  <scroll-view class="bind-mirror-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="bind-mirror-body">
+      <block wx:if="{{!pairingReady}}">
+        <text class="bind-mirror-title">先建立配网会话</text>
+        <text class="bind-mirror-hint">请保持手机连接互联网，准备开始连接魔镜。</text>
+        <view class="bind-mirror-session-card">
+          <text class="bind-mirror-session-card__eyebrow">第一步</text>
+          <text class="bind-mirror-session-card__title">创建配网会话</text>
+          <text class="bind-mirror-session-card__desc">用于让手机安全识别附近的魔镜设备。</text>
+        </view>
+        <view class="bind-mirror-ready-card">
+          <view class="bind-mirror-ready-icon">⌁</view>
+          <view class="bind-mirror-ready-copy">
+            <text class="bind-mirror-ready-title">保持手机联网</text>
+            <text class="bind-mirror-ready-desc">创建成功后，再连接设备临时热点</text>
+          </view>
+        </view>
+        <text wx:if="{{pairingError}}" class="bind-mirror-error">创建失败：{{pairingError}}</text>
+        <view class="bind-mirror-footer">
+          <view class="bind-mirror-connect-btn {{pairingCreating ? 'bind-mirror-connect-btn--loading' : ''}}" hover-class="bind-mirror-connect-btn--press" bindtap="onCreatePairingSession">
+            <text>{{pairingCreating ? '正在创建配网会话...' : '创建配网会话'}}</text>
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <text class="bind-mirror-title">连接设备临时热点</text>
+        <text class="bind-mirror-hint">配网会话已创建，请连接魔镜发出的临时网络。</text>
+        <view class="bind-mirror-net-card">
+          <view class="bind-mirror-net-card__head"><text>设备网络</text></view>
+          <view class="bind-mirror-net-row">
+            <text class="bind-mirror-net-row__name">{{hotspotSsid}}</text>
+            <view class="bind-mirror-net-row__right">
+              <text wx:if="{{mirrorHotspotConnected}}" class="bind-mirror-net-row__check">✓</text>
+              <view class="bind-mirror-signal"><view /><view /><view /></view>
+            </view>
+          </view>
+          <view class="bind-mirror-net-card__foot"><text>热点固定以 MoJing_ 开头</text></view>
+        </view>
+        <view class="bind-mirror-steps">
+          <view class="bind-mirror-step"><text class="bind-mirror-step__num">01</text><text class="bind-mirror-step__txt">确认魔镜已开机并进入配网模式</text></view>
+          <view class="bind-mirror-step"><text class="bind-mirror-step__num">02</text><text class="bind-mirror-step__txt">前往手机 Wi-Fi 设置连接设备热点</text></view>
+          <view class="bind-mirror-step"><text class="bind-mirror-step__num">03</text><text class="bind-mirror-step__txt">连接成功后返回此页继续设置</text></view>
+        </view>
+        <view class="bind-mirror-footer">
+          <view wx:if="{{mirrorHotspotConnected}}" class="bind-mirror-status"><view class="bind-mirror-status__dot" /><text>已连接临时热点，尚未完成配网</text></view>
+          <view wx:if="{{mirrorHotspotConnected}}" class="bind-mirror-cta" hover-class="bind-mirror-cta--press" bindtap="onConfirm"><text>继续选择家庭 Wi-Fi</text></view>
+          <view wx:else class="bind-mirror-connect-btn {{hotspotConnecting ? 'bind-mirror-connect-btn--loading' : ''}}" hover-class="bind-mirror-connect-btn--press" bindtap="onConnectHotspot"><text>{{hotspotConnecting ? '正在搜索...' : '搜索并连接热点'}}</text></view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+</view>

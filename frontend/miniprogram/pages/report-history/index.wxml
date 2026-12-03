@@ -1,0 +1,153 @@
+<view class="page">
+  <view class="page__header-wrap" style="padding-top: {{statusBarHeight}}px;">
+    <view class="page__header">
+      <view bind:tap="goBack" class="nav-back">
+        <image
+          class="nav-back__icon"
+          src="../../assets/icons/nav-back-diag.svg"
+          mode="aspectFit"
+        />
+      </view>
+      <text class="page__back-text">返回</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="page__state">
+    <text class="page__state-title">正在整理你的肌肤日记…</text>
+    <text class="page__state-desc">请稍等一下，历史记录马上就到。</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="page__state">
+    <text class="page__state-title">{{error}}</text>
+    <view class="page__retry" bind:tap="onRetry">
+      <text class="page__retry-text">重新加载</text>
+    </view>
+  </view>
+
+  <view wx:elif="{{showEmpty}}" class="page__state">
+    <text class="page__state-title">还没有肌肤日记记录</text>
+    <text class="page__state-desc">完成一次检测后，这里会按日期为你整理好历史记录。</text>
+  </view>
+
+  <block wx:else>
+    <view class="calendar-card">
+      <view class="calendar-card__toolbar">
+        <view class="calendar-card__nav-group">
+          <view class="calendar-card__nav-btn" bind:tap="onPrevYear">
+            <text class="calendar-card__nav-text">‹</text>
+          </view>
+          <view class="calendar-card__nav-btn" bind:tap="onPrevMonth">
+            <text class="calendar-card__nav-text">‹</text>
+          </view>
+        </view>
+
+        <text class="calendar-card__title">{{currentMonthLabel}}</text>
+
+        <view class="calendar-card__nav-group calendar-card__nav-group--right">
+          <view class="calendar-card__nav-btn" bind:tap="onNextMonth">
+            <text class="calendar-card__nav-text">›</text>
+          </view>
+          <view class="calendar-card__nav-btn" bind:tap="onNextYear">
+            <text class="calendar-card__nav-text">›</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="calendar-card__weekdays">
+        <text
+          wx:for="{{weekdayLabels}}"
+          wx:key="*this"
+          class="calendar-card__weekday"
+        >
+          {{item}}
+        </text>
+      </view>
+
+      <view
+        wx:for="{{calendarWeeks}}"
+        wx:key="index"
+        class="calendar-card__week"
+      >
+        <view
+          wx:for="{{item}}"
+          wx:key="key"
+          class="calendar-card__cell {{item.isCurrentMonth ? '' : 'calendar-card__cell--muted'}}"
+          bind:tap="onTapDate"
+          data-date-key="{{item.key}}"
+        >
+          <view class="calendar-card__day {{item.isSelected ? 'calendar-card__day--selected' : ''}}">
+            <text class="calendar-card__day-text {{item.isSelected ? 'calendar-card__day-text--selected' : ''}}">{{item.dayLabel}}</text>
+          </view>
+          <view wx:if="{{item.markers.length}}" class="calendar-card__markers">
+            <view
+              wx:for="{{item.markers}}"
+              wx:key="index"
+              class="calendar-card__marker"
+              style="background: {{item}};"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="records-head">
+      <view class="records-head__line" />
+      <text class="records-head__label">{{selectedDateLabel}}</text>
+      <view class="records-head__line" />
+    </view>
+
+    <view class="records-list">
+      <view
+        wx:for="{{selectedItems}}"
+        wx:key="historyRecordId"
+        class="record-card"
+        style="background: {{item.cardBg}}; border-color: {{item.accent}};"
+        bind:tap="onHistoryItemTap"
+        data-history-record-id="{{item.historyRecordId}}"
+      >
+        <view class="record-card__body">
+          <view class="record-card__main">
+            <view class="record-card__title-row">
+              <view class="record-card__title-wrap">
+                <text class="record-card__icon">{{item.titleIcon}}</text>
+                <text class="record-card__title">{{item.stateLabel}}</text>
+              </view>
+              <view class="record-card__meta">
+                <text class="record-card__time" style="color: {{item.timeColor}};">{{item.generatedTimeLabel}}</text>
+                <text class="record-card__chevron">›</text>
+              </view>
+            </view>
+
+            <view class="record-card__chips-row">
+              <text class="record-card__chips-label">当前关注</text>
+              <view class="record-card__chips">
+                <view
+                  wx:for="{{item.chips}}"
+                  wx:for-item="chip"
+                  wx:key="index"
+                  class="record-card__chip"
+                  style="background: {{item.tagBg}};"
+                >
+                  <text class="record-card__chip-text" style="color: {{item.tagColor}};">{{chip.label}}</text>
+                  <text wx:if="{{chip.isNew}}" class="record-card__chip-badge">新</text>
+                </view>
+              </view>
+            </view>
+          </view>
+
+          <view wx:if="{{item.showThumb}}" class="record-card__thumb" style="background: {{item.thumbBg}};">
+            <image
+              class="record-card__thumb-image"
+              src="{{item.thumbUrl}}"
+              mode="aspectFill"
+            />
+          </view>
+        </view>
+      </view>
+
+      <view wx:if="{{!selectedItems.length}}" class="records-list__empty">
+        <text class="records-list__empty-text">这一天还没有肌肤日记记录</text>
+      </view>
+    </view>
+  </block>
+</view>

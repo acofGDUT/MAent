@@ -1,0 +1,127 @@
+// Figma: node 104-266 morning / 104-267 evening step-node 浮动卡
+// w:~115px h:35px border:0.678px rounded-12px shadow:0px 6px 24px
+// padding:10.668px; 步骤图标:15×15px left; 步骤标题:9px Bold #2b2b2b
+// focus_area 紫色标签: bg #ede9ff text #7b68d9 5px rounded-11px
+
+.step-node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 210rpx;
+  max-width: 240rpx;
+
+  // 晨间：Figma 104-266
+  &--morning {
+    .step-node__inner {
+      background: #fff;
+      border: 1.4rpx solid #f3cfcb;
+      box-shadow: 0 12rpx 48rpx rgba(180, 100, 120, 0.12);
+    }
+
+    .step-node__link {
+      color: #d77c8f;
+    }
+  }
+
+  // 晚间：Figma 104-267
+  &--evening {
+    .step-node__inner {
+      background: #f2faff;
+      border: 1.4rpx solid #91a0c3;
+      box-shadow: 0 12rpx 48rpx rgba(100, 120, 180, 0.12);
+    }
+
+    .step-node__link {
+      color: #53679d;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 6rpx;
+    width: 100%;
+    border-radius: 26rpx;
+    padding: 11rpx 13rpx;
+    box-sizing: border-box;
+    min-height: 54rpx;
+  }
+
+  &__emoji {
+    font-size: 30rpx;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  &__title {
+    font-family: "Noto Sans SC", sans-serif;
+    font-weight: 700;
+    font-size: 21rpx;
+    color: #2b2b2b;
+    line-height: 26rpx;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rpx 6rpx;
+    margin-top: 0;
+
+    &--stack {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rpx 0;
+    }
+  }
+
+  &__focus {
+    background: #ede9ff;
+    border-radius: 20rpx;
+    padding: 0 7rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 18rpx;
+    max-width: 100%;
+  }
+
+  &__focus-text {
+    font-family: "Noto Sans SC", sans-serif;
+    font-weight: 500;
+    font-size: 14rpx;
+    color: #7b68d9;
+    line-height: 18rpx;
+    white-space: normal;
+    word-break: break-all;
+  }
+
+  &__link {
+    font-family: "Noto Sans SC", sans-serif;
+    font-weight: 500;
+    font-size: 14rpx;
+    line-height: 18rpx;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__pole {
+    width: 7rpx;
+    height: 21rpx;
+    background: #b8935a;
+    border-radius: 0 0 3rpx 3rpx;
+    margin: 0 auto;
+  }
+}

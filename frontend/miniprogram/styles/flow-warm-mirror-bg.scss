@@ -1,0 +1,154 @@
+/**
+ * 与「连接魔镜」Figma 1613:2065 一致的暖粉背景（#fff6f4 + 光斑 + 金点 + 底角装饰）。
+ * 流程失败弹窗（Figma 1613:4005）叠在此底上，替代深空星空。
+ */
+
+.flow-warm-page {
+  min-height: 100vh;
+  position: relative;
+  background: #fff6f4;
+  overflow: hidden;
+  box-sizing: border-box;
+  --fig-w: 394;
+  --fig-h: 852;
+}
+
+.flow-warm-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flow-warm-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.flow-warm-blob--tr {
+  left: calc(214 * 100vw / var(--fig-w));
+  top: calc(-40 * 100vh / var(--fig-h));
+  width: calc(220 * 100vw / var(--fig-w));
+  height: calc(220 * 100vw / var(--fig-w));
+  background: radial-gradient(
+    circle at 70% 30%,
+    rgba(243, 207, 203, 0.55) 0%,
+    transparent 65%
+  );
+}
+
+.flow-warm-blob--bl {
+  left: calc(-32 * 100vw / var(--fig-w));
+  top: calc(664 * 100vh / var(--fig-h));
+  width: calc(200 * 100vw / var(--fig-w));
+  height: calc(220 * 100vw / var(--fig-w));
+  background: radial-gradient(
+    circle at 30% 70%,
+    rgba(231, 220, 250, 0.28) 0%,
+    transparent 65%
+  );
+}
+
+.flow-warm-blob--mid {
+  left: calc(98.5 * 100vw / var(--fig-w));
+  top: calc(298.2 * 100vh / var(--fig-h));
+  width: calc(280 * 100vw / var(--fig-w));
+  height: calc(180 * 100vh / var(--fig-h));
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 50% 42% at 50% 50%,
+    rgba(248, 227, 181, 0.12) 0%,
+    transparent 70%
+  );
+}
+
+.flow-warm-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: #d4b06a;
+  pointer-events: none;
+}
+
+.flow-warm-dot--1 {
+  left: calc(346.72 * 100vw / var(--fig-w));
+  top: calc(59.63 * 100vh / var(--fig-h));
+  width: 8rpx;
+  height: 8rpx;
+  opacity: 0.38;
+}
+
+.flow-warm-dot--2 {
+  left: calc(19.7 * 100vw / var(--fig-w));
+  top: calc(161.88 * 100vh / var(--fig-h));
+  width: 6rpx;
+  height: 6rpx;
+  opacity: 0.31;
+}
+
+.flow-warm-dot--3 {
+  left: calc(370.36 * 100vw / var(--fig-w));
+  top: calc(357.84 * 100vh / var(--fig-h));
+  width: 5rpx;
+  height: 5rpx;
+  opacity: 0.29;
+}
+
+.flow-warm-dot--4 {
+  left: calc(370.8 * 100vw / var(--fig-w));
+  top: calc(536.76 * 100vh / var(--fig-h));
+  width: 7rpx;
+  height: 7rpx;
+  opacity: 0.46;
+}
+
+.flow-warm-dot--5 {
+  left: calc(19.7 * 100vw / var(--fig-w));
+  top: calc(681.59 * 100vh / var(--fig-h));
+  width: 6rpx;
+  height: 6rpx;
+  opacity: 0.4;
+}
+
+.flow-warm-dot--6 {
+  left: calc(344.23 * 100vw / var(--fig-w));
+  top: calc(775.31 * 100vh / var(--fig-h));
+  width: 5rpx;
+  height: 5rpx;
+  opacity: 0.33;
+}
+
+.flow-warm-corner {
+  position: absolute;
+  width: 24rpx;
+  height: 24rpx;
+  pointer-events: none;
+  z-index: 4;
+  box-sizing: border-box;
+  bottom: calc(34 * 100vh / var(--fig-h));
+}
+
+.flow-warm-corner--bl {
+  left: 20rpx;
+  border-bottom: 3rpx solid rgba(212, 176, 106, 0.38);
+  border-left: 3rpx solid rgba(212, 176, 106, 0.38);
+}
+
+.flow-warm-corner--br {
+  right: 20rpx;
+  border-bottom: 3rpx solid rgba(212, 176, 106, 0.38);
+  border-right: 3rpx solid rgba(212, 176, 106, 0.38);
+}
+
+.flow-warm-diamond {
+  position: absolute;
+  left: 50%;
+  bottom: calc(14 * 100vh / var(--fig-h));
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: -5rpx;
+  transform: rotate(45deg);
+  background: rgba(212, 176, 106, 0.38);
+  z-index: 4;
+  pointer-events: none;
+}

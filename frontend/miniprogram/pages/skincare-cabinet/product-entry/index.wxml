@@ -1,0 +1,46 @@
+<view class="entry-page" style="padding-top: {{navTop}}px;">
+  <view class="entry-nav">
+    <view class="back" bindtap="onBack">‹</view>
+    <view class="nav-copy">
+      <text class="nav-title">{{stage === 'recognizing' ? '正在识别产品' : stage === 'loading' ? '正在读取产品' : stage === 'error' ? (productId ? '产品加载失败' : '识别失败') : (editing ? '确认产品信息' : '识别成功')}}</text>
+      <text class="nav-caption">{{stage === 'recognizing' ? '查询产品资料中' : stage === 'loading' ? '正在同步护肤柜' : stage === 'error' ? (productId ? '请稍后重试' : '可以重试或重新拍摄') : alreadyInCabinet ? '核对产品信息' : '确认后录入护肤品'}}</text>
+    </view>
+  </view>
+  <view wx:if="{{stage === 'recognizing' || stage === 'loading'}}" class="progress-state">
+    <view class="progress-orb"><view class="scan-core"/><view class="scan-ring"/></view>
+    <text class="state-title">{{stage === 'recognizing' ? '正在识别中' : '正在读取产品'}}</text>
+    <text class="state-copy">{{stage === 'recognizing' ? '正在查询产品品牌、版本、规格、成分' : '正在整理产品信息，请稍候。'}}</text>
+    <view class="progress-track"><view/></view>
+  </view>
+  <view wx:elif="{{stage === 'error'}}" class="progress-state"><text class="state-title">{{productId ? '产品加载失败' : '暂未识别成功'}}</text><text class="state-copy">{{error}}</text><button wx:if="{{productId || image}}" class="primary" bindtap="onRetry">重试</button><button wx:if="{{!productId}}" class="secondary" bindtap="onRetake">重新拍摄</button></view>
+  <view wx:else class="entry-content">
+    <view class="product-hero {{recognized ? 'product-hero--recognized' : 'product-hero--manual'}}">
+      <image wx:if="{{image || commercialImg}}" src="{{image || commercialImg}}" mode="aspectFit" binderror="onHeroError"/>
+      <view wx:else class="manual-photo"><text class="manual-mark">+</text><text>产品图片</text></view>
+      <view class="hero-copy">
+        <text class="hero-brand" wx:if="{{form.brand}}">{{form.brand}}</text>
+        <text class="hero-name">{{form.productName || '填写产品信息'}}</text>
+        <text class="hero-spec" wx:if="{{form.spec}}">{{form.spec}}</text>
+      </view>
+    </view>
+    <view class="form-group">
+      <view class="field"><text>品牌</text><input data-field="brand" value="{{form.brand}}" maxlength="100" placeholder="请输入品牌" bindinput="onFieldInput" disabled="{{saving}}"/></view>
+      <view class="field"><text>产品名称</text><input data-field="productName" value="{{form.productName}}" maxlength="200" placeholder="请输入产品名称" bindinput="onFieldInput" disabled="{{saving}}"/></view>
+      <view class="field"><text>规格</text><input data-field="spec" value="{{form.spec}}" maxlength="1000" placeholder="如 50ml，可稍后补充" bindinput="onFieldInput" disabled="{{saving}}"/></view>
+      <picker mode="selector" range="{{categories}}" bindchange="onCategoryChange" disabled="{{saving}}"><view class="field"><text>产品分类</text><text class="field-value">{{form.category}} ›</text></view></picker>
+    </view>
+    <view class="form-group">
+      <picker mode="selector" range="{{statuses}}" bindchange="onStatusChange" disabled="{{saving}}"><view class="field"><text>当前状态</text><text class="field-value">{{statusLabel}} ›</text></view></picker>
+      <view class="field"><text>库存</text><input type="number" data-field="backupQuantity" value="{{form.backupQuantity}}" maxlength="4" placeholder="0 件" bindinput="onFieldInput" disabled="{{saving}}"/></view>
+      <text class="field-hint">备用数量不包含当前已开封的产品。</text>
+      <view class="field"><text>开封日期</text><picker mode="date" value="{{form.openedDate}}" data-field="openedDate" bindchange="onDateChange" disabled="{{saving}}"><text class="field-value">{{form.openedDate || '待补充'}} ›</text></picker><text wx:if="{{form.openedDate}}" class="clear" data-field="openedDate" bindtap="onClearDate">清空</text></view>
+      <view class="field"><text>建议用完日期</text><picker mode="date" value="{{form.openedExpiry}}" data-field="openedExpiry" bindchange="onDateChange" disabled="{{saving}}"><text class="field-value">{{form.openedExpiry || '待补充'}} ›</text></picker><text wx:if="{{form.openedExpiry}}" class="clear" data-field="openedExpiry" bindtap="onClearDate">清空</text></view>
+      <view class="field"><text>保质期截止日</text><picker mode="date" value="{{form.expirationDate}}" data-field="expirationDate" bindchange="onDateChange" disabled="{{saving}}"><text class="field-value">{{form.expirationDate || '待补充'}} ›</text></picker><text wx:if="{{form.expirationDate}}" class="clear" data-field="expirationDate" bindtap="onClearDate">清空</text></view>
+    </view>
+    <view class="information" wx:if="{{efficacyTags.length || coreText}}"><text class="section-title">已识别的主要信息</text><view class="tags"><text wx:for="{{efficacyTags}}" wx:key="*this">{{item}}</text></view><text class="info-copy" wx:if="{{coreText}}">核心成分 · {{coreText}}</text><text class="info-copy" wx:for="{{riskIngredients}}" wx:key="name">需留意 · {{item.name}} {{item.desc}}</text></view>
+    <view class="information price-support"><text class="section-title">官方价格支持</text><text class="info-copy">录入后可在产品详情中查询京东自营和天猫旗舰店页面公开价格。</text></view>
+    <text wx:if="{{error}}" class="form-error">{{error}}</text>
+    <button class="primary" loading="{{saving}}" disabled="{{saving}}" bindtap="onSave">{{saving ? '正在录入' : alreadyInCabinet ? '保存产品信息' : '确认录入护肤品'}}</button>
+    <text wx:if="{{!editing && !saving}}" class="text-action" bindtap="onRetake">重新拍摄或上传</text>
+  </view>
+</view>

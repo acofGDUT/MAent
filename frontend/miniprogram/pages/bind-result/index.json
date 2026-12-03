@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "flow-failure-panel": "/components/flow-failure-panel/index",
+    "pairing-visual": "/components/pairing-visual/index"
+  },
+  "backgroundColor": "#fffafb"
+}

@@ -1,0 +1,8 @@
+{
+  "navigationStyle": "custom",
+  "renderer": "webview",
+  "usingComponents": {
+    "login-sheet": "/components/login-sheet/index",
+    "hub-tab-bar": "/components/hub-tab-bar/index"
+  }
+}

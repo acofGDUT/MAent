@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "flow-failure-panel": "/components/flow-failure-panel/index"
+  }
+}

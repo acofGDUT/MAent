@@ -1,0 +1,47 @@
+.report-exp-card {
+  width: 100%;
+}
+
+.exp-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.exp-item {
+  padding: 20rpx 0;
+  border-top: 1.5rpx solid rgba(212,176,106,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.exp-item-header {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.exp-item-name {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: #4a4a4a;
+}
+
+.exp-item-status {
+  border-radius: 9999rpx;
+  padding: 4rpx 14rpx;
+  border-width: 1.5rpx;
+  border-style: solid;
+}
+
+.exp-item-metric {
+  font-size: 20rpx;
+  color: #999;
+  line-height: 32rpx;
+}
+
+.exp-item-desc {
+  font-size: 22rpx;
+  color: #4a4a4a;
+  line-height: 36rpx;
+}

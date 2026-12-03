@@ -1,0 +1,15 @@
+.onboard-visual { position: relative; width: 750rpx; height: 750rpx; overflow: hidden; }
+.onboard-visual__wash { position: absolute; width: 640rpx; height: 640rpx; border-radius: 46% 54% 68% 32%; opacity: .6; }
+.onboard-visual__wash--rose { left: -360rpx; top: -30rpx; transform: rotate(-24deg); background: radial-gradient(ellipse, #f5d3ce, #fbe9e4 55%, rgba(251,233,228,0) 72%); }
+.onboard-visual__wash--blue { right: -350rpx; bottom: -120rpx; transform: rotate(25deg); background: radial-gradient(ellipse, #dfe6ec, #edf0f4 52%, rgba(237,240,244,0) 72%); }
+.onboard-visual__shadow { position: absolute; left: 150rpx; bottom: 24rpx; width: 450rpx; height: 120rpx; border-radius: 50%; background: radial-gradient(ellipse, rgba(204,176,189,.2), transparent 70%); }
+.onboard-visual__mirror { position: absolute; width: 1200rpx; height: 600rpx; left: -225rpx; top: 100rpx; }
+.onboard-visual__glass { position: absolute; left: 246rpx; top: 189rpx; width: 260rpx; height: 260rpx; border-radius: 50%; background: radial-gradient(ellipse at 28% 20%, #fffdfd, transparent 68%), radial-gradient(ellipse at 75% 76%, #c9d6ea, transparent 65%), linear-gradient(135deg, #f8e8ec, #eddae5 60%, #e5edf3); }
+.onboard-visual__icon { position: absolute; width: 86rpx; height: 86rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,253,251,.86); border: 1rpx solid #f0e2dc; }
+.onboard-visual__icon image { width: 46rpx; height: 46rpx; opacity: .6; }
+.onboard-visual__icon--1 { left: 114rpx; top: 208rpx; }
+.onboard-visual__icon--2 { right: 112rpx; top: 210rpx; }
+.onboard-visual__icon--3 { left: 115rpx; top: 363rpx; }
+.onboard-visual__icon--4 { right: 115rpx; top: 366rpx; }
+.onboard-visual__icon--5 { left: 126rpx; top: 506rpx; }
+.onboard-visual__icon--6 { right: 125rpx; top: 510rpx; }

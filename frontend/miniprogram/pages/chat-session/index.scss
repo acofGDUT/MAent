@@ -1,0 +1,2023 @@
+@import '../../styles/hub-agent-home.scss';
+
+// ─── Figma Design Tokens ─────────────────────────────────────────────────────
+// Node 360:3239 — DeepReportPage / chat-detail
+// Palette & spacing sourced from Figma MCP  (file lTuWqsrOrAPsiqkcC0nxEL)
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── Page ─────────────────────────────────────────────────────────────────────
+.page {
+  background: #ffffff;
+  position: relative;
+  min-height: 100vh;
+}
+
+// ── Status bar ────────────────────────────────────────────────────────────────
+// Figma: bg #fff6f4 (same warm tint as nav)
+.status-bar {
+  background: #fff6f4;
+}
+
+// ── Navigation bar ────────────────────────────────────────────────────────────
+// Figma node 360:3285 — h=59.999px, bg=#fff6f4
+.nav-bar {
+  height: 60px;
+  background: #fff6f4;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  position: relative;
+}
+
+@import '../../styles/nav-back.scss';
+
+// Figma node 360:3290 — 32px circle, white bg（报告/设备保持金边）
+// border: rgba(212,176,106,0.6) 1.909px
+// shadow ring: 0 0 0 3px rgba(212,176,106,0.15)
+.nav-avatar-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 176, 106, 0.6);
+  box-shadow: 0 0 0 3px rgba(212, 176, 106, 0.15);
+  background: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-left: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 魔镜精灵会话顶栏头像：粉环（与主色 #f3cfcb / #eab4b8 一致） */
+.nav-avatar-ring--fairy-pink {
+  border-color: rgba(234, 180, 184, 0.85);
+  box-shadow: 0 0 0 3px rgba(243, 207, 203, 0.35);
+}
+
+.nav-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Figma 360:1997 — 精灵图置于 360:3290 的 32px 圆环内
+.nav-avatar--fairy {
+  background: transparent;
+  overflow: hidden;
+}
+
+// 与首页列表 avatar--icon + avatar--report / avatar--device 一致（Figma 图标位图）
+.nav-avatar--icon {
+  border-radius: 50%;
+}
+
+.nav-avatar--report {
+  background: rgba(212, 176, 106, 0.15);
+}
+
+.nav-avatar--device {
+  background: rgba(124, 191, 212, 0.15);
+}
+
+.nav-avatar__icon-img {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.nav-avatar__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+// Figma node 360:3297-3301 — title+subtitle stack, gap ~1px
+.nav-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-left: 8px;
+  min-width: 0;
+}
+
+// Figma: 17px normal #333
+.nav-title {
+  font-size: 17px;
+  font-weight: 400;
+  color: #333333;
+  line-height: 1.5;
+}
+
+// Figma: 11px rgba(196,145,126,0.7) tracking 0.11px
+.nav-subtitle {
+  font-size: 11px;
+  color: rgba(196, 145, 126, 0.7);
+  letter-spacing: 0.11px;
+  line-height: 1.3;
+}
+
+// Figma node 360:3302 — right btn group；padding-right 由 JS 按胶囊避让动态设置
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.nav-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn__icon {
+  font-size: 18px;
+  color: #666666;
+  line-height: 1;
+}
+
+// 分享：viewBox 24×24，正方形缩放即可
+.nav-btn__share-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
+// ── Message list ──────────────────────────────────────────────────────────────
+// Figma node 360:3249: bg white, pt=20px, px=20px
+// 魔镜精灵：首屏拉取 /chat/history
+.history-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.history-loading__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.history-loading__spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(212, 176, 106, 0.25);
+  border-top-color: rgba(212, 176, 106, 0.95);
+  border-radius: 50%;
+  animation: history-spin 0.75s linear infinite;
+}
+
+@keyframes history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.history-loading__text {
+  font-size: 14px;
+  color: rgba(42, 47, 61, 0.55);
+}
+
+// 魔镜精灵：未登录（需与 .history-loading 同高，避免「空白无反馈」）
+.chat-login-gate {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 32px 28px;
+  background: #ffffff;
+}
+
+.chat-login-gate__text {
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(42, 47, 61, 0.72);
+  text-align: center;
+  max-width: 280px;
+}
+
+.chat-login-gate__btn {
+  min-width: 160px;
+  padding: 12px 28px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #e8b4b8 0%, #d4a574 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(212, 165, 116, 0.35);
+}
+
+.history-empty {
+  padding: 48px 24px 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.history-empty__text {
+  font-size: 14px;
+  color: rgba(42, 47, 61, 0.45);
+  text-align: center;
+}
+
+.history-loading-more {
+  padding: 16px 24px 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.history-loading-more__text {
+  font-size: 12px;
+  color: rgba(42, 47, 61, 0.3);
+  text-align: center;
+}
+
+.msg-list {
+  /* 竖向留白由内容与列表末尾占位 msg-list-tail-gap 控制（见 msgListTailGapPx），保持一致四边网格 */
+  padding: 20px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+/* 最新消息与输入框/键盘的间距占位（高度由 TS 根据键盘开合调整） */
+.msg-list-tail-gap {
+  width: 100%;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.msg-ai {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.msg-time-divider {
+  display: flex;
+  justify-content: center;
+  margin: 8px 0 12px;
+}
+
+.msg-time-divider__text {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8a8a8a;
+}
+
+.msg-user {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+}
+
+// 仅「发送失败 + 重试」时与气泡并排，避免套在所有用户消息上导致非失败气泡被压成一字宽
+.msg-user__row--failed {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  gap: 6px;
+}
+
+.msg-user__fail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  padding-bottom: 2px;
+}
+
+.msg-user__fail-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #ff4d4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msg-user__fail-bang {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.msg-user__fail-label {
+  margin-top: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: 500;
+  color: #ff4d4f;
+  text-align: center;
+  white-space: nowrap;
+}
+
+// 与 d1abe42 成功态一致：普通用户气泡不要用 flex 子项收缩（否则小程序里易一字一行）
+.photo-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  max-width: 80%;
+}
+.photo-attachment {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+  max-width: 100%;
+  gap: 0 8px;
+}
+.photo-attachment__image {
+  display: block;
+  border-radius: 14px;
+  max-width: 100%;
+}
+.photo-attachment__meta { flex: 1; min-width: 0; }
+.photo-attachment:not(.photo-attachment--compact) .photo-attachment__meta { flex-basis: calc(100% - 52px); }
+.photo-attachment__title { display: block; color: #493e45; font-size: 14px; line-height: 22px; }
+.photo-attachment__status { display: block; color: #82757c; font-size: 11px; line-height: 18px; font-weight: 400; }
+.photo-attachment__toggle { color: #786770; font-size: 12px; line-height: 36px; padding: 0 4px; font-weight: 400; }
+.photo-attachment--compact {
+  width: 216px;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  flex-wrap: nowrap;
+  gap: 10px;
+  background: #f7f2f4;
+  border: 1px solid #eee5e9;
+  border-radius: 14px;
+}
+.photo-attachment--compact .photo-attachment__image { width: 44px; height: 44px; flex-shrink: 0; border-radius: 8px; }
+.page--hub .photo-message__caption { max-width: 100%; font-weight: 400; text-align: left; }
+.photo-attachment__retry { color: #ac5151; font-size: 12px; padding: 6px 0; }
+
+.preparation {
+  margin: 16px 12px 24px;
+  padding: 20px;
+  border: 1px solid #efdde5;
+  border-radius: 20px;
+  background: #fffafb;
+  color: #493e45;
+}
+.preparation__heading, .preparation__task {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+}
+.preparation__heading { font-weight: 600; }
+.preparation__count { font-size: 12px; color: #986276; }
+.preparation__intro { text-align: center; padding: 20px 0; font-size: 13px; line-height: 1.8; }
+.preparation__title { display: block; font-size: 23px; font-weight: 600; margin-bottom: 12px; }
+.preparation__copy { display: block; font-size: 13px; line-height: 1.7; }
+.preparation__track { height: 4px; background: #eee8e9; margin: 16px 0; border-radius: 4px; overflow: hidden; }
+.preparation__track view { height: 100%; background: #bd7f95; }
+.preparation__task { border-bottom: 1px solid #eee8e9; font-size: 13px; }
+.preparation__button { margin-top: 18px; background: #855367; color: white; font-size: 14px; border-radius: 12px; }
+
+.user-bubble {
+  background: #f3cfcb;
+  border-radius: 16px 16px 4px 16px;
+  padding: 12px 16px;
+  max-width: 75%;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #2b2b2b;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+// 与失败行并排时，气泡才当 flex 子项并给 min-width:0
+.user-bubble--in-fail-row {
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: min(75%, calc(100% - 50px));
+}
+
+// 失败：更淡的粉 + 深棕字（Figma 1613:3331 / 1613:3333）
+.user-bubble--failed {
+  background: #fae8df;
+  opacity: 1;
+  .user-bubble__text {
+    color: #7a4030;
+  }
+}
+
+// 含图：与纯文字共用同一粉色外框；图/文之间用粉色线分隔（新手期 UI 1:80814），不用灰底切块
+.user-bubble--has-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 12px 12px 10px;
+  position: relative;
+}
+
+.user-bubble__image-mask.chat-photo-mask {
+  height: 180px;
+  max-height: 28vh;
+  pointer-events: none;
+}
+
+.user-bubble__image.chat-photo {
+  width: 200px;
+  max-width: 56vw;
+  height: 180px;
+  max-height: 28vh;
+}
+
+.user-bubble__image.chat-photo--compact {
+  width: 64px;
+  height: 64px;
+  max-height: 64px;
+  align-self: flex-start;
+}
+
+.chat-photo-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 12px;
+  font-size: 12px;
+  color: #66545f;
+}
+
+.chat-photo-actions__hint,
+.chat-photo-actions__toggle {
+  padding: 12px 0;
+}
+
+.chat-photo-actions__toggle {
+  font-weight: 600;
+}
+
+.user-bubble__image-mask {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  height: 640rpx;
+  max-height: 42vh;
+  border-radius: 12px;
+  background: rgba(42, 47, 61, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-bubble__image-mask-text {
+  font-size: 13px;
+  color: #fff;
+}
+
+.user-bubble__image {
+  display: block;
+  width: 480rpx;
+  max-width: 64vw;
+  height: 640rpx;
+  max-height: 42vh;
+  border-radius: 12px;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+/* 与气泡左右 padding（12px）对齐，横线顶到粉框内缘 */
+.user-bubble__hline {
+  align-self: stretch;
+  height: 1px;
+  margin: 10px -12px;
+  width: calc(100% + 24px);
+  max-width: none;
+  box-sizing: border-box;
+  background: rgba(196, 145, 126, 0.55);
+  flex-shrink: 0;
+}
+
+.user-bubble__text {
+  display: block;
+  word-break: break-word;
+}
+
+// ── Figma 1190:1574 / 1190:1618 — 全屏图片预览：遮罩 + 纵向居中相框 + 关闭在图下方 ──
+.img-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3000;
+  pointer-events: auto;
+}
+
+.img-preview__mask {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.72);
+}
+
+// 居中列：相框 + 关闭；列本身不拦截点击，空白处点遮罩可关闭
+.img-preview__column {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px calc(env(safe-area-inset-bottom, 0px) + 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+// 1190:1618 用户图气泡：约 2px rgba(243,207,203,0.4) + 内边距 + 16px 圆角；宽高由 JS 按图片比例写入 style
+.img-preview__frame {
+  pointer-events: auto;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 2px;
+  border-radius: 16px;
+  border: 2px solid rgba(243, 207, 203, 0.4);
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: calc(100vw - 48px);
+}
+
+.img-preview__img {
+  display: block;
+  border-radius: 14px;
+  vertical-align: top;
+}
+
+// 关闭：圆形，置于图片正下方（Figma 1190:1574 预览稿）
+.img-preview__close {
+  pointer-events: auto;
+  margin-top: 28rpx;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.img-preview__close-x {
+  color: #ffffff;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 300;
+}
+
+// Figma 1613:3910 AI 气泡：#f3f3f3，左上小圆角（靠头像侧）
+.ai-bubble {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 75%;
+  background: #f3f3f3;
+  border-radius: 4px 18px 18px 18px;
+  padding: 12px 16px;
+  line-height: 26px;
+  font-size: 15.5px;
+  color: #2b2b2b;
+}
+
+.ai-bubble__text {
+  font-size: 15.5px;
+  line-height: 26px;
+  color: #2b2b2b;
+  white-space: pre-wrap;
+}
+
+// Figma 1613:3964 ThinkingBubble
+.ai-bubble__thinking-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ai-bubble__thinking-label {
+  font-size: 15.5px;
+  line-height: 26px;
+  color: #999999;
+}
+
+.ai-bubble__thinking-dots {
+  display: flex;
+  align-items: center;
+  height: 26px;
+}
+
+.ai-bubble__thinking-dot {
+  font-size: 15.5px;
+  line-height: 26px;
+  color: #999999;
+  width: 16px;
+  text-align: center;
+}
+
+.ai-bubble__thinking-dot--1 {
+  opacity: 0.15;
+  animation: ai-mirror-thinking-pulse 1.2s ease-in-out infinite 0s;
+}
+
+.ai-bubble__thinking-dot--2 {
+  opacity: 0.15;
+  animation: ai-mirror-thinking-pulse 1.2s ease-in-out infinite 0.2s;
+}
+
+.ai-bubble__thinking-dot--3 {
+  opacity: 0.2;
+  animation: ai-mirror-thinking-pulse 1.2s ease-in-out infinite 0.4s;
+}
+
+@keyframes ai-mirror-thinking-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/** 图片分析：upload 完成～SSE 首包，桥接文案 + 闪烁圆点 */
+.ai-bubble__loading-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ai-bubble__loading-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  margin-top: 9px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c6cf9 0%, #b794f6 100%);
+  animation: ai-sse-loading-blink 1s ease-in-out infinite;
+}
+
+.ai-bubble__loading-text {
+  flex: 1;
+  line-height: 26px;
+  font-size: 15.5px;
+  color: #2b2b2b;
+}
+
+@keyframes ai-sse-loading-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.28;
+  }
+}
+
+// Figma node 360:3252: thinking toggle row, 14px #666
+// Left group: icon + text + chevron | Right: speaker icon
+.thinking-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+}
+
+.thinking-icon {
+  font-size: 13px;
+  color: #aaaaaa;
+  line-height: 1;
+}
+
+// Figma: "显示思考过程" — 14px, #666
+.thinking-text {
+  font-size: 14px;
+  color: #666666;
+  line-height: 21px;
+}
+
+.thinking-chevron {
+  font-size: 11px;
+  color: #999999;
+  line-height: 1;
+}
+
+// Speaker icon aligned right
+.speaker-btn {
+  font-size: 16px;
+  color: #bbbbbb;
+  line-height: 1;
+}
+
+// ── Bottom input bar ──────────────────────────────────────────────────────────
+// Figma node 360:3271: fixed bottom, pt=12px, px=16px
+// position:fixed 保证键盘弹起后 input-bar 随 bottom 上移，不被键盘遮挡；
+// 同时避免 adjust-position 将整页上推导致顶部导航栏消失。
+// transition 与 iOS 键盘 ease-out 动画曲线对齐，防止 onKeyboardHeightChange
+// 上报目标值时输入框瞬移、与系统键盘之间出现视觉间隙。
+.hub-preamble,
+.hub-preamble-retry,
+.hub-preamble-skeleton {
+  margin: 0 16px 8px;
+}
+
+.hub-preamble,
+.hub-preamble.hub-card {
+  padding: 10px 12px;
+  background: #fff8f5;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 176, 106, 0.22);
+}
+
+.hub-preamble__title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #5c4033;
+  margin-bottom: 4px;
+}
+
+.hub-preamble__body {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #6b5348;
+}
+
+.hub-preamble__body--clamp {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.hub-preamble__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.hub-preamble__link,
+.hub-preamble__btn {
+  font-size: 13px;
+  color: #8b6914;
+  font-weight: 600;
+}
+
+.hub-preamble-retry {
+  padding: 8px 12px;
+}
+
+.hub-preamble-retry__text {
+  font-size: 13px;
+  color: #8b6914;
+}
+
+.hub-preamble-skeleton__bar {
+  height: 12px;
+  border-radius: 8px;
+  background: #f3e7e2;
+}
+
+.hub-function-msg,
+.hub-result-msg {
+  padding: 6px 16px 10px;
+}
+
+.hub-card {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 14px;
+  border-radius: 18px;
+  border: 1px solid rgba(213, 163, 177, 0.35);
+  background: linear-gradient(135deg, #fff9fa 0%, #f8f3f8 100%);
+  box-shadow: 0 4px 14px rgba(104, 73, 83, 0.05);
+}
+
+.hub-card--info {
+  background: linear-gradient(135deg, #fff5f5 0%, #f8f3f9 100%);
+}
+
+.hub-card--decision {
+  background: linear-gradient(135deg, #fff1f4 0%, #f8edf4 100%);
+  border-color: rgba(207, 143, 164, 0.45);
+}
+
+.hub-card--task {
+  background: linear-gradient(135deg, #fff5f3 0%, #f7eff5 100%);
+}
+
+.hub-card--result {
+  background: linear-gradient(135deg, #fff4f6 0%, #f4f1f8 100%);
+  border-color: rgba(208, 143, 165, 0.38);
+}
+
+.hub-card--failed {
+  border-color: rgba(196, 92, 84, 0.45);
+}
+
+.hub-card__eyebrow {
+  display: block;
+  margin-bottom: 7px;
+  color: #a97888;
+  font-size: 10px;
+  line-height: 14px;
+  letter-spacing: 0.4px;
+}
+
+.hub-card__title {
+  display: block;
+  margin-bottom: 5px;
+  color: #40343b;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.hub-card__body {
+  display: block;
+  color: #75666d;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.hub-card__options {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.hub-card__option {
+  box-sizing: border-box;
+  flex: 1;
+  min-height: 38px;
+  padding: 9px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(206, 153, 170, 0.5);
+  color: #6b4d5a;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.hub-card__option--selected {
+  border-color: #cf89a4;
+  background: rgba(207, 137, 164, 0.16);
+  color: #5a3344;
+}
+
+.hub-card__option--disabled {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.hub-card__track {
+  height: 5px;
+  margin-top: 13px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(213, 203, 210, 0.8);
+}
+
+.hub-card__bar {
+  height: 100%;
+  border-radius: 999px;
+  background: #cf89a4;
+}
+
+.hub-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 13px;
+}
+
+.hub-card__link,
+.hub-card__btn {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.hub-card__link {
+  color: #8c6877;
+  border: 1px solid rgba(206, 153, 170, 0.35);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.hub-card__pending {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: #a97888;
+  border: 1px solid rgba(206, 153, 170, 0.25);
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.hub-card__btn {
+  color: #fff;
+  background: #d38fa7;
+  box-shadow: 0 4px 10px rgba(190, 112, 140, 0.18);
+}
+
+.hub-turn-summary {
+  display: flex;
+  min-height: 58px;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 16px;
+  padding: 10px 12px;
+  border-radius: 17px;
+  background: #6a5863;
+  box-shadow: 0 4px 12px rgba(75, 55, 65, 0.12);
+}
+
+.hub-turn-summary--entry {
+  margin: 0 16px 8px;
+  min-height: 76px;
+}
+
+.hub-turn-summary__orb {
+  display: flex;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4f3ee 0%, #ffc6d2 55%, #e4d9ff 100%);
+  color: #9c6377;
+  font-size: 19px;
+}
+
+.hub-turn-summary__main {
+  min-width: 0;
+  flex: 1;
+}
+
+.hub-turn-summary__eyebrow {
+  display: block;
+  margin-bottom: 2px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.hub-turn-summary__text {
+  display: block;
+  overflow: hidden;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hub-turn-summary__action {
+  flex: 0 0 auto;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 11px;
+}
+
+.hub-result-summary {
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(213, 163, 177, 0.38);
+  border-radius: 17px;
+  background: linear-gradient(135deg, #fff8fa 0%, #f7f0f5 100%);
+}
+
+.hub-result-summary__eyebrow,
+.hub-result-summary__title,
+.hub-result-summary__body,
+.hub-result-summary__action {
+  display: block;
+}
+
+.hub-result-summary__eyebrow {
+  margin-bottom: 6px;
+  color: #a97888;
+  font-size: 10px;
+}
+
+.hub-result-summary__title {
+  margin-bottom: 4px;
+  color: #40343b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.hub-result-summary__body {
+  color: #75666d;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.hub-result-summary__action {
+  margin-top: 10px;
+  color: #c77e99;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.hub-suggestions {
+  width: 100%;
+  margin-bottom: 8px;
+  white-space: nowrap;
+}
+
+.hub-suggestions__row {
+  display: inline-flex;
+  gap: 8px;
+  padding: 0 2px;
+}
+
+.hub-suggestions__chip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  font-size: 12px;
+  color: #5c4033;
+  background: #fff6f4;
+  border: 1px solid rgba(212, 176, 106, 0.28);
+  border-radius: 999px;
+}
+
+.input-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  /* 不设上下 padding，避免出现输入框整块「对话框」上下的白条；底边由内联 padding-bottom 承担 */
+  padding: 0 16px;
+  background: #ffffff;
+  z-index: 99;
+}
+
+// 查看完整报告入口按钮（Figma 14:765）
+.view-full-report-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 33px;
+  padding: 0 12px;
+  margin-bottom: 8px;
+  background: #ffffff;
+  border: 0.75px solid rgba(138, 106, 94, 0.5);
+  border-radius: 100px;
+}
+
+.view-full-report-btn__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.view-full-report-btn__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #8a6a5e;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.view-full-report-btn__arrow-img {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: block;
+}
+
+// 魔镜精灵输入框上方双生成进度入口（Figma 新手期 ui 253:5029）
+.generation-progress-strip {
+  height: 41px;
+  width: 100%;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.generation-progress-strip__content {
+  min-width: 100%;
+  height: 41px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.generation-progress-hit {
+  width: 172px;
+  height: 41px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.generation-progress-hit--pressed {
+  opacity: 0.72;
+}
+
+.generation-progress-pill {
+  width: 172px;
+  height: 28px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  border-radius: 9999px;
+  border: 1px solid #f3cfcb;
+  background: #fff7f5;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px 0 9px;
+  overflow: hidden;
+}
+
+.generation-progress-pill__ring {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 2px solid #dd927f;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff7f5;
+}
+
+.generation-progress-pill--deep .generation-progress-pill__ring {
+  animation: generation-pill-pulse 1.8s ease-in-out infinite;
+}
+
+.generation-progress-pill--diary .generation-progress-pill__ring {
+  border-color: #d77c8f;
+}
+
+.generation-progress-pill--cabinet .generation-progress-pill__ring {
+  border-color: #c9825f;
+}
+
+.generation-progress-pill__ring-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #dd927f;
+}
+
+.generation-progress-pill--deep .generation-progress-pill__ring-dot {
+  animation: generation-pill-dot 1.8s ease-in-out infinite;
+}
+
+.generation-progress-pill--diary .generation-progress-pill__ring-dot {
+  background: #d77c8f;
+}
+
+.generation-progress-pill--cabinet .generation-progress-pill__ring-dot {
+  background: #c9825f;
+}
+
+.generation-progress-pill__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.generation-progress-pill__label {
+  display: block;
+  height: 14px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 14px;
+  color: #7a4030;
+  white-space: nowrap;
+}
+
+.generation-progress-pill__track {
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: #f0e6e0;
+  overflow: hidden;
+}
+
+.generation-progress-pill__bar {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #ffc5b8 0%, #f3cfcb 100%);
+  transition: width 0.42s ease;
+}
+
+.generation-progress-pill--diary .generation-progress-pill__bar {
+  background: linear-gradient(90deg, #ffb2c2 0%, #f3cfcb 100%);
+}
+
+.generation-progress-pill--cabinet .generation-progress-pill__bar {
+  background: linear-gradient(90deg, #e9a27c 0%, #f0c9b2 100%);
+}
+
+.generation-progress-pill__chevron {
+  width: 8px;
+  flex-shrink: 0;
+  color: #c4917e;
+  font-size: 12px;
+  line-height: 1;
+  text-align: center;
+  transform: translateY(-1px);
+}
+
+@keyframes generation-pill-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(221, 146, 127, 0);
+  }
+  50% {
+    box-shadow: 0 0 8px rgba(221, 146, 127, 0.36);
+  }
+}
+
+@keyframes generation-pill-dot {
+  0%, 100% {
+    transform: scale(0.82);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+}
+
+// Figma 8:3792 — pill card（报告等模式）；粉边 + 浅阴影
+.input-card {
+  background: #ffffff;
+  border: 1.9px solid rgba(242, 196, 179, 0.6);
+  border-radius: 24px;
+  box-shadow:
+    0 0 0 3px rgba(242, 196, 179, 0.15),
+    0 2px 6px rgba(0, 0, 0, 0.07);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+// 魔镜精灵 — 新手期 UI（Figma 1:80814 / 输入 1:80941）：无粉色主描边、无外阴影；描边用 px 才能在真机稳定可见（1rpx+低透明度在手机上常显示不出）
+.input-card--genie {
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+.input-card--genie .pending-images__divider {
+  background: rgba(196, 145, 126, 0.3);
+}
+
+// 主输入行：[+] [textarea] [send]，多行自适应
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  // 高度计算按 48px 预留；将 padding 算入自身高度，避免快捷建议/输入栏上移覆盖消息。
+  box-sizing: border-box;
+  padding: 8px 8px 8px 10px;
+  gap: 8px;
+  min-height: 48px;
+}
+
+
+.input-field {
+  flex: 1;
+  min-height: 30px;
+  max-height: 120px;
+  padding: 2px 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  box-sizing: border-box;
+  border: none;
+  background: transparent;
+}
+
+.input-field--single-row {
+  flex: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 2px;
+}
+
+.input-placeholder {
+  color: rgba(170, 170, 170, 1);
+  font-size: 16px;
+}
+
+.input-action-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &--ghost {
+    visibility: hidden;
+  }
+}
+
+.voice-recording-tip {
+  text-align: center;
+  font-size: 13px;
+  color: #c4917e;
+  padding: 6px 12px 4px;
+}
+
+.input-plus-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+
+// 魔镜思考中：+ 附件不可点（视觉弱化）
+.input-action-btn--disabled-genie {
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+// 魔镜思考中：输入栏上方轻提示
+.genie-thinking-hint {
+  padding: 6px 16px 8px;
+  box-sizing: border-box;
+}
+
+.genie-thinking-hint__text {
+  display: block;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(196, 145, 126, 0.92);
+  text-align: center;
+}
+
+.input-send-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.input-send-btn--disabled {
+  background: #dcdcdc;
+}
+
+.input-send-btn--active {
+  background: #ffdfcf;
+}
+
+.input-send-btn--thinking {
+  background: #ffdfcf;
+}
+
+// 发送箭头：新手期 ui Figma 1:80873 同形 SVG（灰 idle / 棕粉 active，见 assets/icons）
+.input-send-btn__arrow-img {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.input-send-btn__thinking-wrap {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-send-btn__spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(155, 106, 87, 0.28);
+  border-top-color: #9b6a57;
+  animation: input-thinking-spin 0.8s linear infinite;
+}
+
+// 环内「停止」方块，略大便于识别为「停止思考」
+.input-send-btn__stop {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: #9b6a57;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+@keyframes input-thinking-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ── Attachment panel ──────────────────────────────────────────────────────────
+.attach-mask {
+  position: fixed;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 98;
+}
+
+.attach-panel {
+  position: fixed;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+  left: 16px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 8px 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+  z-index: 110;
+}
+
+.attach-panel--with-generation-progress {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 109px);
+}
+
+.attach-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  font-size: 15px;
+}
+
+// Figma 360:2116 / 360:2122 — 拍摄 / 上传图标
+.attach-item__icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: block;
+}
+
+// ── Analysis result card（Figma 初步分析结果：肤质/水油/敏感度色值 + 精灵 CTA） ──
+.msg-analysis {
+  margin-bottom: 16px;
+}
+
+.analysis-photo {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 0;
+  background: transparent;
+}
+
+.analysis-hline {
+  width: 100%;
+  max-width: none;
+  height: 1px;
+  margin: 10px 0 8px;
+  background: rgba(196, 145, 126, 0.48);
+  flex-shrink: 0;
+}
+
+.analysis-photo__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.analysis-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 16px 16px 12px;
+  margin-top: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 0.5px solid rgba(0, 0, 0, 0.04);
+}
+
+.analysis-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2b2b2b;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.analysis-intro {
+  display: block;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #666666;
+  margin-bottom: 12px;
+}
+
+.analysis-rows {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 4px;
+}
+
+.analysis-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  font-size: 14px;
+}
+
+.analysis-row:last-child {
+  border-bottom: none;
+}
+
+.analysis-label {
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.analysis-value {
+  font-weight: 500;
+  text-align: right;
+  margin-left: 12px;
+}
+
+.analysis-advice {
+  display: block;
+  font-size: 14px;
+  color: #666666;
+  line-height: 1.5;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.analysis-btn {
+  margin-top: 16px;
+  height: 48px;
+  padding: 0 12px;
+  background: linear-gradient(to right, #f3cfcb, #eab4b8);
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow:
+    0 2px 8px rgba(212, 176, 106, 0.22),
+    inset 0 0 0 1px rgba(212, 176, 106, 0.25);
+  box-sizing: border-box;
+}
+
+.analysis-btn__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.analysis-btn__label {
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b2b2b;
+}
+
+.analysis-btn__arrow {
+  font-size: 18px;
+  color: rgba(43, 43, 43, 0.45);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+// ── Report mode menu popup ────────────────────────────────────────────────────
+.menu-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.menu-popup {
+  position: absolute;
+  top: 80px;
+  right: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 4px 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+.menu-item {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+// ── Figma 360:3724 设备列表弹窗 ───────────────────────────────────────────────
+.device-sheet-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+.device-sheet__panel {
+  width: 100%;
+  max-width: 353px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  padding: 24px 20px 20px;
+  box-sizing: border-box;
+}
+
+.device-sheet__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.device-sheet__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2b2b2b;
+  line-height: 27px;
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+
+.device-sheet__close {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-sheet__close-x {
+  font-size: 22px;
+  color: #999999;
+  line-height: 1;
+}
+
+// 单张设备卡片
+.device-card {
+  background: #ffffff;
+  border: 1rpx solid #f1e6e4;
+  border-radius: 12px;
+  padding: 15px 17px 14px;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.device-card__top {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+// 渐变圆 + 十字星（Figma 360:3734）
+.device-card__icon-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 20px;
+  flex-shrink: 0;
+  border: 2.5rpx solid rgba(212, 176, 106, 0.3);
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #e8f4f8 0%, #f3cfcb 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-card__spark {
+  width: 18px;
+  height: 18px;
+}
+
+.device-card__title-row {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.device-card__name {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2b2b2b;
+  line-height: 22.5px;
+}
+
+.device-card__gear {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.device-card__bottom {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.device-card__bottom--split {
+  justify-content: space-between;
+}
+
+.device-card__status {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+}
+
+.device-card__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 2.5px;
+  flex-shrink: 0;
+
+  &--on {
+    background: #90c4a9;
+  }
+
+  &--off {
+    background: #8a8a8a;
+  }
+}
+
+.device-card__status-text {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 400;
+}
+
+.device-card__status--on .device-card__status-text {
+  color: #90c4a9;
+}
+
+.device-card__status--off .device-card__status-text {
+  color: #8a8a8a;
+}
+
+.device-card__connect {
+  height: 28px;
+  min-width: 53px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  background: #fff6f4;
+  border: 1rpx solid #f3cfcb;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #c4917e;
+  line-height: 28px;
+  text-align: center;
+}
+
+// ── 魔镜思考气泡（Figma 8:4149） ─────────────────────────────────────────────
+.thinking-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f3f3f3;
+  border-radius: 4px 18px 18px 18px;
+  padding: 10px 14px;
+  max-width: 75%;
+  margin-bottom: 4px;
+}
+
+.thinking-bubble__text {
+  font-size: 15.5px;
+  color: #999999;
+  line-height: 1.4;
+}
+
+.thinking-bubble__dots {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+}
+
+.thinking-dot {
+  font-size: 20px;
+  color: #999999;
+  line-height: 1;
+  opacity: 0.15;
+}
+
+.thinking-dot--1 {
+  animation: thinking-fade 1.2s ease-in-out infinite 0s;
+}
+
+.thinking-dot--2 {
+  animation: thinking-fade 1.2s ease-in-out infinite 0.3s;
+}
+
+.thinking-dot--3 {
+  animation: thinking-fade 1.2s ease-in-out infinite 0.6s;
+}
+
+@keyframes thinking-fade {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+// ── 待发图片缩略图区：预览与输入行之间的分隔线（默认 45% 透明度；魔镜精灵见 .input-card--genie .pending-images__divider） ──
+.pending-images {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.pending-images__divider {
+  height: 1px;
+  background: rgba(196, 145, 126, 0.45);
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.pending-images__list {
+  display: flex;
+  flex-direction: row;
+  gap: 12rpx;
+  padding: 10rpx 24rpx;
+  white-space: nowrap;
+}
+
+/* 正方形略缩图：略增大；粉线贴 input-card 左右内缘（divider 已 margin:0） */
+.pending-thumb {
+  position: relative;
+  flex-shrink: 0;
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  display: inline-flex;
+  box-sizing: border-box;
+  border: 2rpx solid rgba(243, 207, 203, 0.72);
+}
+
+.pending-thumb__img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pending-thumb__del {
+  position: absolute;
+  top: 2rpx;
+  right: 2rpx;
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pending-thumb__del-x {
+  font-size: 18rpx;
+  color: #ffffff;
+  line-height: 1;
+}
+
+// ── 发送 / 停止按钮（Figma 8:3765 / 8:4149） ─────────────────────────────────
+.input-send-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.input-send-btn--idle {
+  background: #dcdcdc;
+}
+
+// Figma 新手期 UI 267:1251：背景 #ffdfcf，箭头描边 #c4917e，按钮约 32px
+.input-send-btn--active {
+  background: #ffdfcf;
+}
+
+.input-send-btn--stop {
+  background: #ffdfcf;
+}
+
+.input-send-arrow {
+  font-size: 20px;
+  color: #ffffff;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.input-send-btn--active .input-send-arrow {
+  color: #c4917e;
+}
+
+.stop-icon {
+  width: 12px;
+  height: 12px;
+  background: #c4917e;
+  border-radius: 2px;
+}
+
+// +按钮禁用态
+.btn--disabled {
+  opacity: 0.4;
+}

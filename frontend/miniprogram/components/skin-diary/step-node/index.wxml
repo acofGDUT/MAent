@@ -1,0 +1,16 @@
+<!-- Figma: node 104-266 morning / 104-267 evening step-node 浮动卡 -->
+<view class="step-node {{activeTab === 'evening' ? 'step-node--evening' : 'step-node--morning'}}" bind:tap="onTap">
+  <view class="step-node__inner">
+    <text class="step-node__emoji">{{activeTab === 'evening' ? '🌙' : '☀️'}}</text>
+    <view class="step-node__body">
+      <text class="step-node__title">{{step.title}}</text>
+      <view class="step-node__meta {{step.focus_area && step.focus_area !== '暂无显著局部问题' ? 'step-node__meta--stack' : ''}}">
+        <view wx:if="{{step.focus_area && step.focus_area !== '暂无显著局部问题'}}" class="step-node__focus">
+          <text class="step-node__focus-text">{{step.focus_area}}</text>
+        </view>
+        <text class="step-node__link">查看详细步骤 →</text>
+      </view>
+    </view>
+  </view>
+  <view class="step-node__pole" />
+</view>

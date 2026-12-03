@@ -1,0 +1,29 @@
+<!-- Figma 1613:4005：暖粉底（同「连接魔镜」）+ 统一失败弹窗 -->
+<view class="flow-failure-page flow-warm-page relative w-full {{scenario === 'device_connect' || scenario === 'provisioning' ? 'flow-failure-page--device' : ''}}" style="min-height: 100vh;">
+  <view wx:if="{{scenario !== 'device_connect' && scenario !== 'provisioning'}}" class="flow-warm-bg">
+    <view class="flow-warm-blob flow-warm-blob--tr" />
+    <view class="flow-warm-blob flow-warm-blob--bl" />
+    <view class="flow-warm-blob flow-warm-blob--mid" />
+    <view class="flow-warm-dot flow-warm-dot--1" />
+    <view class="flow-warm-dot flow-warm-dot--2" />
+    <view class="flow-warm-dot flow-warm-dot--3" />
+    <view class="flow-warm-dot flow-warm-dot--4" />
+    <view class="flow-warm-dot flow-warm-dot--5" />
+    <view class="flow-warm-dot flow-warm-dot--6" />
+  </view>
+  <block wx:if="{{scenario !== 'device_connect' && scenario !== 'provisioning'}}">
+    <view class="flow-warm-corner flow-warm-corner--bl" />
+    <view class="flow-warm-corner flow-warm-corner--br" />
+    <view class="flow-warm-diamond" />
+  </block>
+
+  <view class="flow-failure-page__center">
+    <flow-failure-panel
+      show="{{true}}"
+      scenario="{{scenario}}"
+      desc="{{desc}}"
+      bind:primary="onFlowPrimary"
+      bind:tertiary="onFlowTertiary"
+    />
+  </view>
+</view>

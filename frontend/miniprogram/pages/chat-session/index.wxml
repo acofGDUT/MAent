@@ -1,0 +1,782 @@
+<view class="page {{fromHub && type === 'genie' ? 'page--hub' : ''}}">
+  <wxs src="./user-bubble.wxs" module="ud" />
+
+  <!-- 状态栏占位 -->
+  <view class="status-bar" style="height: {{statusBarHeight}}px;"></view>
+
+  <view wx:if="{{fromHub && type === 'genie'}}" class="hub-nav">
+    <view class="hub-nav__mark">
+      <text class="hub-nav__star">✦</text>
+      <view wx:if="{{hubDeviceStatus === 'online'}}" class="hub-nav__dot"></view>
+    </view>
+    <view class="hub-nav__info">
+      <text class="hub-nav__title">魔镜</text>
+      <text class="hub-nav__sub">{{hubViewingHistory ? '正在查看历史' : hubRelationCopy}}</text>
+    </view>
+    <view class="hub-nav__badge hub-nav__badge--{{hubDeviceStatus}}">{{hubDeviceLabel}}</view>
+  </view>
+
+  <!-- 自定义导航栏 -->
+  <view wx:else class="nav-bar" style="padding-right: {{navRightPadding}}px;">
+    <view wx:if="{{!fromHub}}" bindtap="goBack" class="nav-back">
+      <image
+        class="nav-back__icon"
+        src="../../assets/icons/nav-back-diag.svg"
+        mode="aspectFit"
+      />
+    </view>
+    <view wx:else class="nav-back nav-back--spacer"></view>
+    <view class="nav-avatar-ring {{type === 'genie' ? 'nav-avatar-ring--fairy-pink' : ''}}">
+      <view wx:if="{{type === 'genie'}}" class="nav-avatar nav-avatar--fairy">
+        <image class="nav-avatar__img" src="{{fairyAvatarSrc}}" mode="aspectFit" />
+      </view>
+      <view wx:elif="{{type === 'report'}}" class="nav-avatar nav-avatar--icon nav-avatar--report">
+        <image class="nav-avatar__icon-img" src="{{reportImageSrc}}" mode="aspectFit" />
+      </view>
+      <view wx:elif="{{type === 'device'}}" class="nav-avatar nav-avatar--icon nav-avatar--device">
+        <image class="nav-avatar__icon-img" src="{{deviceImageSrc}}" mode="aspectFit" />
+      </view>
+    </view>
+    <view class="nav-info">
+      <text class="nav-title">{{title}}</text>
+      <text wx:if="{{fromHub && type === 'genie'}}" class="nav-subtitle">{{hubRelationCopy}} · {{hubDeviceLabel}}</text>
+      <text wx:elif="{{subtitle}}" class="nav-subtitle">{{subtitle}}</text>
+    </view>
+    <view class="nav-right">
+      <view wx:if="{{type === 'report'}}" bindtap="handleOpenHistory" class="nav-btn">
+        <text class="nav-btn__icon">···</text>
+      </view>
+      <view wx:if="{{type === 'device'}}" bindtap="onMore" class="nav-btn">
+        <text class="nav-btn__icon">⋮</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{fromHub && type === 'genie' && hubBootstrapLoading && !hubPreamble && !hubBootstrapFailed}}" class="hub-preamble-skeleton">
+    <view class="hub-preamble-skeleton__bar"></view>
+  </view>
+  <view wx:if="{{fromHub && type === 'genie' && hubPreviousRound && !hubViewingHistory}}" class="hub-turn-summary hub-turn-summary--entry" bindtap="onHubPreviousRoundTap">
+    <view class="hub-turn-summary__orb"><text>✦</text></view>
+    <view class="hub-turn-summary__main">
+      <text class="hub-turn-summary__text">{{hubPreviousRound.summary}}</text>
+      <text class="hub-turn-summary__eyebrow hub-turn-summary__meta">上一轮对话</text>
+    </view>
+    <text class="hub-turn-summary__action">展开</text>
+  </view>
+  <view wx:if="{{fromHub && type === 'genie' && hubPreamble && !hubReadyResultVisible && !hubHardwareHandoff && !hubViewingHistory && !(preparation && preparation.expanded)}}" class="hub-preamble-fig {{hubPreamble.kind === 'result_ready' || (hubPreamble.kind === 'daily' && hubPreamble.title) ? 'hub-preamble-fig--result' : ''}}" bindtap="onHubPreambleTap">
+    <text wx:if="{{hubPreamble.kind === 'result_ready'}}" class="hub-preamble-fig__eye">结果卡 · 前置提示</text>
+    <text wx:elif="{{hubPreamble.kind === 'daily' && hubPreamble.title}}" class="hub-preamble-fig__eye">信息卡 · 前置提示</text>
+    <text wx:elif="{{hubPreamble.title}}" class="hub-preamble-fig__eye">{{hubPreamble.title}}</text>
+    <text wx:if="{{hubPreamble.kind === 'result_ready' || (hubPreamble.kind === 'daily' && hubPreamble.title)}}" class="hub-preamble-fig__title">{{hubPreamble.title}}</text>
+    <text wx:if="{{hubPreamble.body}}" class="hub-preamble-fig__body {{hubPreamble.expandable && !hubPreambleExpanded ? 'hub-preamble-fig__body--clamp' : ''}}">{{hubPreamble.body}}</text>
+    <text wx:if="{{hubPreamble.hint}}" class="hub-preamble-fig__hint">{{hubPreamble.hint}}</text>
+    <view class="hub-preamble-fig__actions" wx:if="{{hubPreamble.expandable || hubPreamble.primaryLabel}}">
+      <view wx:if="{{hubPreamble.expandable}}" class="hub-preamble-fig__link" catchtap="toggleHubPreambleExpand">
+        {{hubPreambleExpanded ? '收起' : '展开'}}
+      </view>
+      <view wx:if="{{hubPreamble.primaryLabel}}" class="hub-preamble-fig__btn" catchtap="onHubPreamblePrimary">
+        {{hubPreamble.primaryLabel}}
+      </view>
+    </view>
+  </view>
+  <view wx:elif="{{fromHub && type === 'genie' && hubBootstrapFailed}}" class="hub-preamble-retry" bindtap="onHubBootstrapRetry">
+    <text class="hub-preamble-retry__text">进入信息加载失败，点击重试</text>
+  </view>
+
+  <!-- 设备管理：仅设备控制，无对话 -->
+  <scroll-view
+    wx:if="{{type === 'device'}}"
+    scroll-y
+    class="device-control-page"
+    style="height: {{msgListHeightPx}}px;"
+  >
+    <view class="device-control__empty" wx:if="{{!deviceList.length}}">
+      <text class="device-control__empty-text">暂无设备，请先绑定魔镜</text>
+    </view>
+    <view
+      wx:for="{{deviceList}}"
+      wx:key="id"
+      class="device-card"
+      bindtap="goDeviceDetail"
+      data-name="{{item.name}}"
+      data-device-id="{{item.id}}"
+    >
+      <view class="device-card__top">
+        <view class="device-card__icon-ring">
+          <image class="device-card__spark" src="{{deviceSparkIcon}}" mode="aspectFit" />
+        </view>
+        <view class="device-card__title-row">
+          <text class="device-card__name">{{item.name}}</text>
+          <image
+            class="device-card__gear"
+            src="{{deviceGearIcon}}"
+            mode="aspectFit"
+            catchtap="goDeviceDetail"
+            data-name="{{item.name}}"
+            data-device-id="{{item.id}}"
+          />
+        </view>
+      </view>
+      <view wx:if="{{item.connected}}" class="device-card__bottom">
+        <view class="device-card__status device-card__status--on">
+          <view class="device-card__dot device-card__dot--on"></view>
+          <text class="device-card__status-text">已连接</text>
+        </view>
+      </view>
+      <view wx:else class="device-card__bottom device-card__bottom--split">
+        <view class="device-card__status device-card__status--off">
+          <view class="device-card__dot device-card__dot--off"></view>
+          <text class="device-card__status-text">未连接</text>
+        </view>
+        <view
+          class="device-card__connect"
+          catchtap="onDeviceConnect"
+          data-id="{{item.id}}"
+        >连接</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 魔镜精灵：未登录 -->
+  <view
+    wx:elif="{{type === 'genie' && genieChatNeedLogin}}"
+    class="chat-login-gate"
+    style="height: {{msgListHeightPx}}px;"
+  >
+    <text class="chat-login-gate__text">请登录来开启对话功能</text>
+    <view class="chat-login-gate__btn" bindtap="goLoginForChat">去登录</view>
+  </view>
+
+  <!-- 历史接口返回前展示加载，避免假数据闪现 -->
+  <view
+    wx:elif="{{historyLoading}}"
+    class="history-loading"
+    style="height: {{msgListHeightPx}}px;"
+  >
+    <view class="history-loading__inner">
+      <view class="history-loading__spinner"></view>
+      <text class="history-loading__text">加载中…</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    wx:else
+    scroll-y
+    scroll-into-view="{{scrollToId}}"
+    bindscrolltoupper="onScrollToUpper"
+    bindscroll="onHubMsgScroll"
+    bindtouchstart="onHubHistoryTouchStart"
+    bindtouchend="onHubHistoryTouchEnd"
+    bindtouchcancel="onHubHistoryTouchEnd"
+    upper-threshold="80"
+    refresher-enabled="{{fromHub && type === 'genie' && hasMoreHistory}}"
+    refresher-default-style="black"
+    refresher-threshold="45"
+    refresher-triggered="{{hubHistoryRefreshing}}"
+    bindrefresherrefresh="onHubHistoryRefresh"
+    class="msg-list"
+    style="height: {{msgListHeightPx}}px;"
+  >
+    <view wx:if="{{fromHub && preparation}}" class="preparation">
+      <view class="preparation__heading" bindtap="togglePreparation">
+        <text>{{preparation.count === 2 ? '基础准备完成' : preparation.count === 1 ? '继续完成准备' : '开始认识你'}}</text>
+        <text class="preparation__count">{{preparation.count}} / 2 · {{preparation.expanded ? '收起' : '展开'}}</text>
+      </view>
+      <block wx:if="{{preparation.expanded}}">
+        <view wx:if="{{preparation.count === 0}}" class="preparation__intro">
+          <text class="preparation__title">我会一直是同一个我</text>
+          <text>手机和魔镜里的我，共用同一份了解。每次检测、护理和反馈，都会让我更懂你的肌肤。</text>
+        </view>
+        <text class="preparation__copy">{{preparation.count === 2 ? '两项准备已完成，可以开始日常对话了。' : '先完成两项基础准备。不需要一次做完，也可以随时在下方聊天。'}}</text>
+        <view class="preparation__track"><view style="width: {{preparation.count * 50}}%;"></view></view>
+        <view class="preparation__task"><text>完成一次肌肤检测</text><text>{{preparation.skin ? '已完成' : '待完成'}}</text></view>
+        <view class="preparation__task" bindtap="onPreparationProduct"><text>录入一件护肤品</text><text>{{preparation.product ? '已完成' : '去录入 ›'}}</text></view>
+        <button class="preparation__button" bindtap="onPreparationPrimary">{{preparation.count === 2 ? '开始使用魔镜' : !preparation.skin ? '开始肌肤拍照' : '录入一件护肤品'}}</button>
+      </block>
+    </view>
+    <view
+      wx:if="{{type === 'genie' && messages.length === 0 && !preparation && !hubPreamble}}"
+      class="history-empty"
+    >
+      <text class="history-empty__text">暂无消息，在下方输入开始对话</text>
+    </view>
+    <view wx:if="{{loadingMoreHistory}}" class="history-loading-more">
+      <text class="history-loading-more__text">加载更早的消息…</text>
+    </view>
+    <view wx:elif="{{!hasMoreHistory && !hardwareSegmentsMore && messages.length > 0 && type === 'genie'}}" class="history-loading-more">
+      <text class="history-loading-more__text">—— 已经到最早的对话啦 ——</text>
+    </view>
+    <view wx:if="{{type === 'genie' && !fromHub && hardwareSegmentsMore}}" class="hardware-history-more" bindtap="onHardwareSegmentsMore">
+      <text>{{hardwareSegmentsLoading ? '加载中…' : '查看更早的硬件对话'}}</text>
+    </view>
+    <view wx:for="{{messages}}" wx:key="msgKey" id="msg-{{index}}">
+      <view wx:if="{{item.role === 'time'}}" class="msg-time-divider">
+        <text class="msg-time-divider__text">{{item.timeLabel}}</text>
+      </view>
+      <view wx:elif="{{item.hardwareSegment}}" class="hardware-segment-card">
+        <view class="hardware-segment-card__header" hover-class="hardware-segment-card__header--pressed" bindtap="onHardwareSegmentToggle" data-segment-id="{{item.hardwareSegment.segmentId}}">
+          <view class="hardware-segment-card__mirror"></view>
+          <view class="hardware-segment-card__main">
+            <text class="hardware-segment-card__title">{{item.hardwareSegment.preview || item.hardwareSegment.title}}</text>
+            <view class="hardware-segment-card__meta">
+              <text>{{item.hardwareSegment.timeLabel}}</text>
+              <text> · {{item.hardwareSegment.roundLabel}}</text>
+            </view>
+          </view>
+          <text class="hardware-segment-card__action">{{item.hardwareSegment.expanded ? '收起' : '展开'}}</text>
+        </view>
+        <view wx:if="{{item.hardwareSegment.expanded && item.hardwareSegment.loading}}" class="hardware-history-more">加载对话中…</view>
+        <view wx:elif="{{item.hardwareSegment.expanded && item.hardwareSegment.more}}" class="hardware-history-more" bindtap="onHardwareSegmentMore" data-segment-id="{{item.hardwareSegment.segmentId}}">继续加载这一段对话</view>
+      </view>
+      <block wx:elif="{{item.role === 'hub_turn' && item.hubSummaryVariant === 'function-result'}}"></block>
+      <view
+        wx:elif="{{item.role === 'hub_turn'}}"
+        class="hub-turn-summary hub-turn-summary--{{item.hubSummaryVariant || 'conversation'}}"
+        bindtap="onHubTurnSummaryTap"
+        data-target="{{item.scrollTargetMsgKey}}"
+      >
+        <view class="hub-turn-summary__orb"><text>✦</text></view>
+        <view class="hub-turn-summary__main">
+          <text class="hub-turn-summary__eyebrow">{{item.hubSummaryVariant === 'function-result' ? '上一轮' : '镜端会话摘要'}}</text>
+          <text class="hub-turn-summary__text">{{item.content}}</text>
+        </view>
+        <text class="hub-turn-summary__action">{{item.hubSummaryVariant === 'function-result' ? '展开上一轮对话' : '展开'}}</text>
+      </view>
+
+      <view wx:elif="{{item.role === 'hub_card' && item.hubFunctionCard}}" class="hub-function-msg">
+        <view class="hub-card hub-card--{{item.hubFunctionCard.cardKind}} {{item.hubFunctionCard.failed ? 'hub-card--failed' : ''}} {{item.hubFunctionCard.actionPending ? 'hub-card--action-pending' : ''}}">
+          <text wx:if="{{item.hubFunctionCard.cardKind === 'info'}}" class="hub-card__eyebrow">信息卡 · 即时提示</text>
+          <text wx:elif="{{item.hubFunctionCard.cardKind === 'decision'}}" class="hub-card__eyebrow">决策卡 · 需要确认</text>
+          <text wx:elif="{{item.hubFunctionCard.cardKind === 'task'}}" class="hub-card__eyebrow">任务卡 · 后台处理中</text>
+          <text wx:else class="hub-card__eyebrow">结果卡 · 已完成</text>
+          <text class="hub-card__title">{{item.hubFunctionCard.title}}</text>
+          <text class="hub-card__body">{{item.hubFunctionCard.body}}</text>
+          <view wx:if="{{item.hubFunctionCard.cardKind === 'decision' && item.hubFunctionCard.options.length}}" class="hub-card__options">
+            <view
+              wx:for="{{item.hubFunctionCard.options}}"
+              wx:for-item="opt"
+              wx:for-index="optIdx"
+              wx:key="optIdx"
+              class="hub-card__option {{opt.optionId && opt.optionId === item.hubFunctionCard.selectedOptionId ? 'hub-card__option--selected' : ''}} {{item.hubFunctionCard.decisionStatus === 'done' ? 'hub-card__option--disabled' : ''}}"
+              catchtap="onHubDecisionOptionTap"
+              data-card-id="{{item.hubFunctionCard.cardId}}"
+              data-option-id="{{opt.optionId}}"
+              data-text="{{opt.sendText || opt.label}}"
+            >{{opt.label}}</view>
+          </view>
+          <view wx:if="{{item.hubFunctionCard.showProgress}}" class="hub-card__track">
+            <view class="hub-card__bar" style="width: {{item.hubFunctionCard.progress}}%;"></view>
+          </view>
+          <view class="hub-card__actions">
+            <view
+              wx:if="{{item.hubFunctionCard.secondaryLabel && !item.hubFunctionCard.actionPending}}"
+              class="hub-card__link"
+              catchtap="onHubFunctionCardSecondary"
+              data-kind="{{item.hubFunctionCard.sourceKind}}"
+              data-action="{{item.hubFunctionCard.secondaryAction}}"
+              data-msg-key="{{item.msgKey}}"
+              data-task-id="{{item.hubFunctionCard.taskId}}"
+              data-report-id="{{item.hubFunctionCard.reportId}}"
+            >{{item.hubFunctionCard.secondaryLabel}}</view>
+            <view
+              wx:if="{{item.hubFunctionCard.primaryLabel && !item.hubFunctionCard.actionPending}}"
+              class="hub-card__btn"
+              catchtap="onHubFunctionCardPrimary"
+              data-kind="{{item.hubFunctionCard.sourceKind}}"
+              data-action="{{item.hubFunctionCard.primaryAction}}"
+              data-msg-key="{{item.msgKey}}"
+              data-task-id="{{item.hubFunctionCard.taskId}}"
+              data-report-id="{{item.hubFunctionCard.reportId}}"
+            >{{item.hubFunctionCard.primaryLabel}}</view>
+            <view wx:if="{{item.hubFunctionCard.actionPending}}" class="hub-card__pending">
+              {{item.hubFunctionCard.actionPendingLabel}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view wx:elif="{{item.role === 'hub_result' && item.hubResultCard}}" class="hub-result-msg">
+        <view
+          wx:if="{{item.hubResultCollapsed}}"
+          class="hub-result-summary"
+          bindtap="onHubResultSummaryTap"
+          data-msg-key="{{item.msgKey}}"
+        >
+          <text class="hub-result-summary__eyebrow">上一轮 · 功能结果</text>
+          <text class="hub-result-summary__title">{{item.hubResultCard.title}}</text>
+          <text class="hub-result-summary__body">{{item.hubResultCard.body}}</text>
+          <text class="hub-result-summary__action">展开相关对话 ›</text>
+        </view>
+        <view wx:else class="hub-card hub-card--result">
+          <text class="hub-card__eyebrow">结果卡 · 已完成</text>
+          <text class="hub-card__title">{{item.hubResultCard.title}}</text>
+              <text class="hub-card__body">{{item.hubResultCard.sourceKind === 'deep-report' ? '深度报告生成完毕，点击查看' : item.hubResultCard.body}}</text>
+          <view wx:if="{{item.hubResultCard.options.length}}" class="hub-card__options">
+            <view wx:for="{{item.hubResultCard.options}}" wx:for-item="opt" wx:for-index="optIdx" wx:key="optIdx" class="hub-card__option">{{opt.label}}</view>
+          </view>
+          <view class="hub-card__actions">
+            <view
+              wx:if="{{item.hubResultCard.primaryLabel}}"
+              class="hub-card__btn"
+              catchtap="onHubFunctionCardPrimary"
+              data-kind="{{item.hubResultCard.sourceKind}}"
+              data-action="{{item.hubResultCard.primaryAction}}"
+              data-msg-key="{{item.msgKey}}"
+              data-task-id="{{item.hubResultCard.taskId}}"
+              data-report-id="{{item.hubResultCard.reportId}}"
+              data-result-id="{{item.hubResultCard.resultId}}"
+            >{{item.hubResultCard.primaryLabel}}</view>
+          </view>
+        </view>
+      </view>
+
+      <!-- AI 消息 -->
+      <view wx:elif="{{item.role === 'ai'}}" class="msg-ai {{fromHub ? 'msg-ai--hub' : ''}}">
+        <view wx:if="{{item.showThinking && !fromHub}}" class="thinking-toggle" bindtap="toggleThinking" data-idx="{{index}}">
+          <view class="thinking-toggle__left">
+            <text class="thinking-icon">◈</text>
+            <text class="thinking-text">显示思考过程</text>
+            <text class="thinking-chevron">{{item.thinkingOpen ? '∧' : '∨'}}</text>
+          </view>
+          <text class="speaker-btn">🔊</text>
+        </view>
+        <view
+          wx:if="{{fromHub && (item.showThinkingBubble || item.mirrorThinkingUi || (item.thinkingActive && !item.content))}}"
+          class="hub-organizing"
+        >
+          <view class="hub-organizing__dots">
+            <view class="hub-organizing__dot"></view>
+            <view class="hub-organizing__dot hub-organizing__dot--2"></view>
+            <view class="hub-organizing__dot hub-organizing__dot--3"></view>
+          </view>
+          <text class="hub-organizing__text">{{geniePreparingRequest ? '正在连接会话' : '正在整理回答'}}</text>
+          <text class="hub-organizing__hint">可继续说话</text>
+        </view>
+        <view wx:elif="{{fromHub}}" class="hub-ai-row">
+          <view wx:if="{{item.showAiAvatar !== false}}" class="hub-ai-mark">✦</view>
+          <view wx:else class="hub-ai-mark hub-ai-mark--spacer"></view>
+          <text class="hub-ai-text">{{item.content}}</text>
+        </view>
+        <!-- 魔镜思考气泡：等待 AI 回复期间（genieSending 开始到首包内容到达） -->
+        <view wx:elif="{{item.showThinkingBubble}}" class="thinking-bubble">
+          <text class="thinking-bubble__text">{{geniePreparingRequest ? '正在连接会话' : '魔镜正在思考'}}</text>
+          <view class="thinking-bubble__dots">
+            <text class="thinking-dot thinking-dot--1">·</text>
+            <text class="thinking-dot thinking-dot--2">·</text>
+            <text class="thinking-dot thinking-dot--3">·</text>
+          </view>
+        </view>
+        <view wx:else class="ai-bubble">
+          <!-- SSE 流中处于 <think> 块：显示思考中动画 -->
+          <block wx:if="{{item.thinkingActive}}">
+            <view class="ai-thinking-indicator">
+              <text class="ai-thinking-label">精灵思考中</text>
+              <view class="ai-thinking-dots">
+                <view class="ai-thinking-dot ai-thinking-dot--1"></view>
+                <view class="ai-thinking-dot ai-thinking-dot--2"></view>
+                <view class="ai-thinking-dot ai-thinking-dot--3"></view>
+              </view>
+            </view>
+          </block>
+          <block wx:elif="{{item.showImageSseLoading}}">
+            <view class="ai-bubble__loading-wrap">
+              <view class="ai-bubble__loading-dot"></view>
+              <text class="ai-bubble__loading-text">{{item.content}}</text>
+            </view>
+          </block>
+          <!-- Figma 1613:3964：魔镜正在思考 + ···（替代省略号占位） -->
+          <block wx:elif="{{item.mirrorThinkingUi}}">
+            <view class="ai-bubble__thinking-row">
+              <text class="ai-bubble__thinking-label">魔镜正在思考</text>
+              <view class="ai-bubble__thinking-dots">
+                <text class="ai-bubble__thinking-dot ai-bubble__thinking-dot--1">·</text>
+                <text class="ai-bubble__thinking-dot ai-bubble__thinking-dot--2">·</text>
+                <text class="ai-bubble__thinking-dot ai-bubble__thinking-dot--3">·</text>
+              </view>
+            </view>
+          </block>
+          <block wx:else>
+            <text class="ai-bubble__text">{{item.content}}</text>
+          </block>
+        </view>
+      </view>
+
+      <!-- 用户消息：默认与 d1abe42 前一致，msg-user 下直接 user-bubble，避免无失败条时多一层 flex 导致一字一行 -->
+      <!-- 仅失败态用 msg-user__row 排布「点击重试」（Figma 1613:3324） -->
+      <view wx:elif="{{item.role === 'user'}}" class="msg-user">
+        <view wx:if="{{fromHub && ud.hasImage(item)}}" class="photo-message">
+          <view class="photo-attachment {{item.photoCompact ? 'photo-attachment--compact' : ''}}">
+            <image class="photo-attachment__image" src="{{item.imageUrl}}"
+              mode="{{item.photoCompact ? 'aspectFill' : 'aspectFit'}}"
+              style="{{item.photoCompact ? '' : 'width:' + (photoSizes[item.imageUrl].width || 144) + 'px;height:' + (photoSizes[item.imageUrl].height || 180) + 'px;'}}"
+              bindload="onChatPhotoLoad" data-src="{{item.imageUrl}}"
+              catchtap="previewImage" show-menu-by-longpress="{{false}}" />
+            <view class="photo-attachment__meta">
+              <text wx:if="{{item.photoCompact}}" class="photo-attachment__title">照片</text>
+              <text wx:if="{{item.photoLabel && item.photoLabel !== '照片已发送' && item.photoLabel !== '处理完成'}}" class="photo-attachment__status">{{item.photoLabel}}</text>
+            </view>
+            <text class="photo-attachment__toggle" catchtap="toggleChatPhoto" data-msg-key="{{item.msgKey}}">{{item.photoCompact ? '展开' : '收起'}}</text>
+          </view>
+          <text wx:if="{{item.sendStatus === 'failed'}}" class="photo-attachment__retry" catchtap="onRetryUserMessage" data-msg-key="{{item.msgKey}}">发送失败 · 点击重试</text>
+          <view wx:if="{{ud.userText(item)}}" class="user-bubble photo-message__caption"><text>{{ud.userText(item)}}</text></view>
+        </view>
+        <view wx:elif="{{type === 'genie' && item.sendStatus === 'failed'}}" class="msg-user__row--failed">
+          <view
+            class="msg-user__fail"
+            catchtap="onRetryUserMessage"
+            data-msg-key="{{item.msgKey}}"
+          >
+            <view class="msg-user__fail-icon">
+              <text class="msg-user__fail-bang">!</text>
+            </view>
+            <text class="msg-user__fail-label">点击重试</text>
+          </view>
+          <view
+            class="user-bubble user-bubble--in-fail-row {{ud.hasImage(item) ? 'user-bubble--has-image' : ''}} user-bubble--failed"
+          >
+            <image
+              wx:if="{{ud.hasImage(item)}}"
+              class="user-bubble__image {{fromHub ? 'chat-photo' : ''}} {{fromHub && item.photoCompact ? 'chat-photo--compact' : ''}}"
+              src="{{item.imageUrl}}"
+              mode="{{fromHub ? 'aspectFit' : 'aspectFill'}}"
+              show-menu-by-longpress="{{false}}"
+              bindtap="previewImage"
+              data-src="{{item.imageUrl}}"
+            />
+            <view wx:if="{{item.imageProcess === 'recognizing'}}" class="user-bubble__image-mask {{fromHub ? 'chat-photo-mask' : ''}}">
+              <text class="user-bubble__image-mask-text">识别中</text>
+            </view>
+            <view wx:if="{{ud.hasImage(item) && ud.userText(item)}}" class="user-bubble__hline"></view>
+            <text wx:if="{{ud.userText(item)}}" class="user-bubble__text">{{ud.userText(item)}}</text>
+          </view>
+        </view>
+        <view
+          wx:else
+          class="user-bubble {{ud.hasImage(item) ? 'user-bubble--has-image' : ''}}"
+        >
+          <image
+            wx:if="{{ud.hasImage(item)}}"
+            class="user-bubble__image {{fromHub ? 'chat-photo' : ''}} {{fromHub && item.photoCompact ? 'chat-photo--compact' : ''}}"
+            src="{{item.imageUrl}}"
+            mode="{{fromHub ? 'aspectFit' : 'aspectFill'}}"
+            show-menu-by-longpress="{{false}}"
+            bindtap="previewImage"
+            data-src="{{item.imageUrl}}"
+          />
+          <view wx:if="{{item.imageProcess === 'recognizing' && !item.photoCompact}}" class="user-bubble__image-mask {{fromHub ? 'chat-photo-mask' : ''}}">
+            <text class="user-bubble__image-mask-text">识别中</text>
+          </view>
+          <view wx:if="{{fromHub && ud.hasImage(item)}}" class="chat-photo-actions">
+            <text class="chat-photo-actions__hint" catchtap="previewImage" data-src="{{item.imageUrl}}">{{item.photoLabel || '照片'}} · 查看原图</text>
+            <text class="chat-photo-actions__toggle" catchtap="toggleChatPhoto" data-msg-key="{{item.msgKey}}">{{item.photoCompact ? '展开' : '收起'}}</text>
+          </view>
+          <view wx:if="{{ud.hasImage(item) && ud.userText(item)}}" class="user-bubble__hline"></view>
+          <text wx:if="{{ud.userText(item)}}" class="user-bubble__text">{{ud.userText(item)}}</text>
+        </view>
+      </view>
+
+      <!-- 分析结果卡片（Figma：初步分析结果 + 指标行 + 精灵按钮） -->
+      <view wx:elif="{{item.role === 'analysis'}}" class="msg-analysis">
+        <view wx:if="{{item.imageUrl}}" class="analysis-photo">
+          <image class="analysis-photo__img" src="{{item.imageUrl}}" mode="aspectFill" />
+        </view>
+        <view wx:if="{{item.imageUrl}}" class="analysis-hline"></view>
+        <view class="ai-bubble">
+          <text class="ai-bubble__text">{{item.content}}</text>
+        </view>
+        <view class="analysis-card">
+          <text class="analysis-title">初步分析结果</text>
+          <text wx:if="{{item.cardIntro}}" class="analysis-intro">{{item.cardIntro}}</text>
+          <view class="analysis-rows">
+            <view class="analysis-row" wx:for="{{item.results}}" wx:for-item="r" wx:key="label">
+              <text class="analysis-label">{{r.label}}</text>
+              <text class="analysis-value" style="color: {{r.color}};">{{r.value}}</text>
+            </view>
+          </view>
+          <text class="analysis-advice">{{item.advice}}</text>
+          <view class="analysis-btn" bindtap="goReport">
+            <image class="analysis-btn__avatar" src="{{fairyAvatarSrc}}" mode="aspectFit" />
+            <text class="analysis-btn__label">唤醒深度报告</text>
+            <text class="analysis-btn__arrow">›</text>
+          </view>
+        </view>
+      </view>
+
+    </view>
+    <view
+      wx:if="{{messages.length > 0}}"
+      id="msg-list-tail-anchor"
+      class="msg-list-tail-gap"
+      style="height: {{msgListTailGapPx}}px;"
+    />
+  </scroll-view>
+
+  <!-- 底部输入栏 -->
+  <!-- bottom 由 JS 在键盘弹起/收起时动态写入；adjust-position=false 关闭微信自动上推，
+       防止整页被顶起导致顶部导航栏消失。 -->
+  <!-- 合并：上游 pendingImages + 语音条；本地 repair：魔镜思考提示 + onSendAction 转圈停止 -->
+  <view class="input-bar" style="bottom: {{keyboardBottom + hubBottomInsetPx}}px; padding-bottom: {{keyboardBottom > 0 ? 12 : (fromHub ? 8 : safeAreaBottom)}}px;">
+    <view
+      wx:if="{{fromHub && type === 'genie' && hubSuggestions.length}}"
+      class="hub-suggestions"
+    >
+      <view class="hub-suggestions__row">
+        <view
+          wx:for="{{hubSuggestions}}"
+          wx:key="*this"
+          class="hub-suggestions__chip"
+          data-text="{{item}}"
+          bindtap="onHubSuggestionTap"
+        >{{item}}</view>
+      </view>
+    </view>
+    <view wx:if="{{voiceRecording}}" class="voice-recording-tip">正在录音，松开发送</view>
+    <view
+      wx:if="{{type === 'genie' && !fromHub && !genieChatNeedLogin && genieAwaitingFirstVisibleToken}}"
+      class="genie-thinking-hint"
+    >
+      <text class="genie-thinking-hint__text">魔镜正在思考，暂时无法输入</text>
+    </view>
+    <!-- 查看完整报告入口（仅 report 模式） -->
+    <view wx:if="{{type === 'report'}}" class="view-full-report-btn" bindtap="goFullReport">
+      <image class="view-full-report-btn__icon" src="../../assets/icons/view-full-report-doc.svg" mode="aspectFit" />
+      <text class="view-full-report-btn__label">查看完整报告</text>
+      <image class="view-full-report-btn__arrow-img" src="../../assets/icons/view-full-report-chevron.svg" mode="aspectFit" />
+    </view>
+    <scroll-view
+      wx:if="{{type === 'genie' && !fromHub && !genieChatNeedLogin && generationProgressCards.length}}"
+      class="generation-progress-strip"
+      scroll-x
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <view class="generation-progress-strip__content">
+        <view
+          wx:for="{{generationProgressCards}}"
+          wx:key="kind"
+          class="generation-progress-hit"
+          data-kind="{{item.kind}}"
+          bindtap="onGenerationProgressTap"
+          hover-class="{{item.interactive ? 'generation-progress-hit--pressed' : 'none'}}"
+        >
+          <view class="generation-progress-pill generation-progress-pill--{{item.tone}}">
+            <view class="generation-progress-pill__ring">
+              <view class="generation-progress-pill__ring-dot"></view>
+            </view>
+            <view class="generation-progress-pill__body">
+              <text class="generation-progress-pill__label">{{item.label}}</text>
+              <view class="generation-progress-pill__track">
+                <view class="generation-progress-pill__bar" style="width: {{item.progress}}%;"></view>
+              </view>
+            </view>
+            <text wx:if="{{item.interactive}}" class="generation-progress-pill__chevron">›</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="input-card {{type === 'genie' ? 'input-card--genie' : ''}}">
+      <view wx:if="{{pendingImages.length > 0}}" class="pending-images">
+        <scroll-view class="pending-images__scroll" scroll-x>
+          <view class="pending-images__list">
+            <view wx:for="{{pendingImages}}" wx:key="*this" class="pending-thumb">
+              <image class="pending-thumb__img" src="{{item}}" mode="aspectFill" />
+              <view class="pending-thumb__del" catchtap="handleRemoveImage" data-index="{{index}}">
+                <text class="pending-thumb__del-x">×</text>
+              </view>
+            </view>
+          </view>
+        </scroll-view>
+        <!-- 粉线在缩略图与输入行之间，勿放在整块输入区顶上 -->
+        <view class="pending-images__divider"></view>
+      </view>
+      <view class="input-row">
+        <view
+          wx:if="{{(type === 'genie' && !genieChatNeedLogin) || type === 'report'}}"
+          bindtap="toggleAttach"
+          class="input-action-btn {{type === 'genie' && genieSending && !fromHub ? 'input-action-btn--disabled-genie' : ''}}"
+        >
+          <text wx:if="{{fromHub}}" class="hub-plus-glyph">＋</text>
+          <image
+            wx:else
+            class="input-plus-icon"
+            src="../../assets/icons/genie-input-plus-figma-80942.svg"
+            mode="aspectFit"
+          />
+        </view>
+        <view wx:else class="input-action-btn input-action-btn--ghost"></view>
+        <textarea
+          class="input-field"
+          placeholder="{{type === 'genie' && fromHub ? (genieChatNeedLogin ? '登录后即可对话' : placeholder) : (type === 'genie' && genieSending ? (geniePreparingRequest ? '正在连接会话，请稍候…' : (genieAwaitingFirstVisibleToken ? '魔镜正在思考，请稍候…' : '魔镜正在回复，请稍候…')) : (type === 'genie' && genieChatNeedLogin ? '登录后即可对话' : placeholder))}}"
+          placeholder-class="input-placeholder"
+          value="{{inputValue}}"
+          bindinput="onInput"
+          bindconfirm="onSend"
+          disabled="{{type === 'genie' && (genieChatNeedLogin || (genieSending && !fromHub))}}"
+          adjust-position="{{false}}"
+          bindfocus="onInputFocus"
+          bindblur="onInputBlur"
+          auto-height
+          show-confirm-bar="{{false}}"
+          cursor-spacing="12"
+        />
+        <view wx:if="{{(type === 'genie' && !genieChatNeedLogin) || type === 'report'}}">
+          <view
+            wx:if="{{type === 'genie' && genieSending}}"
+            class="input-send-btn input-send-btn--thinking input-send-btn--active"
+            catchtap="onSendAction"
+          >
+            <view class="input-send-btn__thinking-wrap">
+              <view class="input-send-btn__spinner"></view>
+              <view class="input-send-btn__stop"></view>
+            </view>
+          </view>
+          <!-- 激活态：依赖 inputCanSend（TS 侧 trim）；wxml 里勿用 inputValue.trim()，部分基础库不可靠 -->
+          <view
+            wx:else
+            class="input-send-btn {{inputCanSend ? 'input-send-btn--active' : 'input-send-btn--idle'}}"
+            bindtap="onSendAction"
+          >
+            <!-- 新手期 ui Figma 1:80873 同形箭头：无内容灰描边，有内容棕粉描边 -->
+            <image
+              wx:if="{{inputCanSend}}"
+              class="input-send-btn__arrow-img"
+              src="../../assets/icons/send-arrow-active-figma-80873.svg"
+              mode="aspectFit"
+            />
+            <image
+              wx:else
+              class="input-send-btn__arrow-img"
+              src="../../assets/icons/send-arrow-idle-figma-80873.svg"
+              mode="aspectFit"
+            />
+          </view>
+        </view>
+        <view wx:else class="input-action-btn input-action-btn--ghost"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 附件面板 -->
+  <view wx:if="{{showAttach}}" class="attach-mask" bindtap="closeAttach"></view>
+  <view
+    wx:if="{{showAttach}}"
+    class="attach-panel {{type === 'genie' && !fromHub && !genieChatNeedLogin && generationProgressCards.length ? 'attach-panel--with-generation-progress' : ''}}"
+    catchtap="onAttachPanelTap"
+  >
+    <view class="attach-item" bindtap="onCamera">
+      <image
+        class="attach-item__icon"
+        src="../../assets/icons/attach-camera-360-2116.svg"
+        mode="aspectFit"
+      />
+      <text>拍摄照片</text>
+    </view>
+    <view class="attach-item" bindtap="onAlbum">
+      <image
+        class="attach-item__icon"
+        src="../../assets/icons/attach-album-360-2122.svg"
+        mode="aspectFit"
+      />
+      <text>上传照片</text>
+    </view>
+  </view>
+
+  <!-- report 模式菜单 -->
+  <view wx:if="{{showMenu}}" class="menu-mask" bindtap="closeMenu"></view>
+  <view wx:if="{{showMenu}}" class="menu-popup">
+    <view class="menu-item" bindtap="goHistory">📋 查看历史报告</view>
+  </view>
+
+  <!-- Figma 360:3724 device 模式 — 设备列表弹窗 -->
+  <view wx:if="{{showDeviceList}}" class="device-sheet-mask" bindtap="closeDeviceList">
+    <view class="device-sheet__panel" catchtap="noopDeviceSheet">
+      <view class="device-sheet__header">
+        <text class="device-sheet__title">设备列表</text>
+        <view class="device-sheet__close" bindtap="closeDeviceList">
+          <text class="device-sheet__close-x">×</text>
+        </view>
+      </view>
+
+      <view
+        wx:for="{{deviceList}}"
+        wx:key="id"
+        class="device-card"
+        bindtap="goDeviceDetail"
+        data-name="{{item.name}}"
+        data-device-id="{{item.id}}"
+      >
+        <view class="device-card__top">
+          <view class="device-card__icon-ring">
+            <image class="device-card__spark" src="{{deviceSparkIcon}}" mode="aspectFit" />
+          </view>
+          <view class="device-card__title-row">
+            <text class="device-card__name">{{item.name}}</text>
+            <image
+              class="device-card__gear"
+              src="{{deviceGearIcon}}"
+              mode="aspectFit"
+              catchtap="goDeviceDetail"
+              data-name="{{item.name}}"
+              data-device-id="{{item.id}}"
+            />
+          </view>
+        </view>
+
+        <view wx:if="{{item.connected}}" class="device-card__bottom">
+          <view class="device-card__status device-card__status--on">
+            <view class="device-card__dot device-card__dot--on"></view>
+            <text class="device-card__status-text">已连接</text>
+          </view>
+        </view>
+
+        <view wx:else class="device-card__bottom device-card__bottom--split">
+          <view class="device-card__status device-card__status--off">
+            <view class="device-card__dot device-card__dot--off"></view>
+            <text class="device-card__status-text">未连接</text>
+          </view>
+          <view
+            class="device-card__connect"
+            catchtap="onDeviceConnect"
+            data-id="{{item.id}}"
+          >连接</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Figma 1190:1574 — 全屏预览：圆角相框包图 + 关闭在图片正下方居中 -->
+  <view wx:if="{{showImagePreview}}" class="img-preview">
+    <view class="img-preview__mask" bindtap="closeImagePreview"></view>
+    <view class="img-preview__column">
+      <view
+        class="img-preview__frame"
+        style="{{previewFrameStyle}}"
+        catchtap="onPreviewContentCatch"
+      >
+        <image
+          class="img-preview__img"
+          src="{{previewImageSrc}}"
+          style="{{previewImgStyle}}"
+          mode="aspectFit"
+          bindload="onPreviewImageLoad"
+          show-menu-by-longpress="{{false}}"
+        />
+      </view>
+      <view class="img-preview__close" catchtap="closeImagePreview">
+        <text class="img-preview__close-x">×</text>
+      </view>
+    </view>
+  </view>
+
+  <hub-tab-bar wx:if="{{fromHub && type === 'genie' && !isHubTab}}" selected="{{0}}" stay-on-agent="{{true}}" />
+
+  <login-sheet
+    visible="{{type === 'genie' && showLoginSheet}}"
+    bind:close="onLoginSheetMaskTap"
+    bind:success="onLoginSheetSuccess"
+    bind:phonelogin="goPhoneLoginFromSheet"
+    bind:agreement="goLoginAgreement"
+    bind:privacy="goLoginPrivacy"
+  />
+</view>

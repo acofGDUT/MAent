@@ -1,0 +1,6 @@
+<view class="chip {{severity === '重度' ? 'chip--heavy' : 'chip--light'}} {{isNew && severity !== '重度' ? 'chip--has-badge' : ''}}" bind:tap="onTap">
+  <view wx:if="{{isNew}}" class="chip__badge">
+    <text class="chip__badge-text">新</text>
+  </view>
+  <text class="chip__label">{{label}}</text>
+</view>

@@ -1,0 +1,128 @@
+<!--
+  全部产品 — Figma「护肤柜1.0」node 16:5549
+  https://www.figma.com/design/lXQFzqg3oeQhqCAtGV0gQN/%E6%8A%A4%E8%82%A4%E6%9F%9C1.0?node-id=16-5549
+-->
+<view class="page" style="padding-top: {{headerOffset}}px;">
+  <view class="nav-bar-wrap">
+    <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+      <view class="nav-left" bindtap="onBack" hover-class="none">
+        <image
+          class="nav-back-icon"
+          src="/assets/images/skincare-cabinet/product_list_nav_back.svg"
+          mode="aspectFit"
+        />
+      </view>
+      <view class="nav-center">
+        <image
+          class="nav-grid-icon"
+          src="/assets/images/skincare-cabinet/product_list_nav_grid.svg"
+          mode="aspectFit"
+        />
+        <text class="nav-title">{{scope === 'researched_not_recorded' ? '待入柜产品' : '全部产品'}}</text>
+        <view class="nav-count-pill">
+          <text class="nav-count-text">{{totalCount}}</text>
+        </view>
+      </view>
+      <view class="nav-right" />
+    </view>
+  </view>
+
+  <scroll-view
+    class="page-body"
+    scroll-y
+    enhanced
+    show-scrollbar="{{false}}"
+    bindscrolltolower="onReachBottom"
+    style="height: calc(100vh - {{headerOffset}}px);"
+  >
+    <scroll-view wx:if="{{scope === 'in_cabinet'}}" class="category-bar" scroll-x enhanced show-scrollbar="{{false}}">
+      <view
+        class="category-chip {{activeCategory === '' ? 'category-chip--active' : ''}}"
+        bindtap="onCategoryAllTap"
+      >
+        <text>全部</text>
+      </view>
+      <view
+        wx:for="{{categories}}"
+        wx:key="category"
+        class="category-chip {{activeCategory === item.category ? 'category-chip--active' : ''}}"
+        data-category="{{item.category}}"
+        bindtap="onCategoryTap"
+      >
+        <text>{{item.category}}</text>
+      </view>
+    </scroll-view>
+
+    <view class="product-grid" wx:if="{{products.length > 0}}">
+      <product-card
+        wx:for="{{sortedProducts}}"
+        wx:key="id"
+        product="{{item}}"
+        compact="{{true}}"
+        product-list="{{true}}"
+        selectable-mode="{{selectableMode && scope === 'in_cabinet'}}"
+        selected="{{selectedIdMap[item.id]}}"
+        finished-date-text="{{finishedDateMap[item.id] || ''}}"
+        bindtap="onProductTap"
+        bind:longpress="onProductLongPress"
+        bind:toggleselect="onToggleSelect"
+      />
+    </view>
+
+    <view class="empty" wx:elif="{{!loading}}">
+      <text>{{scope === 'researched_not_recorded' ? '暂无待入柜产品' : '还没有产品，去拍照录入吧'}}</text>
+    </view>
+
+    <view class="loading-more" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+
+    <view class="scroll-bottom-spacer {{selectableMode ? 'scroll-bottom-spacer--batch' : ''}}" />
+  </scroll-view>
+
+<!--
+  批量操作底栏 — Figma node 16:7928
+  https://www.figma.com/design/lXQFzqg3oeQhqCAtGV0gQN/%E6%8A%A4%E8%82%A4%E6%9F%9C1.0?node-id=16-7928
+-->
+  <view class="batch-bar" wx:if="{{selectableMode && scope === 'in_cabinet'}}">
+    <view class="batch-cancel-chip" bindtap="onExitSelectableMode" hover-class="none">
+      <image
+        class="batch-cancel-icon"
+        src="/assets/images/skincare-cabinet/batch-bar-cancel-icon.svg"
+        mode="aspectFit"
+      />
+    </view>
+    <view class="batch-status">
+      <text class="batch-status-txt">长按选择 · 已选 </text>
+      <text class="batch-status-num">{{selectedCount}}</text>
+      <text class="batch-status-txt"> 件</text>
+    </view>
+    <view class="batch-actions">
+      <view class="batch-pill batch-pill--finish" bindtap="onBatchMarkFinished" hover-class="none">
+        <image
+          class="batch-pill-icon"
+          src="/assets/images/skincare-cabinet/batch-bar-mark-finished-icon.svg"
+          mode="aspectFit"
+        />
+        <text class="batch-pill-txt batch-pill-txt--finish">标记用完</text>
+      </view>
+      <view class="batch-pill batch-pill--delete" bindtap="onBatchDelete" hover-class="none">
+        <image
+          class="batch-pill-icon"
+          src="/assets/images/skincare-cabinet/batch-bar-delete-icon.svg"
+          mode="aspectFit"
+        />
+        <text class="batch-pill-txt batch-pill-txt--delete">删除</text>
+      </view>
+    </view>
+  </view>
+
+  <product-detail-modal
+    id="product-detail-modal"
+    visible="{{productDetailModalVisible}}"
+    product-id="{{productDetailModalProductId}}"
+    allow-cabinet-confirm="{{scope === 'researched_not_recorded'}}"
+    bind:close="onProductDetailModalClose"
+    bind:updated="onProductDetailUpdated"
+  />
+</view>

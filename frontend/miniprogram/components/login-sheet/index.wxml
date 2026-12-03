@@ -1,0 +1,44 @@
+<view wx:if="{{visible}}" class="login-sheet-root">
+  <view class="login-sheet-mask" catchtouchmove="stopTap" bindtap="onMaskTap" />
+  <view class="login-sheet-card" catchtap="stopTap">
+    <view class="login-sheet__symbol">
+      <view class="login-sheet__diamond" />
+    </view>
+    <text class="login-sheet__brand">先保存你的肌肤记录</text>
+    <text class="login-sheet__desc">登录后，魔镜可以持续记住每次检测与变化</text>
+
+    <view class="login-sheet__btn login-sheet__btn--wechat">
+      <text class="login-sheet__btn-label">一键快捷登录</text>
+      <button
+        class="login-sheet__phone-btn"
+        hover-class="none"
+        open-type="{{isAgreed ? 'getPhoneNumber' : ''}}"
+        bindtap="onQuickLoginTap"
+        bindgetphonenumber="handleGetPhoneNumber"
+      />
+    </view>
+
+    <view
+      class="login-sheet__btn login-sheet__btn--outline"
+      hover-class="login-sheet__btn--press"
+      bindtap="onPhoneLoginTap"
+    >
+      <text class="login-sheet__btn-label">手机号登录</text>
+    </view>
+
+    <view class="login-sheet__agree">
+      <view
+        class="login-sheet__check {{isAgreed ? 'login-sheet__check--on' : ''}}"
+        bindtap="onToggleAgreed"
+      >
+        <text wx:if="{{isAgreed}}" class="login-sheet__check-mark">✓</text>
+      </view>
+      <view class="login-sheet__agree-text">
+        <text class="login-sheet__agree-plain">我已阅读并同意</text>
+        <text class="login-sheet__agree-link" catchtap="onAgreementTap">《用户协议》</text>
+        <text class="login-sheet__agree-plain">和</text>
+        <text class="login-sheet__agree-link" catchtap="onPrivacyTap">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+</view>

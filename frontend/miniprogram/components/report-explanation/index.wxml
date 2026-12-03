@@ -1,0 +1,26 @@
+<view class="report-exp-card magic-card">
+  <view class="card-corner card-corner-tl">✦</view>
+  <view class="card-corner card-corner-tr">✦</view>
+  <view class="card-corner card-corner-bl">✦</view>
+  <view class="card-corner card-corner-br">✦</view>
+
+  <view class="card-inner">
+    <view class="section-title">
+      <view class="section-title-icon"></view>
+      <text class="section-title-text">{{title}}</text>
+    </view>
+
+    <view class="exp-items">
+      <view class="exp-item" wx:for="{{items}}" wx:key="index">
+        <view class="exp-item-header">
+          <text class="exp-item-name">{{item.name}}</text>
+          <view class="exp-item-status status-badge status-badge--{{item.statusType}}" wx:if="{{item.status}}">
+            <text class="status-badge-text">{{item.status}}</text>
+          </view>
+        </view>
+        <text class="exp-item-metric" wx:if="{{item.metric}}">核心指标：{{item.metric}}</text>
+        <text class="exp-item-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+</view>

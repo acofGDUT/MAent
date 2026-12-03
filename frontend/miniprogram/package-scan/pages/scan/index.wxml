@@ -1,0 +1,105 @@
+<!-- 应用内取景：camera mode=scanCode 全屏实时预览；勿在 onReady 调 wx.scanCode，否则会进系统黑底扫一扫 -->
+<view class="page scan-page">
+  <camera
+    class="scan-page__camera"
+    mode="scanCode"
+    device-position="back"
+    flash="{{cameraFlash}}"
+    bindscancode="onCameraScanCode"
+    binderror="onCameraError"
+  />
+  <view class="scan-page__grid-overlay" />
+
+  <!-- 顶栏：背景渐变 + 标题用普通 view，仅关闭按钮保留 cover-view（需要触摸） -->
+  <view class="scan-page__nav" style="padding-top: {{statusBarHeight}}px;"></view>
+  <view class="scan-page__nav-title" style="padding-top: {{statusBarHeight + 6}}px;">
+    <text class="scan-page__nav-title-text">扫一扫</text>
+  </view>
+  <cover-view style="position: absolute; top: 0; left: 0; z-index: 130; padding-top: {{statusBarHeight}}px;">
+    <cover-view class="scan-page__nav-close" bindtap="onClose">
+      <cover-image
+        src="/assets/icons/camera-close.png"
+        mode="aspectFit"
+        style="width: 24px; height: 24px;"
+        binderror="onScanCloseIconError"
+      />
+    </cover-view>
+  </cover-view>
+
+  <!-- 扫描区域（取景框叠在实时画面上） -->
+  <view class="scan-page__frame-area">
+
+    <!-- 扫描框：点击区域触发识别动画 -->
+    <view class="scan-frame" bindtap="onTapScanFrame">
+      <!-- 左上 -->
+      <view class="scan-frame__corner scan-frame__corner--tl"></view>
+      <!-- 右上 -->
+      <view class="scan-frame__corner scan-frame__corner--tr"></view>
+      <!-- 左下 -->
+      <view class="scan-frame__corner scan-frame__corner--bl"></view>
+      <!-- 右下 -->
+      <view class="scan-frame__corner scan-frame__corner--br"></view>
+
+      <!-- 扫描线 -->
+      <view class="scan-line {{frameAnimating ? 'scan-line--active' : ''}}"></view>
+      <view class="scan-frame__indicator {{frameAnimating ? 'scan-frame__indicator--show' : ''}}">
+        <view class="scan-frame__dot"></view>
+        <text class="scan-frame__indicator-text">识别中...</text>
+      </view>
+    </view>
+
+    <!-- 引导文案 -->
+    <view class="scan-page__hint">
+      <text class="scan-page__hint-line">将二维码/条形码放入框内</text>
+      <text class="scan-page__hint-line">就可以扫描连接魔镜啦～</text>
+    </view>
+  </view>
+  <cover-view class="scan-page__frame-hit" bindtap="onTapScanFrame"></cover-view>
+
+  <!-- 底部操作栏：仅保留相册 + 闪光灯 -->
+  <cover-view class="scan-page__toolbar">
+    <cover-view class="scan-page__tool-item" bindtap="onAlbum" style="display: flex; flex-direction: column; align-items: center;">
+      <cover-view class="scan-page__tool-album">
+        <cover-image
+          src="/assets/icons/camera-album.png"
+          mode="aspectFit"
+          style="width: 22px; height: 18px;"
+          binderror="onAlbumIconError"
+        />
+      </cover-view>
+    </cover-view>
+    <!-- 与左侧相册完全一致：外层勿对 cover-view 设 opacity（真机上会导致 cover-image 不绘制） -->
+    <cover-view class="scan-page__tool-item" bindtap="toggleFlash" style="display: flex; flex-direction: column; align-items: center;">
+      <cover-view class="scan-page__tool-album">
+        <!-- 勿用 src 三元切换：真机 cover-image 常不刷新；两图 + wx:if 均为静态路径 -->
+        <cover-image
+          wx:if="{{flashOn}}"
+          src="/assets/icons/scan-flash-on-figma.png"
+          mode="aspectFit"
+          style="width: 22px; height: 22px;"
+          binderror="onFlashIconError"
+        />
+        <cover-image
+          wx:else
+          src="/assets/icons/scan-flash-figma.png"
+          mode="aspectFit"
+          style="width: 22px; height: 22px;"
+          binderror="onFlashIconError"
+        />
+      </cover-view>
+    </cover-view>
+  </cover-view>
+
+  <!-- 底部文字：普通 view+text（跟随 hint 实现方式） -->
+  <view class="scan-page__tool-labels">
+    <view class="scan-page__tool-label-item">
+      <text class="scan-page__tool-label-text">相册</text>
+    </view>
+    <view class="scan-page__tool-label-item">
+      <text class="scan-page__tool-label-text">闪光灯</text>
+    </view>
+  </view>
+
+  <!-- 相册选图后 canvas2d 读像素给 jsQR；移出屏外，避免遮挡取景 -->
+  <canvas type="2d" id="albumQrCanvas" class="scan-page__hidden-canvas"></canvas>
+</view>

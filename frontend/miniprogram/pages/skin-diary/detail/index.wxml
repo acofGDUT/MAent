@@ -1,0 +1,97 @@
+<view class="detail-page" style="--accent: {{accent}}; --soft: {{soft}};">
+  <view class="detail-page__safe-area" style="height: {{statusBarHeight}}px;" />
+
+  <view class="detail-page__header">
+    <view class="detail-page__back" bind:tap="onBack" aria-label="返回"><text>‹</text></view>
+    <view class="detail-page__header-copy">
+      <text class="detail-page__title">今日肌肤结果</text>
+      <text class="detail-page__subtitle">{{detectionMeta}}</text>
+    </view>
+    <view class="detail-page__header-mark"><text>✦</text></view>
+  </view>
+
+  <view wx:if="{{viewState === 'loading'}}" class="detail-page__state">
+    <view class="detail-page__loading-mark" />
+    <text class="detail-page__state-title">正在整理本次检测结果</text>
+  </view>
+
+  <view wx:elif="{{viewState === 'error'}}" class="detail-page__state">
+    <text class="detail-page__state-title">暂时无法加载检测结果</text>
+    <text class="detail-page__state-desc">{{errorMessage}}</text>
+    <view class="detail-page__retry" bind:tap="onRetry"><text>重新加载</text></view>
+  </view>
+
+  <view wx:elif="{{record}}" class="detail-page__content">
+    <view class="detail-page__conclusion">
+      <text class="detail-page__eyebrow">一句话结论 · 日常护理</text>
+      <text class="detail-page__state-label">{{record.stateLabel}}</text>
+      <text class="detail-page__summary">{{record.summary}}</text>
+      <view class="detail-page__orb detail-page__orb--large" />
+      <view class="detail-page__orb detail-page__orb--small" />
+    </view>
+
+    <view wx:if="{{metrics.length}}" class="detail-page__metrics">
+      <view wx:for="{{metrics}}" wx:key="label" class="detail-page__metric">
+        <text class="detail-page__metric-label">{{item.label}}</text>
+        <text class="detail-page__metric-desc">{{item.description}}</text>
+      </view>
+    </view>
+
+    <view class="detail-page__section detail-page__insight-card">
+      <text class="detail-page__section-title">值得知道的3件事</text>
+      <view wx:for="{{insights}}" wx:key="order" class="detail-page__insight">
+        <text class="detail-page__insight-order">{{item.order}}</text>
+        <view class="detail-page__insight-copy">
+          <text class="detail-page__insight-title">{{item.title}}</text>
+          <text class="detail-page__insight-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{issues.length}}" class="detail-page__issues">
+      <text class="detail-page__issues-title">本次具体问题</text>
+      <view wx:for="{{issues}}" wx:key="label" class="detail-page__issue-card">
+        <text class="detail-page__issue-name">{{index + 1 < 10 ? '0' + (index + 1) : index + 1}}. {{item.label}}</text>
+        <view class="detail-page__issue-body">
+          <view
+            wx:if="{{item.imageUrl}}"
+            class="detail-page__issue-image-wrap"
+            catch:tap="onIssueImageTap"
+            data-images="{{item.imageUrls}}"
+            data-label="{{item.label}}"
+            aria-role="button"
+            aria-label="查看{{item.label}}切片大图"
+          >
+            <image class="detail-page__issue-image" src="{{item.imageUrl}}" mode="aspectFill" />
+          </view>
+          <view wx:else class="detail-page__issue-image detail-page__issue-image--placeholder" />
+          <view class="detail-page__issue-copy">
+            <text class="detail-page__issue-heading">问题解析</text>
+            <text class="detail-page__issue-text">{{item.analysis}}</text>
+            <text class="detail-page__issue-heading detail-page__issue-heading--care">护理建议</text>
+            <text class="detail-page__issue-text">{{item.suggestion}}</text>
+    </view>
+  </view>
+
+  <image-preview
+    wx:if="{{showImagePreview}}"
+    images="{{previewImages}}"
+    current="{{previewCurrent}}"
+    captions="{{previewCaptions}}"
+    caption-texts="{{previewCaptionTexts}}"
+    bind:close="onPreviewClose"
+    bind:change="onPreviewChange"
+  />
+</view>
+    </view>
+
+    <view wx:if="{{hasSteps}}" class="detail-page__plan-sync">
+      <text class="detail-page__plan-sync-title">方案已同步调整</text>
+      <text class="detail-page__plan-sync-desc">本次检测结果已同步至护理方案，可进入任务页查看当前步骤。</text>
+    </view>
+    <view wx:if="{{hasSteps}}" class="detail-page__primary-task" bind:tap="onPrimaryTaskTap">
+      <text>{{primaryTaskLabel}}</text>
+    </view>
+  </view>
+
+</view>

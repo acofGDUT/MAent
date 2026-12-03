@@ -1,0 +1,128 @@
+.skin-signal-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 36rpx;
+  box-shadow: 0 16rpx 44rpx rgba(66, 40, 56, 0.045);
+}
+
+.card-inner {
+  padding: 36rpx 34rpx 28rpx;
+}
+
+.section-title-text {
+  display: block;
+  color: #1f1b1e;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 50rpx;
+  margin-bottom: 28rpx;
+}
+
+.signal-face-row {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 20rpx;
+  margin-bottom: 28rpx;
+}
+
+.face-frame {
+  width: 248rpx;
+  height: 368rpx;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.signal-face-image {
+  width: 100%;
+  height: 100%;
+}
+
+.face-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.face-col-label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4rpx;
+  padding: 18rpx 22rpx;
+  border-radius: 20rpx;
+  background: #f9f3f5;
+  flex: 1;
+}
+
+.face-label-area {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #2c2a2b;
+  line-height: 34rpx;
+}
+
+.face-label-conditions {
+  font-size: 22rpx;
+  color: #8f8a8c;
+  line-height: 32rpx;
+  word-break: break-all;
+}
+
+.signal-info-card {
+  background: #f8edf1;
+  border-radius: 28rpx;
+  padding: 28rpx 26rpx;
+  margin-bottom: 8rpx;
+}
+
+.signal-info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.signal-info-text {
+  font-size: 24rpx;
+  color: #7a5d6a;
+  line-height: 40rpx;
+}
+
+.signal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.signal-tag {
+  background: #c08fa1;
+  border-radius: 16rpx;
+  padding: 12rpx 24rpx;
+}
+
+.signal-tag-text {
+  font-size: 22rpx;
+  color: #fff;
+  line-height: 30rpx;
+  white-space: nowrap;
+}
+
+.signal-footer-text {
+  font-size: 22rpx;
+  color: #7a5d6a;
+  line-height: 36rpx;
+}
+
+.signal-view-btn {
+  padding: 18rpx 0 4rpx;
+}
+
+.signal-view-btn-text {
+  font-size: 24rpx;
+  font-weight: 500;
+  color: #b0768d;
+}

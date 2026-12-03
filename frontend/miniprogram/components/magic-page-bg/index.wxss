@@ -1,0 +1,48 @@
+.magic-bg-wrap {
+  position: relative;
+  min-height: 100vh;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.magic-bg-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* 左右装饰星点列 */
+.star-col {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star-col--left {
+  left: 4rpx;
+  align-items: flex-start;
+}
+
+.star-col--right {
+  right: 4rpx;
+  align-items: flex-end;
+}
+
+.star {
+  color: #d4b06a;
+  line-height: 1;
+}
+
+.star--sm {
+  font-size: 20rpx;
+  opacity: 0.25;
+}
+
+.star--xs {
+  font-size: 14rpx;
+  opacity: 0.18;
+}

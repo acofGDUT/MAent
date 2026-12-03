@@ -1,0 +1,296 @@
+<view class="decode-page">
+
+  <image-viewer
+    visible="{{imageViewerVisible}}"
+    images="{{imageViewerImages}}"
+    current-index="{{imageViewerIndex}}"
+    description="{{imageViewerDesc}}"
+    location-tabs="{{imageViewerLocationTabs}}"
+    bindclose="handleImageViewerClose"
+    bindindexchange="handleImageViewerIndexChange"
+  />
+
+  <!-- 开场引导 -->
+  <view class="decode-intro">
+    <view class="decode-intro-bar" />
+    <text class="decode-intro-text">{{bannerText}}</text>
+  </view>
+
+  <!-- 成因分段：外源 / 内源 / 混合 -->
+  <view class="cause-segment">
+    <view
+      class="cause-segment-item {{activeSignalTab === item.key ? 'cause-segment-item--active' : ''}}"
+      wx:for="{{signalTabs}}"
+      wx:key="key"
+      wx:for-item="item"
+      bindtap="handleSignalTabTap"
+      data-key="{{item.key}}"
+    >
+      <text class="cause-segment-label {{activeSignalTab === item.key ? 'cause-segment-label--active' : ''}}">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 当前成因说明卡 -->
+  <view class="cause-card" wx:if="{{activeTabMeta}}">
+    <text class="cause-card-title">{{activeTabMeta.label}}</text>
+    <text class="cause-card-desc">{{activeTabMeta.desc}}</text>
+    <text class="cause-card-examples" wx:if="{{activeTabMeta.examples}}">{{activeTabMeta.examples}}</text>
+    <view class="cause-signal-tags" wx:if="{{activeTabMeta.signalTags && activeTabMeta.signalTags.length > 0}}">
+      <view
+        class="cause-signal-tag {{tag.id === activeSignalId ? 'cause-signal-tag--active' : ''}}"
+        wx:for="{{activeTabMeta.signalTags}}"
+        wx:key="id"
+        wx:for-item="tag"
+        bindtap="handleSignalTagTap"
+        data-signal-id="{{tag.id}}"
+        data-tab-key="{{activeTabMeta.key}}"
+      >
+        <text class="cause-signal-tag-text {{tag.id === activeSignalId ? 'cause-signal-tag-text--active' : ''}}">{{tag.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 信号详情：顶栏 pill（多信号时） -->
+  <block wx:for="{{viewSignals}}" wx:key="id" wx:for-item="signal" wx:for-index="sIdx">
+    <view class="signal-block" wx:if="{{signal.type === activeSignalTab && (!activeSignalId || signal.id === activeSignalId)}}">
+
+      <view class="signal-title-row">
+        <view class="signal-title-bar" />
+        <text class="signal-name">{{signal.name}}</text>
+        <text class="signal-location">{{signal.locationText}}</text>
+      </view>
+
+      <!-- 显像分析 + 成因解读 -->
+      <view class="decode-card">
+        <view class="section-head">
+          <text class="section-head-text">显像分析</text>
+        </view>
+
+        <view class="image-area">
+          <swiper
+            class="image-swiper"
+            circular="{{false}}"
+            current="{{signal.currentImageIndex}}"
+            bindchange="handleImageSwipe"
+            data-signal-index="{{sIdx}}"
+          >
+            <swiper-item wx:for="{{signal.images}}" wx:key="index" wx:for-item="img">
+              <view
+                class="image-slide"
+                bindtap="handleImageViewerOpen"
+                data-signal-index="{{sIdx}}"
+              >
+                <image class="signal-image" src="{{img.url}}" mode="aspectFill" />
+                <view wx:if="{{img.label}}" class="image-label-bar">
+                  <text class="image-label-text">{{img.label}}</text>
+                </view>
+              </view>
+            </swiper-item>
+          </swiper>
+          <view class="image-gradient" />
+          <view class="image-expand-btn" bindtap="handleImageViewerOpen" data-signal-index="{{sIdx}}">
+            <text class="image-expand-icon">⊕</text>
+          </view>
+          <view class="image-pagination" wx:if="{{signal.images.length > 1}}">
+            <view
+              class="pagination-dot {{signal.currentImageIndex === imgIdx ? 'pagination-dot--active' : ''}}"
+              wx:for="{{signal.images}}"
+              wx:key="index"
+              wx:for-item="img"
+              wx:for-index="imgIdx"
+            />
+          </view>
+        </view>
+
+        <view class="summary-block">
+          <text class="summary-text">{{signal.aiAnalysis}}</text>
+        </view>
+
+        <view
+          class="collapse-toggle"
+          bindtap="handleAiDetailToggle"
+          data-signal-index="{{sIdx}}"
+        >
+          <text class="collapse-text">{{signal.isAiDetailExpanded ? '收起深层破译' : '展开深层破译'}}</text>
+          <text class="collapse-caret">{{signal.isAiDetailExpanded ? '^' : 'v'}}</text>
+        </view>
+
+        <view class="detail-block" wx:if="{{signal.isAiDetailExpanded}}">
+          <text class="detail-label">AI 专业检测说明</text>
+          <text class="detail-text">{{signal.aiLevelDetail}}</text>
+        </view>
+
+        <view class="section-head section-head--spaced">
+          <text class="section-head-text">成因解读</text>
+        </view>
+
+        <view class="medicine-segment">
+          <view
+            class="medicine-segment-item {{signal.activeMedicineTab === 'western' ? 'medicine-segment-item--active' : ''}}"
+            bindtap="handleMedicinTabTap"
+            data-signal-index="{{sIdx}}"
+            data-tab="western"
+          >
+            <text>西医解析</text>
+          </view>
+          <view
+            class="medicine-segment-item {{signal.activeMedicineTab === 'tcm' ? 'medicine-segment-item--active' : ''}}"
+            bindtap="handleMedicinTabTap"
+            data-signal-index="{{sIdx}}"
+            data-tab="tcm"
+          >
+            <text>中医解析</text>
+          </view>
+        </view>
+
+        <view class="summary-block">
+          <text class="summary-text" wx:if="{{signal.activeMedicineTab === 'western'}}">{{signal.westernMedicine}}</text>
+          <text class="summary-text" wx:if="{{signal.activeMedicineTab === 'tcm'}}">{{signal.tcmMedicine}}</text>
+        </view>
+
+        <view
+          class="collapse-toggle"
+          bindtap="handleMedicineDetailToggle"
+          data-signal-index="{{sIdx}}"
+        >
+          <text class="collapse-text">{{signal.isMedicineDetailExpanded ? '收起深层解读' : '展开深层解读'}}</text>
+          <text class="collapse-caret">{{signal.isMedicineDetailExpanded ? '^' : 'v'}}</text>
+        </view>
+
+        <view class="detail-block" wx:if="{{signal.isMedicineDetailExpanded}}">
+          <text class="detail-text" wx:if="{{signal.activeMedicineTab === 'western' && signal.westernMedicineDetail}}">{{signal.westernMedicineDetail}}</text>
+          <text class="detail-text" wx:if="{{signal.activeMedicineTab === 'tcm' && signal.tcmMedicineDetail}}">{{signal.tcmMedicineDetail}}</text>
+          <text class="detail-text" wx:if="{{!(signal.activeMedicineTab === 'western' && signal.westernMedicineDetail) && !(signal.activeMedicineTab === 'tcm' && signal.tcmMedicineDetail)}}">{{signal.medicineDetail}}</text>
+        </view>
+      </view>
+
+      <!-- 配方推荐 -->
+      <view class="decode-card">
+        <view class="section-head">
+          <text class="section-head-text">配方推荐</text>
+        </view>
+
+        <view class="medicine-segment medicine-segment--spaced">
+          <view
+            class="medicine-segment-item {{signal.activeFormulaTab === 'western' ? 'medicine-segment-item--active' : ''}}"
+            bindtap="handleFormulaTabTap"
+            data-signal-index="{{sIdx}}"
+            data-tab="western"
+          >
+            <text>西医解析</text>
+          </view>
+          <view
+            class="medicine-segment-item {{signal.activeFormulaTab === 'tcm' ? 'medicine-segment-item--active' : ''}}"
+            bindtap="handleFormulaTabTap"
+            data-signal-index="{{sIdx}}"
+            data-tab="tcm"
+          >
+            <text>中医解析</text>
+          </view>
+        </view>
+
+        <view wx:if="{{signal.activeFormulaTab === 'western'}}">
+          <view
+            class="recipe-step"
+            wx:for="{{signal.formula.western}}"
+            wx:key="name"
+            wx:for-item="step"
+            wx:for-index="stepIdx"
+          >
+            <view class="recipe-step-body">
+              <view class="recipe-num">
+                <text class="recipe-num-text">{{stepIdx + 1}}</text>
+              </view>
+              <view class="recipe-content">
+                <view class="recipe-header">
+                  <text class="recipe-name">{{step.name}}</text>
+                  <text class="recipe-freq">{{step.frequency}}</text>
+                </view>
+                <view class="recipe-step-text-wrap">
+                  <text class="recipe-step-label">使用步骤：</text>
+                  <text class="recipe-step-text">{{step.step}}</text>
+                </view>
+              </view>
+            </view>
+            <view
+              class="recipe-toggle"
+              bindtap="handleFormulaDetailToggle"
+              data-signal-index="{{sIdx}}"
+              data-formula-type="western"
+              data-step-index="{{stepIdx}}"
+            >
+              <text class="recipe-toggle-text">{{step.isDetailExpanded ? '收起详细说明' : '展开详细说明'}}</text>
+              <text class="recipe-toggle-caret">{{step.isDetailExpanded ? '^' : 'v'}}</text>
+            </view>
+            <view class="recipe-detail" wx:if="{{step.isDetailExpanded}}">
+              <text class="recipe-detail-text">{{step.detail}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view wx:if="{{signal.activeFormulaTab === 'tcm'}}">
+          <view
+            class="recipe-step"
+            wx:for="{{signal.formula.tcm}}"
+            wx:key="name"
+            wx:for-item="step"
+            wx:for-index="stepIdx"
+          >
+            <view class="recipe-step-body">
+              <view class="recipe-num">
+                <text class="recipe-num-text">{{stepIdx + 1}}</text>
+              </view>
+              <view class="recipe-content">
+                <view class="recipe-header">
+                  <text class="recipe-name">{{step.name}}</text>
+                  <text class="recipe-freq">{{step.frequency}}</text>
+                </view>
+                <view class="recipe-step-text-wrap">
+                  <text class="recipe-step-label">使用步骤：</text>
+                  <text class="recipe-step-text">{{step.step}}</text>
+                </view>
+              </view>
+            </view>
+            <view
+              class="recipe-toggle"
+              bindtap="handleFormulaDetailToggle"
+              data-signal-index="{{sIdx}}"
+              data-formula-type="tcm"
+              data-step-index="{{stepIdx}}"
+            >
+              <text class="recipe-toggle-text">{{step.isDetailExpanded ? '收起详细说明' : '展开详细说明'}}</text>
+              <text class="recipe-toggle-caret">{{step.isDetailExpanded ? '^' : 'v'}}</text>
+            </view>
+            <view class="recipe-detail" wx:if="{{step.isDetailExpanded}}">
+              <text class="recipe-detail-text">{{step.detail}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 专业依据（常显） -->
+      <view class="references-plain" wx:if="{{(signal.references.western && signal.references.western.length) || (signal.references.tcm && signal.references.tcm.length)}}">
+        <text class="references-plain-title">专业依据 · 循证参考资料</text>
+        <block wx:for="{{signal.references.western}}" wx:key="index" wx:for-item="ref">
+          <text class="references-plain-item">{{ref.title}}</text>
+        </block>
+        <block wx:for="{{signal.references.tcm}}" wx:key="index" wx:for-item="ref">
+          <text class="references-plain-item">{{ref.title}}</text>
+        </block>
+      </view>
+
+    </view>
+  </block>
+
+  <view class="decode-empty" wx:if="{{!hasVisibleSignals}}">
+    <text class="decode-empty-text">该类别暂无信号</text>
+  </view>
+
+  <view class="cta-card">
+    <text class="cta-title">破译肌肤小信号后，带你看看专属护理方案吧~</text>
+    <view class="cta-btn" bindtap="handleGoSecret">
+      <text class="cta-btn-text">去看专属护理方案 →</text>
+    </view>
+  </view>
+
+</view>

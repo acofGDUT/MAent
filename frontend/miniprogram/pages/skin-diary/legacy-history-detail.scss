@@ -1,0 +1,579 @@
+@import '../../styles/nav-back.scss';
+
+$gold: #b8935a;
+$gold-light: #d4b06a;
+$card-border: #f1e6e4;
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color-scheme: light;
+  transition: background 0.3s;
+  padding-bottom: 0;
+}
+
+// Fixed header container（包裹 status-bar + header，随页面背景色变化）
+.page__fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  width: 100%;
+}
+
+// Status bar
+.page__status-bar {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+// Header
+.page__header {
+  width: 100%;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0 32rpx;
+  box-sizing: border-box;
+}
+
+.page__back {
+  position: absolute;
+  left: 20rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page__title {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 600;
+  font-size: 40rpx;
+  color: #2b2b2b;
+  letter-spacing: 4rpx;
+}
+
+// Gold line
+.page__gold-line-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 4rpx 0;
+}
+
+.page__gold-line {
+  width: 8rpx;
+  height: 44rpx;
+  background: linear-gradient(to bottom, rgba(212, 176, 106, 0.6), rgba(212, 176, 106, 0.9));
+  border-radius: 4rpx;
+}
+
+// State pill
+.page__pill-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+// Figma 节点 104-266（状态胶囊）：
+// border: 2.712px solid rgba(255,255,255,0.6); border-radius: 999px; width: 178px;
+// background: 有色（STATE_CONFIG.pillBg 注入）
+// box-shadow: 0px 8px 20px rgba(0,0,0,0.25), inset 0px 2px 4px rgba(255,255,255,0.5)
+.page__pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 356rpx;
+  height: 96rpx;
+  padding: 0 32rpx;
+  border-radius: 9999rpx;
+  border: 5.4rpx solid rgba(255, 255, 255, 0.6);
+  box-sizing: border-box;
+  box-shadow:
+    0 16rpx 40rpx rgba(0, 0, 0, 0.25),
+    inset 0 4rpx 8rpx rgba(255, 255, 255, 0.5);
+}
+
+.page__pill-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-weight: 700;
+  font-size: 32rpx;
+  color: #2b2b2b;
+  white-space: nowrap;
+}
+
+// Main card
+.page__card {
+  width: 100%;
+  padding: 0 28rpx 520rpx;
+  box-sizing: border-box;
+  flex: 1;
+  overflow: visible;
+}
+
+// 外层大卡片：Figma Container10（465px 高，圆角 24px，粉色背景）
+.page__inner-card {
+  border-radius: 48rpx;
+  border: 1.4rpx solid #fff;
+  box-shadow: 0 8rpx 48rpx rgba(43, 43, 43, 0.08);
+  padding: 28rpx 28rpx 32rpx;
+  position: relative;
+  min-height: 800rpx;
+  overflow: visible;
+}
+
+// 内层皮肤状态小卡片：Figma SkinStatusCard（117px 高，圆角 14px，渐变背景）
+.page__skin-status-card {
+  border-radius: 28rpx;
+  border: 4rpx solid #fff;
+  padding: 20rpx 20rpx 24rpx;
+  position: relative;
+  overflow: visible;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.page__sprite-elf {
+  position: absolute;
+  left: 0;
+  top: -40rpx;
+  width: 280rpx;
+  height: 280rpx;
+}
+
+// Summary row
+.page__summary-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.page__summary-icon-wrap {
+  flex-shrink: 0;
+}
+
+.page__summary-icon-bg {
+  width: 104rpx;
+  height: 104rpx;
+  border-radius: 50%;
+  background: rgba(255, 128, 128, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// improving / excellent 状态角色图（87px = 174rpx @2x）
+.page__char-img {
+  width: 174rpx;
+  height: 174rpx;
+  flex-shrink: 0;
+}
+
+// concern / fluctuating / stable 状态图标（Figma: 52.2px ≈ 104rpx）
+.page__state-icon {
+  width: 104rpx;
+  height: 104rpx;
+  flex-shrink: 0;
+}
+
+.page__summary-icon-text {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.page__summary-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.page__summary-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-weight: 500;
+  font-size: 22rpx;
+  color: #2b2b2b;
+  line-height: 34rpx;
+}
+
+// Skin thumbnail
+.page__thumb-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 92rpx;
+  height: 88rpx;
+  overflow: visible;
+  border: 0;
+  box-shadow: none;
+}
+
+.page__thumb-frame {
+  width: 100%;
+  height: 100%;
+  border-radius: 28rpx;
+  overflow: hidden;
+  border: 1.5rpx solid rgba(255, 200, 120, 0.3);
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  background: #d6aa7d;
+  box-sizing: border-box;
+}
+
+.page__thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page__thumb-badge {
+  position: absolute;
+  top: -10rpx;
+  right: -12rpx;
+  min-width: 42rpx;
+  height: 34rpx;
+  padding: 0 10rpx;
+  border-radius: 999rpx;
+  background: linear-gradient(138deg, #ff6b6b 0%, #ff4444 100%);
+  box-shadow: 0 2rpx 6rpx rgba(255, 68, 68, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  z-index: 2;
+}
+
+.page__thumb-badge-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 20rpx;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+// Inner divider
+.page__inner-divider {
+  height: 1.5rpx;
+  background: $card-border;
+  margin-bottom: 16rpx;
+}
+
+// Focus row（当前关注）
+.page__focus-row {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  min-width: 0;
+}
+
+.page__focus-head {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.page__focus-icon-svg {
+  width: 28rpx;
+  height: 26rpx;
+  flex-shrink: 0;
+}
+
+.page__focus-title {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #6b4f3f;
+  line-height: 34rpx;
+  white-space: nowrap;
+}
+
+.page__focus-tags-scroll {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.page__focus-tags {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding-right: 12rpx;
+}
+
+// Wonder row
+.page__wonder-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: -6rpx 8rpx 12rpx 0;
+  position: relative;
+  z-index: 2;
+}
+
+// Wonder button
+.page__wonder-btn {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #fff;
+  border: 4rpx solid #f3cfcb;
+  border-radius: 9999rpx;
+  padding: 14rpx 24rpx;
+  box-shadow: 0 6rpx 18rpx rgba(180, 100, 120, 0.18);
+}
+
+.page__wonder-icon {
+  font-size: 32rpx;
+  line-height: 1;
+}
+
+.page__wonder-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-weight: 700;
+  font-size: 24rpx;
+  color: #6b4423;
+  white-space: nowrap;
+}
+
+// Winding path 组件由 components/skin-diary/winding-path 提供
+
+// Timestamp
+.page__timestamp {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 2rpx;
+}
+
+.page__timestamp-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 22rpx;
+  color: rgba(0, 0, 0, 0.31);
+  line-height: 30rpx;
+}
+
+// Steps empty
+.history-detail__steps-empty {
+  padding: 24rpx 0 12rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.history-detail__steps-empty-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 22rpx;
+  color: rgba(0, 0, 0, 0.4);
+  line-height: 34rpx;
+}
+
+// Chip detail cards
+.chip-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+  margin-top: 20rpx;
+  margin-bottom: 24rpx;
+}
+
+.chip-detail-card {
+  background: #fff6f4;
+  border-radius: 24rpx;
+  border: 1.5rpx solid #f1e6e4;
+  padding: 24rpx 20rpx 20rpx;
+  box-shadow: 0 16rpx 48rpx rgba(43, 43, 43, 0.08);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    margin-bottom: 16rpx;
+  }
+
+  &__emoji {
+    font-size: 24rpx;
+    line-height: 1;
+  }
+
+  &__label {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: #2b2b2b;
+    line-height: 36rpx;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 36rpx;
+    height: 32rpx;
+    padding: 0 8rpx;
+    border-radius: 6rpx;
+    background: #ff5a5a;
+  }
+
+  &__badge-text {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 18rpx;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  &__imgs {
+    width: 100%;
+    white-space: nowrap;
+    margin-bottom: 20rpx;
+  }
+
+  &__imgs-row {
+    display: inline-flex;
+    gap: 12rpx;
+    padding-right: 12rpx;
+  }
+
+  &__img-wrap {
+    position: relative;
+    width: 172rpx;
+    height: 172rpx;
+    flex-shrink: 0;
+    border-radius: 16rpx;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border: 0;
+  }
+
+  &__img-zone {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0) 100%);
+    padding: 14rpx 12rpx 6rpx;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__img-zone-text {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 20rpx;
+    font-weight: 600;
+    color: #fff;
+    line-height: 28rpx;
+    white-space: nowrap;
+  }
+
+  &__section {
+    margin-bottom: 14rpx;
+    padding: 14rpx 18rpx;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 12rpx;
+  }
+
+  &__section-title {
+    display: block;
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 22rpx;
+    font-weight: 600;
+    color: #6b4f3f;
+    line-height: 34rpx;
+    margin-bottom: 6rpx;
+  }
+
+  &__section-body {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 22rpx;
+    color: #4a3b34;
+    line-height: 34rpx;
+  }
+}
+
+// Loading
+.page__loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+}
+
+.page__loading-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  color: #999;
+}
+
+// Error
+.page__error {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32rpx;
+  padding: 120rpx 40rpx;
+}
+
+.page__error-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  color: #666;
+  text-align: center;
+}
+
+.page__retry-btn {
+  background: $gold;
+  border-radius: 9999rpx;
+  padding: 20rpx 60rpx;
+}
+
+.page__retry-text {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 500;
+}
+
+// Empty
+.page__empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24rpx;
+  padding: 120rpx 60rpx;
+}
+
+.page__empty-icon {
+  font-size: 96rpx;
+  line-height: 1;
+}
+
+.page__empty-title {
+  font-family: "Noto Serif SC", serif;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #4a4a4a;
+}
+
+.page__empty-desc {
+  font-family: "Noto Sans SC", sans-serif;
+  font-size: 26rpx;
+  color: #999;
+  text-align: center;
+  line-height: 40rpx;
+}

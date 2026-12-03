@@ -1,0 +1,14 @@
+<view class="onboard-page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="onboard-hero"><onboard-visual /></view>
+  <view class="onboard-copy">
+    <text class="onboard-title">让魔镜开始认识
+你的肌肤</text>
+    <text class="onboard-subtitle">连接后，每一次检测都会成为下一次建议的依据。</text>
+  </view>
+  <view class="onboard-actions">
+    <view class="onboard-btn" hover-class="onboard-btn--press" bindtap="onAddDevice"><text>连接我的魔镜</text></view>
+    <view class="onboard-skip" bindtap="onDockChat"><text>暂时还没有设备</text></view>
+    <text class="onboard-duration">约 2 分钟完成</text>
+  </view>
+  <login-sheet visible="{{showLoginSheet}}" bind:close="onLoginSheetMaskTap" bind:success="onLoginSheetSuccess" bind:phonelogin="goPhoneLoginFromSheet" bind:agreement="goLoginAgreement" bind:privacy="goLoginPrivacy" />
+</view>

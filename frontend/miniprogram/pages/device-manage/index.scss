@@ -1,0 +1,280 @@
+@import '../../styles/nav-back.scss';
+
+// Figma D01-A：左对齐顶栏，当前设备卡片含数据，其余卡片只保留操作与状态。
+.device-manage-page {
+  min-height: 100vh;
+  padding-bottom: 96rpx;
+  background: #fffafa;
+  box-sizing: border-box;
+}
+
+.device-manage-nav {
+  background: #fffafa;
+  box-sizing: border-box;
+}
+
+.device-manage-nav__inner {
+  display: flex;
+  height: 112rpx;
+  padding: 0 48rpx;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.device-manage-nav__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.device-manage-nav__back .nav-back {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 24rpx;
+  background: #fceef2;
+}
+
+.device-manage-nav__back .nav-back__icon {
+  width: 20rpx;
+  height: 34rpx;
+}
+
+.device-manage-nav__titles {
+  display: flex;
+  min-width: 0;
+  margin-left: 20rpx;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.device-manage-nav__title {
+  max-width: 100%;
+  overflow: hidden;
+  color: #302a2e;
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 52rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-manage-nav__sub {
+  margin-top: 2rpx;
+  overflow: hidden;
+  color: #9f8e94;
+  font-size: 20rpx;
+  line-height: 28rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.device-manage-body {
+  display: flex;
+  padding: 16rpx 48rpx 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.device-manage-card {
+  position: relative;
+  min-height: 392rpx;
+  padding: 28rpx 28rpx 28rpx;
+  overflow: hidden;
+  border-radius: 36rpx;
+  background: linear-gradient(132deg, #ecf8f5 0%, #edf1f8 56%, #f6edf6 100%);
+  box-sizing: border-box;
+}
+
+.device-manage-card--compact {
+  min-height: 268rpx;
+}
+
+.device-manage-card--offline {
+  background: linear-gradient(132deg, #f5f2f4 0%, #edf0f6 62%, #f6eef5 100%);
+}
+
+.device-manage-card__actions {
+  position: absolute;
+  z-index: 1;
+  top: 28rpx;
+  right: 24rpx;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.device-manage-card__action {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8rpx;
+}
+
+.device-manage-card__action--busy {
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.device-manage-card__action-icon {
+  width: 24rpx;
+  height: 24rpx;
+  flex-shrink: 0;
+}
+
+.device-manage-card__action-text {
+  color: #8a7f84;
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+
+.device-manage-card__hero {
+  display: flex;
+  padding-top: 8rpx;
+  padding-bottom: 20rpx;
+  justify-content: center;
+}
+
+.device-manage-card__title-row {
+  display: flex;
+  margin-top: 12rpx;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  gap: 8rpx;
+}
+
+.device-manage-card__name {
+  color: #302a2e;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 42rpx;
+}
+
+.device-manage-card__name-edit {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.device-manage-card__status-text {
+  display: block;
+  margin-top: 2rpx;
+  color: #81777c;
+  font-size: 20rpx;
+  line-height: 28rpx;
+  text-align: center;
+}
+
+.device-manage-card__stats {
+  display: flex;
+  margin-top: 22rpx;
+  flex-direction: row;
+  gap: 16rpx;
+}
+
+.device-manage-card__stat {
+  display: flex;
+  min-width: 0;
+  padding: 18rpx 16rpx;
+  align-items: center;
+  flex: 1;
+  border-radius: 26rpx;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 8rpx 20rpx rgba(121, 104, 114, 0.08);
+}
+
+.device-manage-card__stat-icon {
+  display: flex;
+  width: 52rpx;
+  height: 52rpx;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.device-manage-card__stat-icon--magic { background: #fbf7ef; }
+.device-manage-card__stat-icon--time { background: #fdf2f3; }
+
+.device-manage-card__stat-icon-img {
+  width: 30rpx;
+  height: 30rpx;
+}
+
+.device-manage-card__stat-copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 12rpx;
+  flex-direction: column;
+}
+
+.device-manage-card__stat-label {
+  color: #9b8e93;
+  font-size: 18rpx;
+  line-height: 26rpx;
+}
+
+.device-manage-card__stat-value {
+  color: #302a2e;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 42rpx;
+}
+
+.device-manage-add {
+  display: flex;
+  align-self: center;
+  min-width: 248rpx;
+  height: 64rpx;
+  margin-top: 8rpx;
+  padding: 0 56rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999rpx;
+  background: #d890a8;
+  box-sizing: border-box;
+}
+
+.device-manage-add__text {
+  color: #fff;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 38rpx;
+}
+
+.device-manage-empty {
+  display: flex;
+  min-height: 322rpx;
+  padding: 36rpx 32rpx 32rpx;
+  align-items: center;
+  flex-direction: column;
+  border-radius: 36rpx;
+  background: linear-gradient(160deg, #f7eef3 0%, #f3eaf3 48%, #eeeaf6 100%);
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.device-manage-empty__title {
+  margin-top: 28rpx;
+  color: #302a2e;
+  font-size: 32rpx;
+  font-weight: 700;
+  line-height: 44rpx;
+}
+
+.device-manage-empty__text {
+  margin-top: 6rpx;
+  color: #81777c;
+  font-size: 22rpx;
+  line-height: 32rpx;
+}
+
+.device-manage-add--busy {
+  opacity: 0.55;
+  pointer-events: none;
+}

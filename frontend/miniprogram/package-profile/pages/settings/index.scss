@@ -1,0 +1,120 @@
+@import '../../../styles/nav-back.scss';
+
+// Figma S01-A：使用轻量分组与分割线，不再用整块圆角卡片包住设置内容。
+.settings-page {
+  min-height: 100vh;
+  background: #fffafa;
+  box-sizing: border-box;
+}
+
+.settings-header {
+  background: #fffafa;
+}
+
+.settings-nav {
+  position: relative;
+  display: flex;
+  height: 112rpx;
+  padding: 0 48rpx;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.settings-nav__titles {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  flex-direction: column;
+}
+
+.settings-nav__title {
+  color: #302a2e;
+  font-size: 34rpx;
+  font-weight: 700;
+  line-height: 44rpx;
+}
+
+.settings-nav__sub {
+  margin-top: 2rpx;
+  color: #9f8e94;
+  font-size: 20rpx;
+  line-height: 28rpx;
+}
+
+.settings-body {
+  padding: 40rpx 52rpx 100rpx;
+  box-sizing: border-box;
+}
+
+.settings-section-title {
+  display: block;
+  margin: 0 0 16rpx;
+  color: #4a4145;
+  font-size: 26rpx;
+  font-weight: 700;
+  line-height: 38rpx;
+}
+
+.settings-section-title--app {
+  margin-top: 32rpx;
+}
+
+.settings-list {
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.settings-row {
+  display: flex;
+  min-height: 112rpx;
+  padding: 18rpx 0;
+  align-items: center;
+  border-bottom: 1rpx solid #efdfE3;
+  box-sizing: border-box;
+}
+
+.settings-row__icon {
+  display: flex;
+  width: 72rpx;
+  height: 72rpx;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 22rpx;
+  background: #fceff3;
+}
+
+.settings-row__icon-img {
+  width: 36rpx;
+  height: 36rpx;
+}
+
+.settings-row__copy {
+  display: flex;
+  min-width: 0;
+  margin-left: 20rpx;
+  flex: 1;
+  flex-direction: column;
+}
+
+.settings-row__title {
+  color: #302a2e;
+  font-size: 26rpx;
+  font-weight: 600;
+  line-height: 36rpx;
+}
+
+.settings-row__desc {
+  margin-top: 2rpx;
+  color: #9f8e94;
+  font-size: 18rpx;
+  line-height: 26rpx;
+}
+
+.settings-row__chev {
+  width: 28rpx;
+  height: 28rpx;
+  margin-left: 20rpx;
+  flex-shrink: 0;
+  opacity: 0.72;
+}

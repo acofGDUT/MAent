@@ -1,0 +1,4 @@
+<view class="flex flex-col items-center justify-center" style="min-height: 100vh; background: var(--color-primary-light); padding-bottom: 120rpx;">
+  <view class="text-xl font-bold" style="color: var(--color-text-primary);">秘典</view>
+  <view class="mt-2 text-sm" style="color: var(--color-text-secondary);">护肤知识百科（占位页）</view>
+</view>

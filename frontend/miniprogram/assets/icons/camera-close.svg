@@ -1,0 +1,17 @@
+<!-- Figma 1457:1562 关闭 Icon：24×24 视口，细圆角叉（与稿比例一致，供非 cover 场景引用） -->
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path
+    d="M6 6L18 18"
+    stroke="#FFFFFF"
+    stroke-width="1.333"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M18 6L6 18"
+    stroke="#FFFFFF"
+    stroke-width="1.333"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

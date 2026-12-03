@@ -1,0 +1,7 @@
+{
+  "navigationStyle": "custom",
+  "backgroundColor": "#fffafb",
+  "usingComponents": {
+    "onboard-visual": "/components/onboard-visual/index"
+  }
+}

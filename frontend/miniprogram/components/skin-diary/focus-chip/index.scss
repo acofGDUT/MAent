@@ -1,0 +1,52 @@
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 34rpx;
+  border-radius: 6rpx;
+  flex-shrink: 0;
+  padding: 0 10rpx;
+  gap: 6rpx;
+
+  &--heavy {
+    background: #ffe2e2;
+
+    .chip__label {
+      color: #2b2b2b;
+    }
+  }
+
+  &--light {
+    background: #f5fdf5;
+
+    .chip__label {
+      color: #2b2b2b;
+    }
+  }
+
+  .chip__label {
+    font-family: "Noto Sans SC", sans-serif;
+    font-size: 18rpx;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .chip__badge {
+    height: 28rpx;
+    border-radius: 8rpx;
+    background: #e85d5d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0 8rpx;
+
+    .chip__badge-text {
+      color: #fff;
+      font-size: 16rpx;
+      font-weight: 600;
+      font-family: "Noto Sans SC", sans-serif;
+      line-height: 1;
+    }
+  }
+}

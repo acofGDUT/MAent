@@ -1,0 +1,20 @@
+<view class="bind-result-page">
+  <view wx:if="{{phase === 'loading'}}" class="bind-result-page__stage bind-result-page__stage--loading">
+    <pairing-visual />
+    <text class="bind-loading__title">{{loadingTitle}}</text>
+    <text class="bind-loading__desc">{{loadingDesc}}</text>
+    <view class="bind-loading__dots"><view /><view /><view /></view>
+  </view>
+  <view wx:if="{{phase === 'done'}}" class="bind-result-page__stage bind-result-page__stage--done">
+    <view class="bind-done__content">
+      <view class="bind-done__success"><view class="bind-done__check" /></view>
+      <text class="bind-done__title">{{reconfigure ? '网络已更新' : '魔镜已经准备好了'}}</text>
+      <text class="bind-done__desc">{{reconfigure ? resultDesc : '从现在开始，它会持续记住你的\n检测与护理变化。'}}</text>
+      <text class="bind-done__note">● {{reconfigure ? '设备已连接新网络' : '设备在线 · 数据同步已开启'}}</text>
+    </view>
+    <view class="bind-done__cta" hover-class="bind-done__cta--pressed" bindtap="onEnter"><text>{{reconfigure ? '返回我的魔镜' : '开始第一次对话'}}</text></view>
+  </view>
+  <view wx:if="{{phase === 'failed'}}" class="bind-result-page__center">
+    <flow-failure-panel show="{{true}}" scenario="device_connect" desc="{{resultDesc}}" bind:primary="onRetryFlow" bind:tertiary="onStartOver" />
+  </view>
+</view>

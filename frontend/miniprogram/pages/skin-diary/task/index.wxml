@@ -1,0 +1,83 @@
+<view class="task-page">
+  <view class="task-page__safe-area" style="height: {{statusBarHeight}}px;" />
+
+  <view class="task-page__header" style="padding-right: {{headerRightInset}}px;">
+    <view class="task-page__back" bind:tap="onBack" aria-label="返回"><text>‹</text></view>
+    <view class="task-page__header-copy">
+      <text class="task-page__title">{{taskTitle}}</text>
+      <text class="task-page__subtitle">按当前肌肤状态完成护理</text>
+    </view>
+  </view>
+
+  <view wx:if="{{viewState === 'loading'}}" class="task-page__state">
+    <view class="task-page__loading-mark" />
+    <text class="task-page__state-title">正在准备护理任务</text>
+  </view>
+
+  <view wx:elif="{{viewState === 'error'}}" class="task-page__state">
+    <text class="task-page__state-title">暂时无法加载护理任务</text>
+    <text class="task-page__state-desc">{{errorMessage}}</text>
+    <view class="task-page__retry" bind:tap="onRetry"><text>重新加载</text></view>
+  </view>
+
+  <view wx:elif="{{currentStep}}" class="task-page__content">
+    <view class="task-page__status-card">
+      <view class="task-page__status-top">
+        <text class="task-page__status-kicker">{{isFinished ? '护理已结束' : '第' + (currentStepIndex + 1) + '步，共' + totalSteps + '步'}}</text>
+        <text class="task-page__duration">{{isFinished ? '已完成' : '跟随步骤护理'}}</text>
+      </view>
+      <text class="task-page__headline">{{taskHeadline}}</text>
+      <text class="task-page__description">{{taskDescription}}</text>
+      <view class="task-page__progress"><view class="task-page__progress-fill" style="width: {{progressPercent}}%;" /></view>
+    </view>
+
+    <view wx:if="{{!isFinished}}" class="task-page__step-nav">
+      <view class="task-page__step-nav-button {{canGoPrevious ? '' : 'task-page__step-nav-button--disabled'}}" bind:tap="onPrevious" role="button" aria-disabled="{{!canGoPrevious}}"><text>上一步</text></view>
+      <view class="task-page__step-nav-current"><text>{{currentStepIndex + 1}}. {{currentStep.title}}</text></view>
+      <view class="task-page__step-nav-button {{canGoNext ? '' : 'task-page__step-nav-button--disabled'}}" bind:tap="onNext" role="button" aria-disabled="{{!canGoNext}}"><text>下一步</text></view>
+    </view>
+
+    <view wx:if="{{linkageHint}}" class="task-page__linkage-hint" bindtap="onProductUpdated">{{linkageHint}} · 重试</view>
+    <view wx:if="{{!isFinished}}" class="task-page__execution-card">
+      <view wx:if="{{currentStep.cabinetProductId}}" class="task-page__linked-product" bindtap="onLinkedProductTap">
+        <image wx:if="{{currentStep.productImage}}" class="task-page__product-image" src="{{currentStep.productImage}}" mode="aspectFit" />
+        <view class="task-page__product-copy"><text class="task-page__product-name">{{currentStep.productName || '关联护肤品'}}</text><text class="task-page__product-state {{currentStep.availability === 'available' ? '' : 'task-page__product-state--warning'}}">{{currentStep.availabilityLabel}}</text></view>
+        <text wx:if="{{currentStep.canOpenProduct}}">›</text>
+      </view>
+      <view class="task-page__action-card">
+        <view class="task-page__action-icon" aria-hidden="true"><view class="task-page__bottle-cap" /><view class="task-page__bottle-body" /></view>
+        <view class="task-page__action-copy">
+          <text class="task-page__action-title">{{currentStep.title}}</text>
+          <text class="task-page__action-kicker">本次护理步骤</text>
+        </view>
+        <text class="task-page__action-badge">第{{currentStepIndex + 1}}步</text>
+      </view>
+      <view class="task-page__guide-card">
+        <view class="task-page__face-illustration">
+          <image src="{{regionImage}}" mode="aspectFit" aria-label="面部护理示意图" />
+        </view>
+        <text class="task-page__guide-caption">{{methodText}}</text>
+      </view>
+      <view class="task-page__method-grid">
+        <view class="task-page__method"><text class="task-page__method-symbol">●</text><text class="task-page__method-label">用量</text><text class="task-page__method-value">{{amountText}}</text></view>
+        <view class="task-page__method"><text class="task-page__method-symbol">◎</text><text class="task-page__method-label">区域</text><text class="task-page__method-value">{{focusText}}</text></view>
+        <view class="task-page__method"><text class="task-page__method-symbol">↘</text><text class="task-page__method-label">手法</text><text class="task-page__method-value">{{methodText}}</text></view>
+      </view>
+      <text class="task-page__action-desc">{{currentStep.usage}}</text>
+    </view>
+
+    <view wx:if="{{isFinished}}" class="task-page__finished-note">
+      <text>本次护理进度仅保留在当前页面。</text>
+    </view>
+  </view>
+
+  <view wx:if="{{viewState === 'success' && currentStep}}" class="task-page__footer">
+    <view wx:if="{{!isFinished}}" class="task-page__footer-side {{canGoPrevious ? '' : 'task-page__footer-side--disabled'}}" bind:tap="onPrevious" role="button" aria-label="上一步" aria-disabled="{{!canGoPrevious}}"><text>‹</text></view>
+    <view class="task-page__footer-primary" bind:tap="onCompleteCurrentStep" role="button">
+      <text>{{isFinished ? '返回肌肤日记' : (canGoNext ? '完成这一步，继续' : '完成本次护理')}}</text>
+    </view>
+    <view wx:if="{{!isFinished}}" class="task-page__footer-side task-page__footer-more" bind:tap="onMoreTap" role="button" aria-label="更多任务操作"><text>•••</text></view>
+  </view>
+</view>
+
+<product-detail-modal visible="{{productDetailVisible}}" product-id="{{productDetailId}}" bind:close="onProductDetailClose" bind:updated="onProductUpdated" />

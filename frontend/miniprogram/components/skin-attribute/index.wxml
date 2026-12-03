@@ -1,0 +1,60 @@
+<view class="skin-attr-card">
+  <view class="card-inner">
+    <text class="section-title-text">肌肤属性</text>
+
+    <view class="attr-cards-row">
+      <view class="attr-card">
+        <text class="attr-card-label">肌龄阶段</text>
+        <text class="attr-card-value">{{displayStage}}</text>
+        <text class="attr-card-range" wx:if="{{skinStageDesc}}">{{skinStageDesc}}</text>
+      </view>
+
+      <view class="attr-card attr-card--right">
+        <text class="attr-card-label">水油类型</text>
+        <text class="attr-card-value">{{skinOilType}}</text>
+        <text class="attr-card-range" wx:if="{{skinOilDesc}}">{{skinOilDesc}}</text>
+      </view>
+    </view>
+
+    <view class="attr-intro-row" wx:if="{{introText}}">
+      <text class="attr-intro-text">{{introText}}</text>
+    </view>
+
+    <view class="attr-toggle" bindtap="handleToggle">
+      <text class="attr-toggle-text">{{isExpanded ? '收起分类依据' : '展开分类依据'}}</text>
+      <text class="attr-toggle-caret">{{isExpanded ? '^' : 'v'}}</text>
+    </view>
+
+    <view class="attr-detail" wx:if="{{isExpanded}}">
+      <view class="attr-section-header">
+        <text class="attr-section-title">基础分类：按水油平衡划分（4大核心类型）</text>
+      </view>
+
+      <view class="attr-type-list">
+        <view class="attr-type-item" wx:for="{{oilTypes}}" wx:key="name">
+          <view class="attr-type-header">
+            <view class="attr-type-indicator {{item.active ? 'attr-type-indicator--active' : ''}}"></view>
+            <text class="attr-type-name {{item.active ? 'attr-type-name--active' : ''}}">{{item.name}}</text>
+            <text class="attr-type-tag" wx:if="{{item.active}}">你在这里</text>
+          </view>
+          <text class="attr-type-desc">{{item.desc}}</text>
+        </view>
+      </view>
+
+      <view class="attr-section-header attr-section-header--mt">
+        <text class="attr-section-title">年龄相关分类（3阶段）</text>
+      </view>
+
+      <view class="attr-type-list">
+        <view class="attr-type-item" wx:for="{{ageTypes}}" wx:key="name">
+          <view class="attr-type-header">
+            <view class="attr-type-indicator {{item.active ? 'attr-type-indicator--active' : ''}}"></view>
+            <text class="attr-type-name {{item.active ? 'attr-type-name--active' : ''}}">{{item.name}}</text>
+            <text class="attr-type-tag" wx:if="{{item.active}}">你在这里</text>
+          </view>
+          <text class="attr-type-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

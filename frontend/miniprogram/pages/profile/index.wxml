@@ -1,0 +1,218 @@
+<view class="profile-page">
+  <view class="profile-header" style="padding-top: {{statusBarHeight + 16}}px;">
+    <text class="profile-header__title">我的</text>
+    <text class="profile-header__sub">账户、设备与服务</text>
+  </view>
+
+  <view class="profile-body">
+    <view wx:if="{{!isLoggedIn}}" class="profile-user profile-user--guest" bindtap="goLogin" hover-class="profile-user--hover">
+      <view class="profile-user__avatar-box">
+        <text class="profile-user__avatar-text">未</text>
+      </view>
+      <view class="profile-user__text">
+        <text class="profile-user__eyebrow">个人账户</text>
+        <text class="profile-user__name">未登录</text>
+        <text class="profile-user__subtext">登录后查看个人资料</text>
+      </view>
+      <image class="profile-user__chev" src="{{chevronSrc}}" mode="aspectFit" />
+    </view>
+
+    <view wx:else class="profile-user" bindtap="goProfile" hover-class="profile-user--hover">
+      <view class="profile-user__pattern profile-user__pattern--one" />
+      <view class="profile-user__pattern profile-user__pattern--two" />
+      <view class="profile-user__avatar-box">
+        <image wx:if="{{hasProfileAvatar}}" class="profile-user__avatar-img" src="{{fairyAvatarSrc}}" mode="aspectFill" />
+        <text wx:else class="profile-user__avatar-text">{{profileUserInitial}}</text>
+      </view>
+      <view class="profile-user__text">
+        <text class="profile-user__eyebrow">个人账户</text>
+        <text class="profile-user__name">{{profileUserName}}</text>
+        <text class="profile-user__subtext">{{profileUserSub}}</text>
+      </view>
+      <image class="profile-user__chev" src="{{chevronSrc}}" mode="aspectFit" />
+    </view>
+
+    <view class="profile-section-head">
+      <text class="profile-section-head__title">我的魔镜</text>
+      <view class="profile-section-head__action" bindtap="goDevice">
+        <text class="profile-section-head__action-text">设备管理</text>
+      </view>
+    </view>
+
+    <view class="profile-device {{deviceCount > 0 && !deviceOverviewLoading ? (primaryDeviceOnline ? '' : 'profile-device--offline') : 'profile-device--empty'}}">
+      <view class="profile-device__pattern profile-device__pattern--one" />
+      <view class="profile-device__pattern profile-device__pattern--two" />
+      <view wx:if="{{deviceOverviewLoading}}" class="profile-device__empty">
+        <mirror-orb size="lg" />
+        <text class="profile-device__empty-title">正在读取设备状态</text>
+        <text class="profile-device__empty-sub">请稍候</text>
+      </view>
+      <view wx:elif="{{deviceCount > 0}}" class="profile-device__content" bindtap="goDevice" hover-class="profile-device--hover">
+        <view class="profile-device__overview">
+          <mirror-orb size="sm" />
+          <view class="profile-device__summary">
+            <view class="profile-device__name-row" catchtap="onEditName">
+              <text class="profile-device__name">{{primaryDeviceName}}</text>
+              <image class="profile-device__edit" src="{{deviceEditSrc}}" mode="aspectFit" />
+            </view>
+            <text class="profile-device__hint">{{primaryDeviceHint}}</text>
+            <text wx:if="{{!primaryDeviceOnline}}" class="profile-device__hint">已陪伴{{primaryDeviceBindDuration}}</text>
+          </view>
+          <view class="profile-device__status {{primaryDeviceOnline ? 'profile-device__status--online' : 'profile-device__status--offline'}}">
+            <text class="profile-device__status-text">{{primaryDeviceStatus}}</text>
+          </view>
+        </view>
+        <view wx:if="{{primaryDeviceOnline}}" class="profile-device__stats">
+          <view class="profile-device__stat-card">
+            <view class="profile-device__stat-icon profile-device__stat-icon--magic">
+              <image class="profile-device__stat-icon-img" src="{{deviceMagicSrc}}" mode="aspectFit" />
+            </view>
+            <view class="profile-device__stat-text">
+              <text class="profile-device__stat-label">魔力值</text>
+              <text class="profile-device__stat-value">{{primaryDeviceBattery}}</text>
+            </view>
+          </view>
+          <view class="profile-device__stat-card">
+            <view class="profile-device__stat-icon profile-device__stat-icon--time">
+              <image class="profile-device__stat-icon-img" src="{{deviceTimeSrc}}" mode="aspectFit" />
+            </view>
+            <view class="profile-device__stat-text">
+              <text class="profile-device__stat-label">陪伴时光</text>
+              <text class="profile-device__stat-value">{{primaryDeviceBindDuration}}</text>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{deviceCount > 1}}" class="profile-device__pager">
+          <view
+            wx:for="{{devicePagerDots}}"
+            wx:key="id"
+            class="profile-device__pager-dot {{item.active ? 'profile-device__pager-dot--active' : ''}}"
+          />
+        </view>
+      </view>
+      <view wx:else class="profile-device__empty" bindtap="onEmptyDeviceTap">
+        <mirror-orb size="lg" />
+        <text class="profile-device__empty-title">{{deviceOverviewError ? '暂时无法读取设备状态' : '还没有绑定魔镜'}}</text>
+        <text class="profile-device__empty-sub">{{deviceOverviewError ? '点击重试' : '绑定后可以使用镜前检测和语音护理。'}}</text>
+        <view wx:if="{{!deviceOverviewError}}" class="profile-device__bind" catchtap="bindDevice">
+          <text class="profile-device__bind-text">绑定设备</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="profile-report" bindtap="goReportHistory" hover-class="profile-report--hover">
+      <view class="profile-report__icon">
+        <image class="profile-report__icon-img" src="{{reportImageSrc}}" mode="aspectFit" />
+      </view>
+      <view class="profile-report__text">
+        <text class="profile-report__title">深度报告</text>
+        <text class="profile-report__sub">查看已生成的肌肤报告</text>
+      </view>
+      <image class="profile-report__chev" src="{{chevronSrc}}" mode="aspectFit" />
+    </view>
+
+    <view class="profile-section-head profile-section-head--service">
+      <text class="profile-section-head__title">服务设置</text>
+    </view>
+
+    <view class="profile-service-list">
+      <view class="profile-menu">
+        <view class="profile-menu__icon profile-menu__icon--notify">
+          <image class="profile-menu__icon-img" src="{{notifyImageSrc}}" mode="aspectFit" />
+        </view>
+        <view class="profile-menu__mid">
+          <text class="profile-menu__title">消息通知</text>
+          <text class="profile-menu__desc">接收重要服务消息</text>
+        </view>
+        <switch checked="{{notifyOn}}" disabled="{{notifySwitchBusy}}" bindchange="toggleNotify" color="#d995ad" class="profile-menu__switch" />
+      </view>
+      <view class="profile-menu__divider" />
+      <view class="profile-menu" bindtap="goSettings" hover-class="profile-menu--hover">
+        <view class="profile-menu__icon profile-menu__icon--settings">
+          <image class="profile-menu__icon-img" src="{{settingsImageSrc}}" mode="aspectFit" />
+        </view>
+        <view class="profile-menu__mid">
+          <text class="profile-menu__title">设置</text>
+          <text class="profile-menu__desc">用户协议、隐私政策与基本信息</text>
+        </view>
+        <image class="profile-menu__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+      <view class="profile-menu__divider" />
+      <view class="profile-menu" bindtap="goContactService" hover-class="profile-menu--hover">
+        <view class="profile-menu__icon profile-menu__icon--contact">
+          <image class="profile-menu__icon-img" src="{{contactImageSrc}}" mode="aspectFit" />
+        </view>
+        <view class="profile-menu__mid">
+          <text class="profile-menu__title">联系客服</text>
+          <text class="profile-menu__desc">客服热线与服务时间</text>
+        </view>
+        <image class="profile-menu__chev" src="{{chevronSrc}}" mode="aspectFit" />
+      </view>
+      <block wx:if="{{isLoggedIn}}">
+        <view class="profile-menu__divider" />
+        <view class="profile-menu profile-menu--logout" bindtap="onLogout" hover-class="profile-menu--hover">
+          <view class="profile-menu__icon profile-menu__icon--logout">
+            <image class="profile-menu__icon-img" src="{{logoutImageSrc}}" mode="aspectFit" />
+          </view>
+          <view class="profile-menu__mid">
+            <text class="profile-menu__title profile-menu__title--logout">退出登录</text>
+            <text class="profile-menu__desc">不会删除历史数据</text>
+          </view>
+          <image class="profile-menu__chev" src="{{chevronSrc}}" mode="aspectFit" />
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <login-sheet
+    visible="{{showLoginSheet}}"
+    bind:close="onLoginSheetMaskTap"
+    bind:success="onLoginSheetSuccess"
+    bind:phonelogin="goPhoneLoginFromSheet"
+    bind:agreement="goLoginAgreement"
+    bind:privacy="goLoginPrivacy"
+  />
+
+  <!-- 联系客服：虚拟号码弹窗 -->
+  <view wx:if="{{showContactModal}}" class="contact-modal-root">
+    <view
+      class="contact-modal-mask"
+      catchtouchmove="preventContactModalScroll"
+      bindtap="onContactModalMaskTap"
+    />
+    <view class="contact-modal-sheet">
+      <text class="contact-modal__title">联系客服</text>
+      <text class="contact-modal__sub">如需产品或设备帮助，可拨打客服热线。</text>
+      <text class="contact-modal__phone" selectable>{{contactPhoneDisplay}}</text>
+      <text class="contact-modal__hours">服务时间：每日 09:00–20:00</text>
+      <view class="contact-modal__actions">
+        <view class="contact-modal__btn contact-modal__btn--ghost" bindtap="onContactModalCancel">
+          <text class="contact-modal__btn-text">取消</text>
+        </view>
+        <view class="contact-modal__btn contact-modal__btn--primary" bindtap="onContactModalCall">
+          <text class="contact-modal__btn-text contact-modal__btn-text--primary">拨打电话</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录确认弹窗 -->
+  <view wx:if="{{showLogoutModal}}" class="logout-modal-root">
+    <view
+      class="logout-modal-mask"
+      catchtouchmove="preventLogoutModalScroll"
+      bindtap="onLogoutModalMaskTap"
+    />
+    <view class="logout-modal-sheet">
+      <view class="logout-modal__orb" />
+      <text class="logout-modal__title">退出当前账号？</text>
+      <text class="logout-modal__sub">退出后设备将断开当前账号，但不会删除已经保存的肌肤记录。</text>
+      <view class="logout-modal__cancel" bindtap="onLogoutModalCancel">
+        <text class="logout-modal__cancel-text">取消</text>
+      </view>
+      <view class="logout-modal__confirm" bindtap="onLogoutModalConfirm">
+        <text class="logout-modal__confirm-text">确认退出</text>
+      </view>
+    </view>
+  </view>
+</view>

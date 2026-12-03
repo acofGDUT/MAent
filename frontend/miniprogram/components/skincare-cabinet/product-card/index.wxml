@@ -1,0 +1,59 @@
+<view wx:if="{{product && vaultV4}}" class="vault-card {{selected ? 'vault-card--selected' : ''}}" catchtap="onTap" catchlongpress="onLongPress">
+  <view class="vault-image vault-image--{{visualTone}}">
+    <image wx:if="{{displayImage && !imageFailed}}" class="vault-product-image" src="{{displayImage}}" mode="aspectFit" binderror="onImageError" />
+    <view wx:else class="vault-placeholder"><text>{{product.category || '护肤品'}}</text><text class="placeholder-caption">暂无图片</text></view>
+    <view wx:if="{{selectableMode}}" class="vault-select {{selected ? 'vault-select--on' : ''}}" catchtap="onSelectTap"><text wx:if="{{selected}}">✓</text></view>
+    <view wx:if="{{expiryBadge || stateLabel}}" class="vault-badge {{expiryBadge ? 'vault-badge--expiry' : ''}}">{{expiryBadge || stateLabel}}</view>
+  </view>
+  <text class="vault-subtitle">{{subtitle || product.brand}}</text>
+  <text class="vault-name">{{product.productName}}</text>
+</view>
+<view
+  class="product-card {{compact ? 'compact' : ''}} {{cabinetHome ? 'cabinet-home' : ''}} {{productList ? 'product-list' : ''}} {{selectableMode ? 'product-card--selectable' : ''}} {{selected ? 'product-card--selected' : ''}} {{isFinished && productList ? 'product-card--finished' : ''}}"
+  wx:elif="{{product}}"
+  catchtap="onTap"
+  catchlongpress="onLongPress"
+>
+  <view class="image-wrap">
+    <!-- 产品图片 -->
+    <image
+      class="product-img {{compact ? 'compact-img' : ''}} {{cabinetHome ? 'cabinet-home-img' : ''}} {{productList ? 'product-list-img' : ''}}"
+      src="{{displayImage}}"
+      mode="aspectFill"
+      binderror="onImageError"
+    />
+
+    <view class="select-dot {{selected ? 'select-dot--on' : ''}}" wx:if="{{productList && selectableMode}}" catchtap="onSelectTap">
+      <text wx:if="{{selected}}" class="select-dot-check">✓</text>
+    </view>
+
+    <!-- 全部产品列表稿：图上有储存提示胶囊（无左上分类角标） -->
+    <view class="storage-pill" wx:if="{{productList && storagePillText}}">
+      <text class="storage-pill-text">{{storagePillText}}</text>
+    </view>
+    <view class="finished-badge" wx:if="{{productList && isFinished && finishedBadgeText}}">
+      <text class="finished-badge-text">{{finishedBadgeText}}</text>
+    </view>
+  </view>
+
+  <!-- 分类标签（左上）；列表稿不展示 -->
+  <view class="category-tag {{categoryTagClass}}" wx:if="{{product.category && !productList}}">
+    <text class="category-tag-text">{{product.category}}</text>
+  </view>
+
+  <!-- 信息区 -->
+  <view class="info {{compact ? 'compact-info' : ''}} {{cabinetHome ? 'cabinet-home-info' : ''}} {{productList ? 'product-list-info' : ''}}">
+    <text class="brand">{{product.brand}}</text>
+    <text class="name">{{product.productName}}</text>
+    <text class="spec" wx:if="{{product.spec && !cabinetHome && !productList}}">{{product.spec}}</text>
+
+    <!-- 保质期 -->
+    <text class="expiry {{product.daysUntilExpiry && product.daysUntilExpiry <= 7 ? 'urgent' : ''}}"
+          wx:if="{{showExpiry && !cabinetHome && !productList}}">
+      {{expiryLabel}}
+    </text>
+
+    <!-- 储存条件（非列表紧凑样式在 info 区展示） -->
+    <text class="storage" wx:if="{{product.storageCond && !compact && !cabinetHome && !productList}}">{{product.storageCond}}</text>
+  </view>
+</view>

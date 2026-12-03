@@ -1,0 +1,83 @@
+{
+  "pages": [
+    "pages/splash/index",
+    "pages/chat-detail/index",
+    "pages/chat-session/index",
+    "pages/chat/index",
+    "pages/wiki/index",
+    "pages/profile/index",
+    "pages/skincare-cabinet/index",
+    "pages/skincare-cabinet/recognize/index",
+    "pages/skincare-cabinet/product-entry/index",
+    "pages/skincare-cabinet/product-list/index",
+    "pages/onboard/index",
+    "pages/activate/index",
+    "pages/phone-login/index",
+    "pages/provisioning-choice/index",
+    "pages/legal/index",
+    "pages/bind-mirror/index",
+    "pages/wifi-setup/index",
+    "pages/bind-result/index",
+    "pages/generation-progress/index",
+    "pages/camera/index",
+    "pages/report-history/index",
+    "pages/skin-diary-history-detail/index",
+    "pages/profile-edit/index",
+    "pages/device-manage/index",
+    "pages/device-detail/index",
+    "pages/flow-failure/index",
+    "pages/skin-diary-entry/index",
+    "pages/skin-diary/calendar/index",
+    "pages/skin-diary/detail/index",
+    "pages/skin-diary/task/index",
+    "pages/skin-diary/index"
+  ],
+  "tabBar": {
+    "custom": true,
+    "list": [
+      { "pagePath": "pages/chat-detail/index", "text": "Agent" },
+      { "pagePath": "pages/skin-diary/index", "text": "肌肤日记" },
+      { "pagePath": "pages/wiki/index", "text": "秘典" },
+      { "pagePath": "pages/profile/index", "text": "精灵服务" },
+      { "pagePath": "pages/skincare-cabinet/index", "text": "护肤柜" },
+      { "pagePath": "pages/skincare-cabinet/product-list/index", "text": "全部产品" }
+    ]
+  },
+  "networkTimeout": {
+    "request": 600000
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于搜索附近魔镜 WiFi，及授权后为天气查询等服务提供定位"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "subpackages": [
+    {
+      "root": "package-scan",
+      "name": "scan",
+      "pages": ["pages/scan/index"]
+    },
+    {
+      "root": "package-profile",
+      "name": "profile",
+      "pages": ["pages/settings/index", "pages/nickname-edit/index", "pages/phone-rebind/index"]
+    },
+    {
+      "root": "package-report",
+      "name": "report",
+      "pages": [
+        "pages/deep-report/index",
+        "pages/deep-report-overview/index",
+        "pages/deep-report-history/index"
+      ]
+    }
+  ]
+}

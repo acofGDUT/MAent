@@ -1,0 +1,119 @@
+<view class="wifi-setup-page" style="padding-top: {{statusBarHeight}}px;">
+  <view wx:if="{{!failure}}" class="wifi-setup-page__nav">
+    <view class="wifi-setup-page__back" bindtap="onCancelWifiSetup"><view class="wifi-setup-back-icon" /></view>
+    <text class="wifi-setup-page__nav-title">{{tcpConnecting ? '连接魔镜' : '连接家庭 Wi-Fi'}}</text>
+    <view class="wifi-setup-page__nav-spacer" />
+  </view>
+  <view wx:if="{{tcpConnecting}}" class="wifi-setup-connecting">
+    <pairing-visual />
+    <text class="wifi-setup-connecting__title">正在连接魔镜</text>
+    <text class="wifi-setup-connecting__sub">{{tcpStatus}}</text>
+    <view class="wifi-setup-connecting__progress">
+      <view class="wifi-setup-connecting__track"><view class="wifi-setup-connecting__fill" style="width: {{tcpProgress}}%;" /></view>
+      <text class="wifi-setup-connecting__pct">{{tcpProgress}}%</text>
+    </view>
+  </view>
+  <view wx:elif="{{failure}}" class="wifi-setup-page__failure">
+    <flow-failure-panel show="{{true}}" scenario="device_connect" desc="{{failure.message}}" bind:primary="onWifiFailurePrimary" bind:tertiary="onWifiFailureTertiary" />
+  </view>
+  <scroll-view wx:else class="wifi-setup-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="wifi-setup-card">
+      <text class="wifi-setup-card__title">让魔镜连上网络</text>
+      <text class="wifi-setup-card__subtitle">选择设备将长期使用的家庭 Wi-Fi。</text>
+            <view class="wifi-dropdown-wrap">
+              <text class="wifi-setup-field-label">Wi-Fi 名称</text>
+              <view
+                class="wifi-setup-ssid-row"
+                bindtap="toggleDropdown"
+              >
+                <text class="wifi-setup-ssid-row__text {{selectedWifi ? 'wifi-setup-ssid-row__text--filled' : ''}}">{{selectedWifi || '请选择一个 WiFi 网络'}}</text>
+                <view class="dropdown-arrow {{dropdownOpen ? 'dropdown-arrow-up' : ''}}">
+                  <view style="width: 10px; height: 10px; border-right: 2px solid #8A8A8A; border-bottom: 2px solid #8A8A8A; transform: rotate(45deg);"></view>
+                </view>
+              </view>
+
+              <text wx:if="{{wifiError}}" style="font-size: 13px; color: #a46079; margin-top: 6px; display: block;">{{wifiError}}</text>
+
+              <view wx:if="{{dropdownOpen}}" class="wifi-setup-dropdown-panel">
+                <view class="wifi-setup-dropdown-head">
+                  <text class="wifi-setup-dropdown-head__title">附近 WiFi</text>
+                  <view
+                    class="wifi-setup-refresh-btn {{wifiRefreshing ? 'wifi-setup-refresh-btn--loading' : ''}}"
+                    hover-class="wifi-setup-refresh-btn--pressed"
+                    catchtap="onRefreshWifiList"
+                  >
+                    <text class="wifi-setup-refresh-btn__icon {{wifiRefreshing ? 'wifi-setup-refresh-btn__icon--spinning' : ''}}">↻</text>
+                    <text>{{wifiRefreshing ? '刷新中' : '刷新'}}</text>
+                  </view>
+                </view>
+                <view wx:if="{{wifiRefreshing}}" class="wifi-setup-refresh-status">
+                  <text>正在让魔镜重新扫描附近 WiFi…</text>
+                </view>
+                <text wx:if="{{wifiRefreshError}}" class="wifi-setup-refresh-error">{{wifiRefreshError}}</text>
+                <scroll-view scroll-y class="wifi-setup-dropdown-scroll" style="height: 180px;">
+                  <view wx:if="{{wifiList.length === 0 && !wifiRefreshing}}" class="flex items-center justify-center" style="height: 48px;">
+                    <text style="font-size: 13px; color: #8A8A8A;">暂无可用网络</text>
+                  </view>
+
+                  <block wx:for="{{wifiList}}" wx:key="ssid">
+                    <view
+                      class="flex items-center"
+                      style="height: 48px; padding: 0 16px; background: {{selectedWifi === item.ssid ? '#f9e9f0' : '#FFFFFF'}};"
+                      bindtap="selectWifi"
+                      data-name="{{item.ssid}}"
+                    >
+                      <view class="wifi-icon-small {{item.rssi >= -70 ? 'wifi-green' : 'wifi-red'}}" style="margin-right: 12px;">
+                        <view class="wifi-arc-s wifi-arc-s-1"></view>
+                        <view class="wifi-arc-s wifi-arc-s-2"></view>
+                        <view class="wifi-arc-s wifi-arc-s-3"></view>
+                        <view class="wifi-dot-s"></view>
+                      </view>
+                      <text style="flex: 1; font-size: 15px; color: #2B2B2B;">{{item.ssid}}</text>
+                      <view class="flex items-end" style="gap: 2px;">
+                        <view style="width: 3px; height: 4px; background: {{item.rssi >= -80 ? '#90C4A9' : '#E0E0E0'}}; border-radius: 1px;"></view>
+                        <view style="width: 3px; height: 8px; background: {{item.rssi >= -70 ? '#90C4A9' : '#E0E0E0'}}; border-radius: 1px;"></view>
+                        <view style="width: 3px; height: 12px; background: {{item.rssi >= -50 ? '#90C4A9' : '#E0E0E0'}}; border-radius: 1px;"></view>
+                      </view>
+                    </view>
+                    <view wx:if="{{index < wifiList.length - 1}}" style="height: 1px; background: #F5F5F5; margin-left: 16px;"></view>
+                  </block>
+                </scroll-view>
+              </view>
+            </view>
+
+            <view class="wifi-setup-password-block">
+              <text class="wifi-setup-field-label">Wi-Fi 密码</text>
+              <view class="wifi-password-field">
+                <input
+                  class="wifi-password-field__input"
+                  type="text"
+                  password="{{!passwordVisible}}"
+                  placeholder="请输入 Wi-Fi 密码"
+                  placeholder-style="color: rgba(43,43,43,0.5);"
+                  value="{{password}}"
+                  bindinput="onPasswordInput"
+                />
+                <view
+                  class="wifi-password-field__eye"
+                  hover-class="wifi-password-field__eye--pressed"
+                  catchtap="togglePasswordVisible"
+                >
+                  <image
+                    class="wifi-password-field__eye-img"
+                    src="{{passwordVisible ? '/assets/icons/wifi-password-eye-off.svg' : '/assets/icons/wifi-password-eye.svg'}}"
+                    mode="aspectFit"
+                  />
+                </view>
+              </view>
+              <text wx:if="{{passwordError}}" class="wifi-setup-field-error">{{passwordError}}</text>
+            </view>
+
+            <text wx:if="{{submitPasswordHint}}" class="wifi-submit-hint">{{submitPasswordHint}}</text>
+
+
+      <view class="wifi-setup-submit-wrap">
+        <view class="wifi-setup-submit-btn" hover-class="wifi-setup-submit-btn--pressed" bindtap="onSubmit"><text>{{loading ? '正在连接...' : '连接魔镜'}}</text></view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

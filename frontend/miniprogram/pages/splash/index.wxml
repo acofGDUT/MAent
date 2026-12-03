@@ -1,0 +1,132 @@
+<!-- 开门动画 +「激活魔镜」首屏；微信/手机号激活见 pages/activate/index -->
+<view class="splash-page bg-[#050A14] relative w-full overflow-hidden" style="min-height: 100vh;">
+
+  <view class="splash-intro">
+    <!-- Figma Image 1:78875：全屏夜景底图 -->
+    <image
+      class="splash-intro__photo"
+      src="../../assets/images/splash-night-figma.jpg"
+      mode="aspectFill"
+    />
+    <view class="splash-intro__bg"></view>
+    <view class="splash-intro__bg-gradient"></view>
+
+    <!-- Figma SplashScreen 1:78874：底部光晕、色光斑、散星、月亮、四角装饰（门体与标题区仍用现有 arch 实现） -->
+    <view class="splash-figma-deco absolute inset-0 pointer-events-none">
+      <view class="splash-figma-deco__ground-glow">
+        <view class="splash-figma-deco__ground-blob splash-figma-deco__ground-blob--a"></view>
+        <view class="splash-figma-deco__ground-blob splash-figma-deco__ground-blob--b"></view>
+      </view>
+
+      <view class="splash-figma-deco__orb splash-figma-deco__orb--1"></view>
+      <view class="splash-figma-deco__orb splash-figma-deco__orb--2"></view>
+      <view class="splash-figma-deco__orb splash-figma-deco__orb--3"></view>
+      <view class="splash-figma-deco__orb splash-figma-deco__orb--4"></view>
+
+      <block wx:for="{{figmaWhiteStars}}" wx:key="id">
+        <view
+          class="splash-figma-deco__star {{item.soft ? 'splash-figma-deco__star--soft' : ''}}"
+          style="left: {{item.l}}%; top: {{item.t}}%; width: {{item.sr}}rpx; height: {{item.sr}}rpx; opacity: {{item.o}};"
+        />
+      </block>
+
+      <block wx:for="{{figmaGoldDots}}" wx:key="id">
+        <view
+          class="splash-figma-deco__gold {{item.lg ? 'splash-figma-deco__gold--lg' : ''}}"
+          style="left: {{item.l}}%; top: {{item.t}}%; width: {{item.sr}}rpx; height: {{item.sr}}rpx; opacity: {{item.o}};"
+        />
+      </block>
+
+      <!-- Figma 1:78910 月亮（图标 1:78911 + 光晕 1:78913） -->
+      <view class="splash-figma-deco__moon">
+        <view class="splash-figma-deco__moon-glow"></view>
+        <image
+          class="splash-figma-deco__moon-img"
+          src="../../assets/images/splash-figma-moon.svg"
+          mode="aspectFit"
+        />
+      </view>
+
+      <block wx:for="{{figmaCornerIcons}}" wx:key="id">
+        <image
+          class="splash-figma-deco__corner-img"
+          src="{{item.src}}"
+          mode="aspectFit"
+          style="left: {{item.l}}%; top: {{item.t}}%; width: {{item.wr}}rpx; height: {{item.hr}}rpx; opacity: {{item.o}};"
+        />
+      </block>
+    </view>
+
+    <view class="main-layout relative w-full flex flex-col items-center" style="min-height: 100vh;">
+
+      <view class="arch-scene {{isDoorAnimating ? 'animate-dolly-in' : ''}}" style="margin-top: 17.6vh;">
+
+        <view class="arch-bg-reveal">
+          <view class="bg-lab-glow"></view>
+          <view class="bg-data-card bg-data-card--1"></view>
+          <view class="bg-data-card bg-data-card--2"></view>
+        </view>
+
+        <view class="door door-left {{isDoorAnimating ? 'animate-door-open-left' : ''}}">
+          <view class="door-glass door-glass-left"></view>
+          <view class="door-arc-glow door-arc-glow-left"></view>
+          <view class="door-nano-grid"></view>
+          <view class="door-prism-seam door-prism-seam-left"></view>
+          <view class="door-handle door-handle-left-inner">
+            <view class="handle-glow-inner"></view>
+          </view>
+        </view>
+
+        <view class="door door-right {{isDoorAnimating ? 'animate-door-open-right' : ''}}">
+          <view class="door-glass door-glass-right"></view>
+          <view class="door-arc-glow door-arc-glow-right"></view>
+          <view class="door-nano-grid"></view>
+          <view class="door-prism-seam door-prism-seam-right"></view>
+          <view class="door-handle door-handle-right-inner">
+            <view class="handle-glow-inner"></view>
+          </view>
+        </view>
+
+        <!-- 文案叠在门上（稿 1:78970 区域），开门后仍在前景 -->
+        <view class="arch-brand-hero">
+          <!-- Figma 1:78971 -->
+          <view class="arch-brand-hero__rule-row">
+            <view class="arch-brand-hero__rule-line arch-brand-hero__rule-line--l"></view>
+            <image class="arch-brand-hero__rule-icon" src="../../assets/images/splash-figma-title-sparkle.svg" mode="aspectFit" />
+            <view class="arch-brand-hero__rule-line arch-brand-hero__rule-line--r"></view>
+          </view>
+          <text class="brand-title-inner">魔镜</text>
+          <text class="brand-sub-inner">MAGIC MIRROR SKIN LAB</text>
+          <!-- Figma 1:78980 -->
+          <view class="arch-brand-hero__dots-row">
+            <view class="arch-brand-hero__dots-line"></view>
+            <view class="arch-brand-hero__dots-mid"></view>
+            <view class="arch-brand-hero__dots-line"></view>
+          </view>
+        </view>
+
+        <view class="arch-frame"></view>
+        <view class="arch-inner-border arch-inner-border-left"></view>
+        <view class="arch-inner-border arch-inner-border-right"></view>
+        <view class="arch-mid-glow {{isDoorAnimating ? 'animate-midline-fade' : ''}}"></view>
+        <view class="arch-line"></view>
+      </view>
+
+      <!-- 轻触进入：文字 + 下箭头，点击后进入欢迎引导页 -->
+      <view
+        class="splash-intro__cta-row absolute z-20 {{isDoorAnimating ? 'splash-intro__cta-row--disabled' : ''}}"
+        style="bottom: 10.3%; left: 0; right: 0;"
+        bindtap="onTapActivateIntro"
+        hover-class="splash-intro__cta-hover"
+      >
+        <text class="splash-intro__cta-text">轻 触 进 入</text>
+        <image
+          class="splash-intro__cta-chevron-img"
+          src="../../assets/images/splash-figma-cta-chevron.svg"
+          mode="aspectFit"
+        />
+      </view>
+    </view>
+  </view>
+
+</view>

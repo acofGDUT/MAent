@@ -1,0 +1,13 @@
+.contact-modal-root { position: fixed; inset: 0; z-index: 10001; pointer-events: auto; font-family: 'PingFang SC', sans-serif; }
+.contact-modal-mask { position: absolute; inset: 0; background: rgba(48, 42, 45, .48); }
+.contact-modal-sheet { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 660rpx; max-width: 90vw; padding: 76rpx 44rpx 42rpx; box-sizing: border-box; background: #fffdfd; border: 0; border-radius: 56rpx; box-shadow: 0 24rpx 64rpx rgba(66, 40, 56, .12); }
+.contact-modal__title { display: block; color: #302a2d; font-size: 44rpx; font-weight: 600; line-height: 62rpx; text-align: center; }
+.contact-modal__sub { display: block; margin-top: 12rpx; color: #968b90; font-size: 24rpx; line-height: 36rpx; text-align: center; }
+.contact-modal__phone { display: block; margin-top: 36rpx; padding: 36rpx 12rpx; border: 0; border-radius: 40rpx; background: linear-gradient(120deg, #fff5f9, #faf1ed); color: #765460; font-size: 54rpx; font-weight: 600; letter-spacing: 3rpx; line-height: 78rpx; text-align: center; }
+.contact-modal__hours { display: block; margin-top: 16rpx; font-size: 20rpx; line-height: 30rpx; text-align: center; color: #968b90; }
+.contact-modal__actions { display: flex; gap: 20rpx; margin-top: 28rpx; }
+.contact-modal__btn { flex: 1; height: 98rpx; display: flex; align-items: center; justify-content: center; border-radius: 34rpx; box-sizing: border-box; border: 0; }
+.contact-modal__btn--ghost { background: #f5f1f3; }
+.contact-modal__btn--primary { flex: 1.25; background: #a46079; box-shadow: 0 12rpx 28rpx rgba(132, 76, 99, .16); }
+.contact-modal__btn-text { color: #786f74; font-size: 28rpx; font-weight: 600; }
+.contact-modal__btn-text--primary { color: #fff; }

@@ -1,0 +1,98 @@
+# Environment variables — never commit real keys
+.env
+*.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+write/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code 本地配置（仅本机生效）
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test / coverage
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+artifacts/test-runs/
+
+# Logs
+*.log
+
+# Docs（本地笔记/样本/设计稿，不入库；agent 配置例外）
+docs/*
+!docs/agents/
+docs/agents/*
+!docs/agents/*.md
+
+MD/
+script/
+!script/
+script/*
+!script/windows/
+!script/windows/*.ps1
+!script/runner/
+!script/runner/*.py
+!script/loadtest/
+script/loadtest/*
+!script/loadtest/*.py
+# 一次性/调试脚本，不入库
+script/runner/MEM07_skin_diary_to_memory.py
+script/runner/measure_skin_redundancy.py
+script/runner/real_user_skin_trend.py
+script/runner/verify_dream_skin_apply.py
+script/runner/day_cross_memory_test.py
+!script/imagegen/
+script/imagegen/*
+!script/imagegen/*.py
+!script/imagegen/*.yaml
+script/imagegen/out/
+!script/scenarios/
+script/scenarios/*
+!script/scenarios/main/
+script/scenarios/main/*
+!script/scenarios/main/M08_postprocess_profile_memory.yaml
+!script/scenarios/main/M09_memory_compression_first_diary_flow.yaml
+!script/scenarios/stress/
+script/scenarios/stress/*
+!script/scenarios/stress/*.yaml
+!script/gepa/
+script/gepa/*
+!script/gepa/cases/
+script/gepa/cases/*
+!script/gepa/cases/*.yaml
+!script/gepa/contracts/
+script/gepa/contracts/*
+!script/gepa/contracts/*.yaml
+# admin/lab/imagegen.py 依赖 script.imagegen.spec，spec 及其配置必须入库
+!script/imagegen/
+script/imagegen/*
+!script/imagegen/__init__.py
+!script/imagegen/spec.py
+!script/imagegen/days.yaml

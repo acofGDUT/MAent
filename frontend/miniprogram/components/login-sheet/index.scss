@@ -1,0 +1,168 @@
+@import '../../styles/auth-flow.scss';
+
+.login-sheet-root {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  font-family: $flow-font;
+}
+
+.login-sheet-mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(48, 36, 42, 0.38);
+}
+
+.login-sheet-card {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 48rpx 48rpx 0 0;
+  background: #fdf8f9;
+  box-shadow: 0 -16rpx 48rpx rgba(66, 40, 56, 0.08);
+  padding: 48rpx 40rpx calc(40rpx + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-sheet__symbol {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 28rpx;
+  background: #f6eaf0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28rpx;
+}
+
+.login-sheet__diamond {
+  width: 22rpx;
+  height: 22rpx;
+  transform: rotate(45deg);
+  border: 3rpx solid #c88aa2;
+  border-radius: 4rpx;
+}
+
+.login-sheet__brand {
+  font-size: 36rpx;
+  font-weight: 700;
+  line-height: 50rpx;
+  color: #1f1b1e;
+  text-align: center;
+}
+
+.login-sheet__desc {
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: #9a8f96;
+  margin: 12rpx 0 36rpx;
+  text-align: center;
+}
+
+.login-sheet__btn {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  height: 96rpx;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 2rpx solid transparent;
+  border-radius: 9999rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-sheet__btn--wechat {
+  background: #c88aa2;
+  border-color: #c88aa2;
+}
+
+.login-sheet__btn--wechat .login-sheet__btn-label {
+  color: #fff;
+}
+
+.login-sheet__btn--outline {
+  margin-top: 20rpx;
+  background: #fff;
+  border-color: #eee2e8;
+}
+
+.login-sheet__btn--outline .login-sheet__btn-label {
+  color: #1f1b1e;
+}
+
+.login-sheet__btn-label {
+  font-size: 30rpx;
+  font-weight: 500;
+  line-height: 42rpx;
+}
+
+.login-sheet__phone-btn {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  border: 0;
+}
+
+.login-sheet__phone-btn::after {
+  display: none;
+}
+
+.login-sheet__btn--press {
+  opacity: 0.88;
+}
+
+.login-sheet__agree {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-top: 28rpx;
+}
+
+.login-sheet__check {
+  width: 32rpx;
+  height: 32rpx;
+  box-sizing: border-box;
+  border: 2rpx solid #d7bcc8;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-sheet__check--on {
+  background: #c88aa2;
+  border-color: #c88aa2;
+}
+
+.login-sheet__check-mark {
+  color: #fff;
+  font-size: 20rpx;
+  line-height: 1;
+}
+
+.login-sheet__agree-text {
+  color: #9a8f96;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  flex: 1;
+}
+
+.login-sheet__agree-link {
+  color: #c45d7e;
+}

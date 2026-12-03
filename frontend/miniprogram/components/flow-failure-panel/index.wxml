@@ -1,0 +1,97 @@
+<view wx:if="{{show}}" class="ffp-root {{isDeviceConnection ? 'ffp-root--device' : ''}}">
+  <view wx:if="{{isDeviceConnection}}" class="connection-failure">
+    <view class="connection-failure__mirror"><view class="connection-failure__stem" /><view class="connection-failure__glass" /></view>
+    <text class="connection-failure__title">魔镜连接失败</text>
+    <text class="connection-failure__desc">{{desc || '请确认魔镜处于可用网络环境。'}}</text>
+    <view class="connection-failure__checks">
+      <view class="connection-failure__check"><view class="connection-failure__icon" /><view><text class="connection-failure__label">确认设备已启动</text><text class="connection-failure__hint">等待指示灯进入连接状态</text></view></view>
+      <view class="connection-failure__check"><view class="connection-failure__icon" /><view><text class="connection-failure__label">检查网络</text><text class="connection-failure__hint">保持 Wi-Fi 与设备可用</text></view></view>
+    </view>
+    <view class="connection-failure__primary" hover-class="ffp-primary--pressed" bindtap="onPrimaryTap">重新连接</view>
+    <view class="connection-failure__footer"><view bindtap="goContactService">联系客服</view><view class="connection-failure__divider" /><view bindtap="onTertiaryTap">重新添加设备</view></view>
+  </view>
+  <!-- 布局全部用组件内 WXSS，勿依赖 Tailwind（自定义组件默认样式隔离，全局工具类常不生效） -->
+  <view wx:else class="ffp-card">
+    <view class="ffp-card__corner ffp-card__corner--tl" />
+    <view class="ffp-card__corner ffp-card__corner--tr" />
+    <view class="ffp-card__corner ffp-card__corner--bl" />
+    <view class="ffp-card__corner ffp-card__corner--br" />
+    <view class="ffp-card__gem ffp-card__gem--top" />
+    <view class="ffp-card__gem ffp-card__gem--bottom" />
+
+    <!-- Figma 1613:1961 魔镜精灵 + 光晕与装饰点（失败弹窗通用） -->
+    <view class="ffp-art">
+      <view class="ffp-art__glow" />
+      <view class="ffp-art__ring" />
+      <view class="ffp-art__dot ffp-art__dot--1" />
+      <view class="ffp-art__dot ffp-art__dot--2" />
+      <view class="ffp-art__dot ffp-art__dot--3" />
+      <view class="ffp-art__dot ffp-art__dot--4" />
+      <view class="ffp-art__dot ffp-art__dot--5" />
+      <view class="ffp-art__dot ffp-art__dot--6" />
+      <view class="ffp-art__dot ffp-art__dot--7" />
+      <view class="ffp-art__img-wrap">
+        <image class="ffp-art__img" src="{{illustrationSrc}}" mode="aspectFit" />
+      </view>
+    </view>
+
+    <!-- 标题：Figma 1613:1280 / 画板 1661:1236 — Noto Serif SemiBold 20px / 行高 30px / 字间距 1px，两侧金星 -->
+    <view class="ffp-title-row">
+      <text class="ffp-star">✦</text>
+      <view class="ffp-title-wrap">
+        <text class="ffp-title-text">{{titleText}}</text>
+      </view>
+      <text class="ffp-star">✦</text>
+    </view>
+
+    <!-- 设备连接失败：两行说明 + 【设置】→ WiFi 强调（1613:1280） -->
+    <view wx:if="{{deviceConnectStructured}}" class="ffp-desc-stack">
+      <view class="ffp-desc-line ffp-desc-line--row">
+        <text class="ffp-desc-regular">请前往手机</text>
+        <text class="ffp-desc-strong">【设置】→ WiFi</text>
+      </view>
+      <text class="ffp-desc-line ffp-desc-line--center">{{deviceConnectDescLine2}}</text>
+    </view>
+    <text wx:else class="ffp-desc">{{displayDesc}}</text>
+
+    <view class="ffp-primary" hover-class="ffp-primary--pressed" bindtap="onPrimaryTap">
+      <text class="ffp-primary__txt">{{primaryLabel}}</text>
+    </view>
+
+    <!-- Figma 1613:1280：联系客服 | 重新添加 同一行分隔 -->
+    <view wx:if="{{showTertiary}}" class="ffp-footer-split">
+      <view class="ffp-footer-split__btn" hover-class="ffp-link--pressed" bindtap="goContactService">
+        <text class="ffp-footer-split__txt">联系客服</text>
+      </view>
+      <view class="ffp-footer-split__divider" />
+      <view class="ffp-footer-split__btn" hover-class="ffp-link--pressed" bindtap="onTertiaryTap">
+        <text class="ffp-footer-split__txt">{{tertiaryLabel}}</text>
+      </view>
+    </view>
+    <view wx:else class="ffp-secondary" hover-class="ffp-link--pressed" bindtap="goContactService">
+      <text class="ffp-secondary__txt">联系客服</text>
+    </view>
+  </view>
+
+  <view wx:if="{{showContactModal}}" class="contact-modal-root">
+    <view
+      class="contact-modal-mask"
+      catchtouchmove="preventContactModalScroll"
+      bindtap="onContactModalMaskTap"
+    />
+    <view class="contact-modal-sheet">
+      <text class="contact-modal__title">联系客服</text>
+      <text class="contact-modal__sub">如需产品或设备帮助，可拨打客服热线。</text>
+      <text class="contact-modal__phone" selectable>{{contactPhoneDisplay}}</text>
+      <text class="contact-modal__hours">服务时间：每日 09:00–20:00</text>
+      <view class="contact-modal__actions">
+        <view class="contact-modal__btn contact-modal__btn--ghost" bindtap="onContactModalCancel">
+          <text class="contact-modal__btn-text">取消</text>
+        </view>
+        <view class="contact-modal__btn contact-modal__btn--primary" bindtap="onContactModalCall">
+          <text class="contact-modal__btn-text contact-modal__btn-text--primary">拨打电话</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

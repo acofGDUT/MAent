@@ -1,0 +1,400 @@
+/* 护理方案 · Figma rose / soft medical */
+.prescription-page {
+  padding: 24rpx 34rpx 80rpx;
+  box-sizing: border-box;
+}
+
+/* 开场 */
+.plan-intro {
+  display: flex;
+  align-items: stretch;
+  gap: 18rpx;
+  padding: 24rpx 28rpx 24rpx 22rpx;
+  border-radius: 24rpx;
+  background: linear-gradient(110deg, #f9f1f4, #fef8fa);
+  margin-bottom: 16rpx;
+}
+
+.plan-intro-bar {
+  width: 6rpx;
+  border-radius: 8rpx;
+  background: #d58ca7;
+  flex-shrink: 0;
+}
+
+.plan-intro-text {
+  flex: 1;
+  color: #b0768d;
+  font-size: 24rpx;
+  line-height: 38rpx;
+  font-family: "PingFang SC", sans-serif;
+}
+
+/* 气候条 */
+.plan-env {
+  padding: 18rpx 28rpx;
+  border-radius: 24rpx;
+  background: #f5f7f5;
+  margin-bottom: 28rpx;
+}
+
+.plan-env-text {
+  font-size: 22rpx;
+  color: #6a7570;
+  line-height: 34rpx;
+}
+
+/* 子 Tab */
+.plan-tabs {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1rpx solid #f0eaed;
+  margin-bottom: 28rpx;
+}
+
+.plan-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 8rpx 0 18rpx;
+}
+
+.plan-tab-label {
+  font-size: 22rpx;
+  color: #b8b0b5;
+  line-height: 36rpx;
+  white-space: nowrap;
+  font-family: "PingFang SC", sans-serif;
+}
+
+.plan-tab-label--active {
+  color: #a56b82;
+  font-weight: 600;
+}
+
+.plan-tab-underline {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 56rpx;
+  height: 6rpx;
+  border-radius: 6rpx;
+  background: #cf89a3;
+}
+
+/* 方案摘要条 */
+.plan-banner {
+  display: flex;
+  align-items: stretch;
+  gap: 16rpx;
+  padding: 20rpx 24rpx 20rpx 20rpx;
+  border-radius: 20rpx;
+  background: linear-gradient(110deg, #f9f1f4, #fef8fa);
+  margin-bottom: 24rpx;
+}
+
+.plan-banner-bar {
+  width: 6rpx;
+  border-radius: 8rpx;
+  background: #d58ca7;
+  flex-shrink: 0;
+}
+
+.plan-banner-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #b0768d;
+  line-height: 38rpx;
+}
+
+/* 步骤卡 */
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+  background: #fff;
+  border-radius: 28rpx;
+  box-shadow: 0 16rpx 44rpx rgba(66, 40, 56, 0.045);
+  padding: 32rpx 28rpx 28rpx;
+  margin-bottom: 20rpx;
+}
+
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 18rpx;
+}
+
+.step-num {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: 14rpx;
+  background: #f1eef7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 4rpx;
+}
+
+.step-num-text {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #7a6d96;
+  line-height: 1;
+}
+
+.step-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.step-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #1f1b1e;
+  line-height: 42rpx;
+  font-family: "PingFang SC", sans-serif;
+}
+
+.step-product {
+  font-size: 22rpx;
+  color: #a56b82;
+  line-height: 36rpx;
+}
+
+.step-usage {
+  margin-top: 4rpx;
+  margin-bottom: 6rpx;
+}
+
+.step-usage-label,
+.step-usage-text {
+  font-size: 22rpx;
+  line-height: 36rpx;
+  color: #625960;
+}
+
+.step-usage-label {
+  font-weight: 600;
+  color: #443b42;
+}
+
+.step-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #faf3e8;
+  border-radius: 16rpx;
+  padding: 16rpx 22rpx;
+  margin-top: 4rpx;
+}
+
+.step-toggle-text,
+.step-toggle-caret {
+  font-size: 22rpx;
+  color: #b08a4a;
+  line-height: 32rpx;
+}
+
+.step-detail {
+  background: #f9f2f5;
+  border-radius: 18rpx;
+  padding: 22rpx 22rpx 18rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}
+
+.step-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.step-detail-label {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: #ae7089;
+  line-height: 34rpx;
+}
+
+.step-detail-body {
+  font-size: 22rpx;
+  color: #625960;
+  line-height: 36rpx;
+}
+
+/* 周护理封印 */
+.locked-card {
+  background: linear-gradient(110deg, #f9f1f4, #fef8fa);
+  border-radius: 28rpx;
+  padding: 36rpx 32rpx;
+  margin-bottom: 24rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.locked-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f1b1e;
+  line-height: 42rpx;
+  font-family: "PingFang SC", sans-serif;
+}
+
+.locked-desc {
+  font-size: 24rpx;
+  color: #b0768d;
+  line-height: 38rpx;
+}
+
+/* 关注重点 */
+.focus-card {
+  background: #fff;
+  border-radius: 32rpx;
+  box-shadow: 0 16rpx 44rpx rgba(66, 40, 56, 0.045);
+  padding: 36rpx 32rpx 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.focus-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f1b1e;
+  line-height: 44rpx;
+  margin-bottom: 8rpx;
+  font-family: "PingFang SC", sans-serif;
+}
+
+.focus-subtitle {
+  display: block;
+  font-size: 22rpx;
+  color: #9a8f96;
+  line-height: 34rpx;
+  margin-bottom: 28rpx;
+}
+
+.focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+  margin-bottom: 28rpx;
+}
+
+.focus-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56rpx;
+  padding: 0 24rpx;
+  border-radius: 9999rpx;
+}
+
+.focus-tag--active {
+  background: #c08fa1;
+}
+
+.focus-tag--more {
+  background: #fff;
+  border: 1.5rpx solid #e5dde2;
+}
+
+.focus-tag-text {
+  font-size: 24rpx;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.focus-tag--active .focus-tag-text {
+  color: #fff;
+  font-weight: 500;
+}
+
+.focus-tag--more .focus-tag-text {
+  color: #6a6166;
+}
+
+.focus-input-row {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin-bottom: 24rpx;
+}
+
+.focus-input-wrap {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 20rpx;
+  border: 1.5rpx solid #e8dde3;
+  background: #fcf8fa;
+  padding: 0 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.focus-input {
+  flex: 1;
+  height: 72rpx;
+  font-size: 24rpx;
+  color: #443b42;
+}
+
+.focus-confirm-btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 20rpx;
+  border: 1.5rpx solid #e8dde3;
+  background: #fcf8fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.focus-confirm-icon {
+  font-size: 28rpx;
+  color: #c88aa2;
+  line-height: 1;
+}
+
+.focus-regen-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 88rpx;
+  border-radius: 22rpx;
+  background: #c08fa1;
+}
+
+.focus-regen-icon {
+  font-size: 30rpx;
+  color: #fff;
+  line-height: 1;
+}
+
+.focus-regen-text {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 1rpx;
+}
+
+.footer-note {
+  text-align: center;
+  padding: 8rpx 0 12rpx;
+}
+
+.footer-note-text {
+  font-size: 22rpx;
+  color: #c4b6bc;
+}

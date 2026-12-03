@@ -1,0 +1,33 @@
+@import '../../styles/flow-warm-mirror-bg.scss';
+
+page {
+  background-color: #fff6f4;
+}
+
+.flow-failure-page {
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.flow-failure-page--device {
+  background: radial-gradient(ellipse at 100% 0%, #f2e9f7, transparent 45%), radial-gradient(ellipse at 0% 100%, #fcecf2, transparent 40%), #fffafb;
+}
+.flow-failure-page--device .flow-failure-page__center {
+  position: relative;
+  min-height: 100vh;
+  align-items: flex-start;
+  padding: calc(192rpx + env(safe-area-inset-top)) 44rpx 80rpx;
+}
+.flow-failure-page__center > flow-failure-panel { width: 100%; }
+
+.flow-failure-page__center {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48rpx 32rpx;
+  box-sizing: border-box;
+  overflow: visible;
+}

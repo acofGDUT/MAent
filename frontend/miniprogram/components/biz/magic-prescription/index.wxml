@@ -1,0 +1,155 @@
+<view class="prescription-page">
+
+  <!-- 开场引导 -->
+  <view class="plan-intro">
+    <view class="plan-intro-bar" />
+    <text class="plan-intro-text">{{introText}}</text>
+  </view>
+
+  <!-- 气候环境条 -->
+  <view class="plan-env" wx:if="{{locationText}}">
+    <text class="plan-env-text">{{locationText}}</text>
+  </view>
+
+  <!-- 子 Tab -->
+  <view class="plan-tabs">
+    <view
+      class="plan-tab {{activeSecretTab === item.key ? 'plan-tab--active' : ''}}"
+      wx:for="{{secretTabs}}"
+      wx:key="key"
+      bindtap="handleSecretTabTap"
+      data-key="{{item.key}}"
+    >
+      <text class="plan-tab-label {{activeSecretTab === item.key ? 'plan-tab-label--active' : ''}}">{{item.label}}</text>
+      <view class="plan-tab-underline" wx:if="{{activeSecretTab === item.key}}" />
+    </view>
+  </view>
+
+  <!-- ===== 晨间方案 ===== -->
+  <block wx:if="{{activeSecretTab === 'morning'}}">
+    <view class="plan-banner">
+      <view class="plan-banner-bar" />
+      <text class="plan-banner-text">{{morningBanner}}</text>
+    </view>
+    <block wx:for="{{viewMorningSteps}}" wx:key="name" wx:for-index="idx">
+      <view class="step-card">
+        <view class="step-row">
+          <view class="step-num"><text class="step-num-text">{{idx + 1}}</text></view>
+          <view class="step-content">
+            <text class="step-name">{{item.name}}</text>
+            <text class="step-product" wx:if="{{item.tag}}">{{item.tag}}</text>
+          </view>
+        </view>
+        <view class="step-usage" wx:if="{{item.step}}">
+          <text class="step-usage-label">使用步骤：</text>
+          <text class="step-usage-text">{{item.step}}</text>
+        </view>
+        <view class="step-toggle" bindtap="handleStepToggle" data-tab="morning" data-step-index="{{idx}}">
+          <text class="step-toggle-text">{{item.isExpanded ? '收起详细说明' : '展开详细说明'}}</text>
+          <text class="step-toggle-caret">{{item.isExpanded ? '^' : 'v'}}</text>
+        </view>
+        <view class="step-detail" wx:if="{{item.isExpanded}}">
+          <view class="step-detail-block" wx:if="{{item.adapt}}">
+            <text class="step-detail-label">适配说明</text>
+            <text class="step-detail-body">{{item.adapt}}</text>
+          </view>
+          <view class="step-detail-block" wx:if="{{item.effect}}">
+            <text class="step-detail-label">预期作用</text>
+            <text class="step-detail-body">{{item.effect}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <include src="./p3plan-tpl.wxml" />
+  </block>
+
+  <!-- ===== 晚间方案 ===== -->
+  <block wx:if="{{activeSecretTab === 'evening'}}">
+    <view class="plan-banner">
+      <view class="plan-banner-bar" />
+      <text class="plan-banner-text">{{eveningBanner}}</text>
+    </view>
+    <block wx:for="{{viewEveningSteps}}" wx:key="name" wx:for-index="idx">
+      <view class="step-card">
+        <view class="step-row">
+          <view class="step-num"><text class="step-num-text">{{idx + 1}}</text></view>
+          <view class="step-content">
+            <text class="step-name">{{item.name}}</text>
+            <text class="step-product" wx:if="{{item.tag}}">{{item.tag}}</text>
+          </view>
+        </view>
+        <view class="step-usage" wx:if="{{item.step}}">
+          <text class="step-usage-label">使用步骤：</text>
+          <text class="step-usage-text">{{item.step}}</text>
+        </view>
+        <view class="step-toggle" bindtap="handleStepToggle" data-tab="evening" data-step-index="{{idx}}">
+          <text class="step-toggle-text">{{item.isExpanded ? '收起详细说明' : '展开详细说明'}}</text>
+          <text class="step-toggle-caret">{{item.isExpanded ? '^' : 'v'}}</text>
+        </view>
+        <view class="step-detail" wx:if="{{item.isExpanded}}">
+          <view class="step-detail-block" wx:if="{{item.adapt}}">
+            <text class="step-detail-label">适配说明</text>
+            <text class="step-detail-body">{{item.adapt}}</text>
+          </view>
+          <view class="step-detail-block" wx:if="{{item.effect}}">
+            <text class="step-detail-label">预期作用</text>
+            <text class="step-detail-body">{{item.effect}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <include src="./p3plan-tpl.wxml" />
+  </block>
+
+  <!-- ===== 内调配方 ===== -->
+  <block wx:if="{{activeSecretTab === 'internal'}}">
+    <view class="plan-banner">
+      <view class="plan-banner-bar" />
+      <text class="plan-banner-text">{{internalBanner}}</text>
+    </view>
+    <block wx:for="{{viewInternalSteps}}" wx:key="name" wx:for-index="idx">
+      <view class="step-card">
+        <view class="step-row">
+          <view class="step-num"><text class="step-num-text">{{idx + 1}}</text></view>
+          <view class="step-content">
+            <text class="step-name">{{item.name}}</text>
+            <text class="step-product" wx:if="{{item.tag}}">{{item.tag}}</text>
+          </view>
+        </view>
+        <view class="step-usage" wx:if="{{item.step}}">
+          <text class="step-usage-label">使用步骤：</text>
+          <text class="step-usage-text">{{item.step}}</text>
+        </view>
+        <view class="step-toggle" bindtap="handleStepToggle" data-tab="internal" data-step-index="{{idx}}">
+          <text class="step-toggle-text">{{item.isExpanded ? '收起详细说明' : '展开详细说明'}}</text>
+          <text class="step-toggle-caret">{{item.isExpanded ? '^' : 'v'}}</text>
+        </view>
+        <view class="step-detail" wx:if="{{item.isExpanded}}">
+          <view class="step-detail-block" wx:if="{{item.adapt}}">
+            <text class="step-detail-label">适配说明</text>
+            <text class="step-detail-body">{{item.adapt}}</text>
+          </view>
+          <view class="step-detail-block" wx:if="{{item.effect}}">
+            <text class="step-detail-label">预期作用</text>
+            <text class="step-detail-body">{{item.effect}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+    <include src="./p3plan-tpl.wxml" />
+  </block>
+
+  <!-- ===== 周护理 ===== -->
+  <block wx:if="{{activeSecretTab === 'weekly'}}">
+    <view class="locked-card">
+      <text class="locked-title">周护理方案暂被封印！</text>
+      <text class="locked-desc">唤醒肌肤日记，每日记录肌肤状态，即可解锁专属周护理方案</text>
+    </view>
+    <include src="./p3plan-tpl.wxml" />
+  </block>
+
+  <view class="footer-note">
+    <text class="footer-note-text">以上内容 AI 辅助生成，仅供参考</text>
+  </view>
+
+</view>

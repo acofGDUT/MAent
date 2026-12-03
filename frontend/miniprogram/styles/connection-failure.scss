@@ -1,0 +1,18 @@
+.ffp-root--device { width: 100%; max-width: none; font-family: 'PingFang SC', sans-serif; }
+.connection-failure { width: 100%; max-width: 662rpx; margin: 0 auto; box-sizing: border-box; padding: 0; color: #302a2d; text-align: center; }
+.connection-failure__mirror { position: relative; width: 208rpx; height: 252rpx; margin: 0 auto 60rpx; }
+.connection-failure__stem { position: absolute; bottom: 0; left: 62rpx; width: 84rpx; height: 80rpx; border-radius: 8rpx; background: linear-gradient(#e7becd, #f5dce5); }
+.connection-failure__glass { position: absolute; inset: 0 0 auto; height: 200rpx; border: 2rpx solid #ead5de; border-radius: 50%; background: radial-gradient(ellipse at 80% 30%, #dff2f1, transparent 65%), linear-gradient(120deg, #fde5ed, #fbe6ee 50%, #e1edf5); box-shadow: inset 0 0 0 8rpx #fffafb, inset 0 0 0 10rpx #f2dce5; }
+.connection-failure__glass::after { content: ''; position: absolute; top: 2rpx; left: 50%; width: 5rpx; height: 5rpx; border-radius: 50%; background: #a7979e; }
+.connection-failure__title { display: block; font-size: 48rpx; line-height: 68rpx; font-weight: 600; }
+.connection-failure__desc { display: block; margin-top: 14rpx; color: #968b90; font-size: 26rpx; line-height: 40rpx; }
+.connection-failure__checks { margin-top: 48rpx; padding: 18rpx 34rpx; border: 2rpx solid #eee2e8; border-radius: 48rpx; background: rgba(255, 255, 255, .8); text-align: left; }
+.connection-failure__check { display: flex; align-items: center; gap: 24rpx; padding: 24rpx 0; }
+.connection-failure__check + .connection-failure__check { border-top: 2rpx solid #eee2e8; }
+.connection-failure__icon { width: 64rpx; height: 64rpx; flex-shrink: 0; border-radius: 24rpx; background: #f9e8f0; }
+.connection-failure__label { display: block; font-size: 24rpx; line-height: 32rpx; font-weight: 600; }
+.connection-failure__hint { display: block; color: #968b90; font-size: 18rpx; line-height: 28rpx; }
+.connection-failure__primary { display: flex; justify-content: center; align-items: center; margin-top: 36rpx; min-height: 106rpx; border-radius: 36rpx; background: #a46079; color: #fff; font-size: 28rpx; font-weight: 600; box-shadow: 0 16rpx 32rpx rgba(132, 76, 99, .16); }
+.connection-failure__footer { display: flex; align-items: center; margin-top: 30rpx; color: #968b90; font-size: 24rpx; line-height: 36rpx; }
+.connection-failure__footer > view:not(.connection-failure__divider) { flex: 1; padding: 24rpx 0; }
+.connection-failure__divider { width: 2rpx; height: 36rpx; background: #eee2e8; }
